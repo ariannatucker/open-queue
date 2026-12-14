@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Worth the Wait study</title>
-<meta name="claude:search" content="A consumer insights portfolio site called Worth the Wait, analyzing theme park wait times and guest reviews, with psychology theory tests, a 2025 comparison, a disability access policy section and a planned experiment. It shows findings from millions of posted Disney World wait times and tens of thousands of Disneyland reviews, an interactive wait-time heatmap by ride, a key driver chart of what raises and lowers review ratings, and a calculator for whether paying to skip the line is worth it. Sunset coral and plum colors, like a data journalism story or analytics case study.">
+<meta name="claude:search" content="A consumer insights portfolio site called Worth the Wait, analyzing theme park wait times and guest reviews, with psychology theory tests, a 2025 comparison, a disability access policy section and a planned experiment. It shows findings from millions of posted Disney World wait times and tens of thousands of Disneyland reviews, an interactive wait-time heatmap by ride, a key driver chart of what raises and lowers review ratings, and a calculator for whether paying to skip the line is worth it. Light sky blue and navy colors, like a data journalism story or analytics case study.">
 <meta property="og:title" content="Worth the Wait? A Guest Experience Study">
 <meta property="og:description" content="How lines shape theme park guest satisfaction: an analysis of 2.1M wait times and 42,656 guest reviews by Arianna Tucker, UC Berkeley.">
 <meta property="og:image" content="https://ariannatucker.github.io/worth-the-wait/thumbnail.png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf5,#1a1020);--ink:light-dark(#2b1838,#f6ecf2);--soft:light-dark(#6b5873,#bfaec7);--coral:#ff6a4d;--deep:light-dark(#c2401f,#ff8a6b);--plum:light-dark(#2b1838,#120a17);--teal:light-dark(#0f7f8f,#3fd0e2);--panel:light-dark(#ffe9de,#2a1a33);--card:light-dark(#ffffff,#22152b);--line:light-dark(#ecd7cc,#3b2945);--h0:light-dark(#fff1e8,#2c1d35);--h1:light-dark(#9e2d14,#ff9a7d)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f9fd,#0d1522);--ink:light-dark(#13253f,#e8f0f9);--soft:light-dark(#50627b,#a6b6ca);--coral:#2f86d6;--sky:#cfe4f6;--deep:light-dark(#c2401f,#ff8a6b);--plum:light-dark(#14294a,#08101c);--teal:light-dark(#0f7f8f,#3fd0e2);--panel:light-dark(#e4f0fa,#16233a);--card:light-dark(#ffffff,#121d30);--line:light-dark(#d3e2ef,#24354f);--h0:light-dark(#eef5fc,#182640);--h1:light-dark(#0f3b6e,#7fc2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -40,43 +40,117 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 <style>
 nav{position:sticky;top:0;z-index:10;background:var(--plum);color:#fff;padding-inline:max(5vw,16px)}
 nav .w{display:flex;gap:18px;align-items:center;min-height:56px}
+nav .brand{color:#fff;text-decoration:none;flex:none}
+nav .scroll a[aria-current=page]{color:#fff;text-decoration:underline;text-underline-offset:6px}
 nav b{font-family:Outfit,system-ui,sans-serif;font-size:19px;flex:none}
 nav .scroll{display:flex;gap:2px;margin-left:auto}
-nav .scroll a{flex:none;color:#f3dfe8;text-decoration:none;padding:12px 10px;font-size:14.5px;white-space:nowrap}
+nav .scroll a{flex:none;color:#e6eef8;text-decoration:none;padding:12px 10px;font-size:14.5px;white-space:nowrap}
 nav .scroll a:hover{color:#fff;text-decoration:underline}
 </style>
-<nav><div class="w"><b>Worth the Wait?</b><div class="scroll">
-<a href="#findings">Findings</a><a href="#explorer">Wait explorer</a><a href="#calculator">Calculator</a><a href="#drivers">What drives ratings</a><a href="#psychology">Psychology</a><a href="#now">2025 check</a><a href="#access">Access policy</a><a href="#methods">Methods</a><a href="#phase2">Interviews</a><a href="#phase3">Experiment</a><a href="#about">About</a>
-</div></div></nav>
+<nav><div class="w"><a class="brand" href="#home"><b>Worth the Wait?</b></a><div class="scroll"><a href="#findings" data-nav="findings">Key findings</a><a href="#tracker" data-nav="tracker">Live tracker</a><a href="#segments" data-nav="segments">Guest segments</a><a href="#drivers" data-nav="drivers">What drives ratings</a><a href="#lab" data-nav="lab">Experience Lab</a><a href="#access" data-nav="access">Access policy</a><a href="#methods" data-nav="methods">Data & methods</a><a href="#next" data-nav="next">Research plan</a><a href="#fun" data-nav="fun">Fun stuff</a></div></div></nav>
+<style>
+[data-page]{display:none}[data-page].on{display:block}
+.hm0{background:var(--sky);color:#13253f}
+.hm0 .proj{font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:18px;margin:0 0 8px}
+.hm0 h1{font-size:clamp(34px,5vw,58px);max-width:18ch}
+.hm0 p{font-size:18.5px;max-width:62ch}
+.dir{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.dir a{display:grid;gap:6px;align-content:start;background:#ffffff;color:#14294a;text-decoration:none;border-radius:16px;padding:18px;min-height:150px;border:2px solid transparent;transition:transform .15s,border-color .15s}
+.dir a:hover,.dir a:focus-visible{transform:translateY(-3px);border-color:#14294a}
+.dir .n{font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:14px;color:#2f86d6}
+.dir b{font-family:Outfit,system-ui,sans-serif;font-size:21px;line-height:1.15}
+.dir span{font-size:14.5px;color:#50627b}
+.dir .who{justify-self:start;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#dbeafa;color:#1d4f86;margin-top:auto}
+.dir .who.g{background:#d7f0f3;color:#0b5c67}
+.dir a.new{border-color:#2f86d6}
+.dir a.new .who{background:#2f86d6;color:#fff}
+.dir a.fun{background:#14294a;color:#fff}.dir a.fun span{color:#d3e1f1}.dir a.fun .n{color:#9fd0ff}.dir a.fun:hover{border-color:#ffffff}
+.me{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.mission{font-family:Outfit,system-ui,sans-serif;font-size:clamp(22px,2.6vw,29px);line-height:1.35;font-weight:600;max-width:34ch;margin:6px 0 0}
+.pas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.pas div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pas b{display:block;font-size:16.5px;margin-bottom:2px}
+.pas p{margin:0;font-size:14.5px;color:var(--soft)}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{background:var(--panel);border-radius:99px;padding:6px 12px;font-size:14.5px}
+.pager{display:none;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:26px max(5vw,16px);border-top:1px solid var(--line)}
+.pager.on{display:flex}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:99px;text-decoration:none;font-weight:600;border:1.5px solid var(--line);color:var(--ink)}
+.pager a.nx{background:var(--plum);color:#fff;border-color:var(--plum)}
+footer{background:var(--plum);color:#c9d8ea;font-size:14px;padding:22px max(5vw,16px)}
+@media(max-width:1000px){.dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.me{grid-template-columns:1fr}}
+@media(max-width:520px){.dir,.pas{grid-template-columns:1fr}.dir a{min-height:0}}
+</style>
+<div id="home" data-page="home">
+<header class="band hm0"><div class="w">
+<p class="proj">Arianna Tucker · UC Berkeley · Psychology &amp; Political Science</p>
+<h1>Worth the Wait? A Guest Experience Study</h1>
+<p>What lines, crowds and paid access do to how theme park guests rate their day, which guests feel it most, and what parks can do about it. Built from <b id="hm-posted"></b> historical posted wait times, <b id="hm-rev"></b> guest reviews, and a live tracker I built that records every ride at 10 US parks every 15 minutes.</p>
+<div class="dir" role="navigation" aria-label="Directory">
+<a href="#findings"><span class="n">01</span><b>Key findings</b><span>The 30-minute cliff, six results, and how they connect.</span><span class="who">For operators</span></a>
+<a href="#tracker" class="new"><span class="n">02 · New</span><b>Live wait tracker</b><span>My own dataset: every ride at 10 US parks, every 15 minutes.</span><span class="who">Original data</span></a>
+<a href="#segments"><span class="n">03</span><b>Guest segments</b><span>Families, enthusiasts, budget and once-in-a-lifetime guests.</span><span class="who">For operators</span></a>
+<a href="#drivers"><span class="n">04</span><b>What drives ratings</b><span>Key driver analysis and three psychology theories, tested.</span><span class="who">For operators</span></a>
+<a href="#lab"><span class="n">05</span><b>Guest Experience Lab</b><span>Model how queue design, expectations and endings change ratings.</span><span class="who">For operators</span></a>
+<a href="#access"><span class="n">06</span><b>Access policy</b><span>How disability access works, who qualifies, and the legal debate.</span><span class="who">Policy</span></a>
+<a href="#methods"><span class="n">07</span><b>Data &amp; methods</b><span>2025 check on whether the patterns still hold, plus every method.</span><span class="who">Research</span></a>
+<a href="#next"><span class="n">08</span><b>Research plan</b><span>Guest interviews and a 2×2 experiment at Berkeley.</span><span class="who">Research</span></a>
+<a href="#fun" class="fun" style="grid-column:1/-1"><span class="n">09</span><b>Fun stuff</b><span>Explore ride waits by hour, and see if skipping the line is worth it.</span><span class="who g">For guests</span></a>
+</div>
+</div></header>
+<section class="band" id="about"><div class="w me">
+<div>
+<h2 style="font-size:clamp(20px,2.2vw,24px);color:var(--soft);font-family:Inter,system-ui,sans-serif;font-weight:600">My mission</h2>
+<p class="mission">To understand the people behind the numbers, and to help the places people love make every guest's experience better and fairer.</p>
+<h3 style="margin-top:26px">What I'm passionate about</h3>
+<div class="pas">
+<div><b>Consumer psychology</b><p>Why people decide what they do, and why the same wait can feel fine or unbearable.</p></div>
+<div><b>Guest experience</b><p>Themed entertainment, and the small design choices that shape a whole day.</p></div>
+<div><b>Fairness and access</b><p>How rules like disability access and paid line-skipping are designed, and who they leave out.</p></div>
+<div><b>Mixed-methods research</b><p>Pairing large datasets with real conversations, so the numbers come with reasons.</p></div>
+</div>
+</div>
+<div>
+<h3>About me</h3>
+<p><b>Arianna Tucker</b> · B.A. Psychology &amp; Political Science, Minor in Public Policy · UC Berkeley, expected May 2029</p>
+<p>I study how people think and decide, and I want to use that to understand guests. As a research apprentice in Berkeley's Undergraduate Research Apprentice Program, I interview community members and pair what they tell me with sensor data. My upper-division social psychology coursework shapes the questions here, from expectations to fairness. This project applies the same mix of numbers and conversations to how theme parks turn waiting, planning and paying into part of the experience.</p>
+<p><a class="lnk" href="resume.html" style="color:#fff">View my resume</a></p>
+<p>arianna_tucker@berkeley.edu · <a href="https://www.linkedin.com/in/arianna-tucker">LinkedIn</a></p>
+<h3 style="margin-top:18px">Skills shown here</h3><div class="skills" id="skills"></div>
+</div>
+</div></section>
+</div>
+
 
 <style>
-.hero{background:var(--coral);color:#2b1838}
+.hero{background:var(--sky);color:#13253f}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(34px,4.6vw,54px)}
 .hero .proj{font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:18px;margin:0 0 10px}
 .hero p{font-size:18px}
 .kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-.kf div{background:#fff4ee;border-radius:14px;padding:12px 14px}
+.kf div{background:#f3f8fd;border-radius:14px;padding:12px 14px}
 .kf b{display:block;font-family:Outfit,system-ui,sans-serif;font-size:30px;line-height:1.1}
 .kf span{font-size:14px;display:block}
-.chartcard{background:#fff8f3;color:#2b1838;border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.chartcard{background:#ffffff;color:#14294a;border-radius:18px;padding:clamp(16px,2.5vw,26px)}
 .chartcard h3{font-size:19px;margin-bottom:4px}
-.chartcard .sub{font-size:14.5px;color:#6b5873;margin:0 0 14px}
-.cliff{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:230px;border-bottom:1.5px solid #cdb8c0}
+.chartcard .sub{font-size:14.5px;color:#50627b;margin:0 0 14px}
+.cliff{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:230px;border-bottom:1.5px solid #b9cadb}
 .cliff div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:default}
-.cliff i{display:block;background:#2b1838;border-radius:4px 4px 0 0;min-height:4px}
+.cliff i{display:block;background:#14294a;border-radius:4px 4px 0 0;min-height:4px}
 .cliff div:first-child i{background:#0f7f8f}
 .cliff em{font-style:normal;font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:18px;text-align:center;margin-bottom:4px}
-.cliffx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;font-size:13px;text-align:center;color:#4b3a52}
-.cliffx b{display:block;font-size:13.5px;color:#2b1838}
+.cliffx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;font-size:13px;text-align:center;color:#3d4f68}
+.cliffx b{display:block;font-size:13.5px;color:#14294a}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr}}
 @media(max-width:480px){.kf{grid-template-columns:1fr}.cliffx{font-size:12.5px}}
 </style>
-<header class="band hero"><div class="w">
+<header class="band hero" data-page="findings"><div class="w">
 <div>
 <p class="proj">Worth the Wait? A Guest Experience Study · Arianna Tucker</p>
 <h1>Lines cost theme parks guest goodwill, and the damage starts at 30 minutes</h1>
-<p>An analysis of <b id="h-posted"></b> posted wait times at Walt Disney World and <b id="h-rev"></b> Disneyland guest reviews, with a calculator for whether paying to skip the line is worth it.</p>
+<p>An analysis of <b id="h-posted"></b> posted wait times at Walt Disney World and <b id="h-rev"></b> Disneyland guest reviews, built for park operators: where lines cost guest goodwill, which guests feel it most, and which changes win it back. It also has a calculator for guests deciding whether paying to skip the line is worth it.</p>
 <div class="kf">
 <div><b id="k1"></b><span>stars lost when a review mentions lines, other topics held equal</span></div>
 <div><b id="k2"></b><span>share of 1–2 star reviews once a reported wait passes 30 minutes, up from <span id="k2b" style="display:inline"></span></span></div>
@@ -88,7 +162,7 @@ nav .scroll a:hover{color:#fff;text-decoration:underline}
 <p class="sub">Reviews that state a wait length in minutes or hours. Average star rating under each bar.</p>
 <div class="cliff" id="cliff"></div>
 <div class="cliffx" id="cliffx"></div>
-<p class="src" style="margin:10px 0 0;color:#6b5873" id="cliffn"></p>
+<p class="src" style="margin:10px 0 0;color:#50627b" id="cliffn"></p>
 </figure>
 </div></header>
 
@@ -101,11 +175,11 @@ nav .scroll a:hover{color:#fff;text-decoration:underline}
 .lnk{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:99px;background:var(--plum);color:#fff;text-decoration:none;font-weight:600}
 @media(max-width:760px){.sgrid{grid-template-columns:1fr}}
 </style>
-<section class="band sum" style="padding-block:clamp(28px,4vw,44px)"><div class="w">
+<section class="band sum" data-page="findings" style="padding-block:clamp(28px,4vw,44px)"><div class="w">
 <h2 style="font-size:clamp(24px,3vw,30px)">The project in 30 seconds</h2>
 <div class="sgrid">
-<div><h3>The question</h3><p>Paid line access is now a major product at Disney and Universal. What do lines actually do to how guests rate their day, and when is paying to skip them worth it?</p></div>
-<div><h3>What I did</h3><p>Analyzed millions of wait-time readings and tens of thousands of reviews: coded review text into 12 themes, ran a key driver regression, and built a ride-by-ride time model.</p></div>
+<div><h3>The question</h3><p>Paid line access is now a major product at Disney and Universal. What do lines actually do to how guests rate their day, which guests feel it most, and what can a park do about it?</p></div>
+<div><h3>What I did</h3><p>Analyzed millions of wait-time readings and tens of thousands of reviews: coded review text into 12 themes, ran a key driver regression, tested four guest segments, built a live tracker that collects my own wait data from 10 US parks, and made tools for both sides.</p></div>
 <div><h3>What comes next</h3><p>Guest interviews to explain the patterns the data can only describe: why 30 minutes feels like a breaking point, and how paying changes the wait.</p></div>
 </div>
 <div class="srow"><a class="lnk" href="resume.html">View my resume</a><span>Arianna Tucker · arianna_tucker@berkeley.edu</span></div>
@@ -122,7 +196,29 @@ nav .scroll a:hover{color:#fff;text-decoration:underline}
 @media(max-width:960px){.fl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.fl{grid-template-columns:1fr}}
 </style>
-<section class="band" id="findings"><div class="w">
+<style>
+.dots{background:var(--panel)}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.dc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
+.dc .big{font-family:Outfit,system-ui,sans-serif;font-size:32px;font-weight:700;line-height:1.05;color:var(--coral)}
+.dc h3{font-size:19px;margin:0}
+.dc p{margin:0;font-size:15.5px}
+.dc .imp{border-left:3px solid var(--teal);padding-left:10px;font-size:15px}
+.dc .imp b{color:var(--teal)}
+.evd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
+.evd a{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--ink);background:var(--bg)}
+.evd a:hover{border-color:var(--coral)}
+@media(max-width:1000px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.dg{grid-template-columns:1fr}}
+</style>
+<section class="band dots" id="connections" data-page="findings"><div class="w">
+<h2>Connecting the dots</h2>
+<p class="lede">Each analysis on this site answers one question. Put side by side, they say more. These six connections come from combining results across pages; each links to its evidence.</p>
+<div class="dg" id="dg"></div>
+<p class="src" style="margin-top:16px">Connections combine associations from different datasets (Disneyland reviews, Disney World wait times, Queue-Times averages), so they are hypotheses with support, not proven causes. Several are exactly what the phase 3 experiment and the new wait-time tracker are built to test.</p>
+</div></section>
+
+<section class="band" id="findings" data-page="findings"><div class="w">
 <h2>Six findings, and what a park could do with each</h2>
 <p class="lede">Each finding comes from the data below. The "Park could test" lines are recommendations to try, not proven fixes, since review data shows what goes together, not what causes what.</p>
 <div class="fl" id="fl"></div>
@@ -130,29 +226,29 @@ nav .scroll a:hover{color:#fff;text-decoration:underline}
 
 <style>
 .ex{background:var(--plum);color:#f6ecf2}
-.ex h2{color:#fff}.ex .lede{color:#d9c8e0}
+.ex h2{color:#fff}.ex .lede{color:#c9d8ea}
 .ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
-.ctl label{display:grid;gap:4px;font-size:14px;color:#d9c8e0}
-.ctl select{min-height:44px;font-size:16px;border-radius:10px;border:0;padding:8px 12px;background:#fff4ee;color:#2b1838}
+.ctl label{display:grid;gap:4px;font-size:14px;color:#c9d8ea}
+.ctl select{min-height:44px;font-size:16px;border-radius:10px;border:0;padding:8px 12px;background:#f3f8fd;color:#14294a}
 .exg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
 .hm{display:grid;grid-template-columns:3.2em repeat(15,minmax(0,1fr));gap:2px;font-size:12.5px}
-.hm span{color:#bfaec7;display:flex;align-items:center}
+.hm span{color:#a6b6ca;display:flex;align-items:center}
 .hm .hx{justify-content:center}
 .hm i{display:block;aspect-ratio:1.5;border-radius:3px;cursor:crosshair}
-.hm i.na{background:repeating-linear-gradient(45deg,#3a2150 0 3px,transparent 3px 6px)}
-.leg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#d9c8e0;margin-top:10px}
+.hm i.na{background:repeating-linear-gradient(45deg,#1d3a63 0 3px,transparent 3px 6px)}
+.leg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#c9d8ea;margin-top:10px}
 .leg i{display:block;width:140px;height:10px;border-radius:99px}
 .side{display:grid;gap:16px;align-content:start}
-.st{background:#3a2150;border-radius:14px;padding:16px}
+.st{background:#1d3a63;border-radius:14px;padding:16px}
 .st h3{color:#fff;font-size:16px;margin-bottom:8px}
-.st b{font-family:Outfit,system-ui,sans-serif;font-size:30px;color:#ffb39f}
+.st b{font-family:Outfit,system-ui,sans-serif;font-size:30px;color:#9fd0ff}
 .sb{display:grid;gap:6px}
 .sb div{display:grid;grid-template-columns:5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
 .sb em{display:block;height:20px;background:#ff8a6b;border-radius:0 4px 4px 0}
 @media(max-width:900px){.exg{grid-template-columns:1fr}}
 @media(max-width:520px){.hm{font-size:11px;grid-template-columns:2.6em repeat(15,minmax(0,1fr))}}
 </style>
-<section class="band ex" id="explorer"><div class="w">
+<section class="band ex" id="explorer" data-page="fun"><div class="w">
 <h2>Wait explorer: when each ride's line is longest</h2>
 <p class="lede">Median posted wait for every month and hour, 2015 to early 2020. Hover or tap a cell for the typical range.</p>
 <div class="ctl"><label for="xr">Ride<select id="xr"></select></label></div>
@@ -162,8 +258,8 @@ nav .scroll a:hover{color:#fff;text-decoration:underline}
 <div class="leg"><span>Shorter</span><i id="legbar"></i><span>Longer</span><span id="legmax" style="margin-left:8px"></span></div>
 </div>
 <div class="side">
-<div class="st"><h3>Posted vs. what guests timed</h3><p style="margin:0;color:#eadcf0;font-size:15px" id="xratio"></p></div>
-<div class="st"><h3>Average posted wait by Disney ticket season</h3><div class="sb" id="xseason"></div><p class="src" style="color:#bfaec7;margin:8px 0 0">Median of daily averages. Season is Disney's own price tier for that date.</p></div>
+<div class="st"><h3>Posted vs. what guests timed</h3><p style="margin:0;color:#dbe7f5;font-size:15px" id="xratio"></p></div>
+<div class="st"><h3>Average posted wait by Disney ticket season</h3><div class="sb" id="xseason"></div><p class="src" style="color:#a6b6ca;margin:8px 0 0">Median of daily averages. Season is Disney's own price tier for that date.</p></div>
 </div>
 </div>
 </div></section>
@@ -177,13 +273,16 @@ nav .scroll a:hover{color:#fff;text-decoration:underline}
 .rides{display:grid;gap:6px}
 .rides label{display:flex;gap:10px;align-items:center;font-weight:400;min-height:36px}
 .rides input{width:20px;height:20px;accent-color:var(--coral)}
+.rides{max-height:430px;overflow:auto;padding-right:4px}
+.rsub{margin:8px 0 2px;font-size:13.5px;font-weight:600;color:var(--soft)}
+.est{font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:2px}
 .pre{display:flex;flex-wrap:wrap;gap:6px}
 .pre button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:40px;font-size:14px;cursor:pointer}
 .pre button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
 .out{display:grid;gap:18px;align-content:start}
 .verdict{background:var(--plum);color:#fff;border-radius:18px;padding:clamp(18px,3vw,28px)}
 .verdict h3{font-size:clamp(22px,2.6vw,30px);color:#fff;margin-bottom:8px}
-.verdict p{margin:0;color:#eadcf0}
+.verdict p{margin:0;color:#dbe7f5}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .nums div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .nums b{display:block;font-family:Outfit,system-ui,sans-serif;font-size:28px;line-height:1.1}
@@ -198,9 +297,9 @@ nav .scroll a:hover{color:#fff;text-decoration:underline}
 @media(max-width:900px){.calc{grid-template-columns:1fr}}
 @media(max-width:520px){.nums{grid-template-columns:1fr}.tlr{grid-template-columns:6.5em minmax(0,1fr) 4em}}
 </style>
-<section class="band" id="calculator"><div class="w">
+<section class="band" id="calculator" data-page="fun"><div class="w">
 <h2>Is paying to skip the line worth it?</h2>
-<p class="lede">Pick a park, month and rides. The model walks through your day ride by ride, using historical waits for each hour, and compares standby with a paid lane.</p>
+<p class="lede">Pick a park, month and rides. The model walks through your day ride by ride, using historical waits for each hour, and compares standby with a paid lane. Each park now lists every major ride: 12 with full hourly history, and 32 more estimated from their 2025 averages (marked <i>est.</i>).</p>
 <div class="calc">
 <form class="form" id="cf">
 <div class="two">
@@ -232,6 +331,7 @@ nav .scroll a:hover{color:#fff;text-decoration:underline}
 <div class="tlw"><h3 style="font-size:16px;margin-bottom:2px">Waiting time per ride</h3><div id="tl"></div>
 <div class="tlk"><span><i style="background:var(--deep)"></i>Standby</span><span><i style="background:var(--teal)"></i>Paid lane</span></div></div>
 <p class="src" style="margin:0">Typical day uses median waits; the range uses lighter (25th percentile) and busier (75th percentile) days. Hour-by-hour patterns come from 2015 to early 2020; by default each ride is scaled to its 2025 average, which for most rides is about half the 2019 level. The $150 ticket and 10-minute paid-lane wait are example values; change them to match your trip. Recent Lightning Lane prices: Multi Pass about $25–42 and Premier Pass about $189–429 per person on peak dates in early 2026 (<a href="https://insidethemagic.net/?p=814504">Inside the Magic</a>). Assumes 10 minutes to walk between rides and that your park is open 12 hours.</p>
+<p class="src" style="margin:0"><b>Rides marked est.</b> have no hour-by-hour history. Their level comes from Queue-Times' 2025 average posted wait for that ride; their pattern by month and hour is borrowed from the tracked rides in the same park, and the posted-vs-timed adjustment uses that park's average. Ride lengths are approximate. To test the method, I hid each of the 12 tracked rides in turn and estimated it from the others in its park: hour by hour, the estimates were off by a median of 21%, more for rides with unusual daily rhythms (Kilimanjaro Safaris is busiest early) and in EPCOT, which has only two tracked rides. Treat these as rough estimates.</p>
 </div>
 </div>
 </div></section>
@@ -258,7 +358,7 @@ td.n{font-variant-numeric:tabular-nums}
 @media(max-width:900px){.drg{grid-template-columns:1fr}}
 @media(max-width:520px){.dv .r,.dvx{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:13.5px}}
 </style>
-<section class="band dr" id="drivers"><div class="w">
+<section class="band dr" id="drivers" data-page="drivers"><div class="w">
 <h2>What raises and lowers a guest's rating</h2>
 <p class="lede">A key driver regression on all reviews: star rating against twelve coded themes, controlling for park and review length. Each bar is the change in average stars when a review mentions that theme. Lines show the 95% confidence interval.</p>
 <div class="dv" id="dv" style="max-width:980px"></div>
@@ -276,43 +376,43 @@ td.n{font-variant-numeric:tabular-nums}
 
 <style>
 .ps{background:var(--plum);color:#f6ecf2}
-.ps h2,.ps h3{color:#fff}.ps .lede{color:#d9c8e0}
+.ps h2,.ps h3{color:#fff}.ps .lede{color:#c9d8ea}
 .th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 34px}
-.tc{background:#3a2150;border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
-.tc p{margin:0;font-size:15.5px;color:#eadcf0}
-.tc .ref{font-size:13.5px;color:#bfaec7}
+.tc{background:#1d3a63;border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
+.tc p{margin:0;font-size:15.5px;color:#dbe7f5}
+.tc .ref{font-size:13.5px;color:#a6b6ca}
 .chip{justify-self:start;border-radius:99px;padding:4px 12px;font-size:13.5px;font-weight:600}
-.chip.y{background:#3fd0e2;color:#10272b}.chip.m{background:#ffe08a;color:#3a2a00}.chip.n{background:#bfaec7;color:#2b1838}
+.chip.y{background:#3fd0e2;color:#10272b}.chip.m{background:#ffe08a;color:#3a2a00}.chip.n{background:#a6b6ca;color:#14294a}
 .pe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
-.pec{background:#fff8f3;color:#2b1838;border-radius:18px;padding:clamp(16px,2.5vw,26px)}
-.pec h3{color:#2b1838;font-size:18px;margin-bottom:4px}
+.pec{background:#ffffff;color:#14294a;border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.pec h3{color:#14294a;font-size:18px;margin-bottom:4px}
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:14px}
-.pg .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;height:200px;border-bottom:1.5px solid #cdb8c0}
+.pg .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;height:200px;border-bottom:1.5px solid #b9cadb}
 .pg .gr div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .pg .gr i{display:block;border-radius:4px 4px 0 0}
 .pg .gr em{font-style:normal;font-family:Outfit,system-ui,sans-serif;font-weight:700;text-align:center;font-size:17px;margin-bottom:4px}
-.pg .lb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px;text-align:center;color:#4b3a52;margin-top:6px}
+.pg .lb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px;text-align:center;color:#3d4f68;margin-top:6px}
 .pg h4{margin:0 0 6px;font-size:15px;text-align:center}
-.pk{display:flex;gap:16px;font-size:13.5px;color:#4b3a52;margin-top:12px;flex-wrap:wrap}
+.pk{display:flex;gap:16px;font-size:13.5px;color:#3d4f68;margin-top:12px;flex-wrap:wrap}
 .pk i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.ps ul{padding-left:1.1em;color:#eadcf0}.ps li{margin-bottom:8px}
+.ps ul{padding-left:1.1em;color:#dbe7f5}.ps li{margin-bottom:8px}
 @media(max-width:900px){.th,.pe{grid-template-columns:1fr}}
 </style>
-<section class="band ps" id="psychology"><div class="w">
+<section class="band ps" id="psychology" data-page="drivers"><div class="w">
 <h2>Testing the psychology of waiting</h2>
 <p class="lede">Three theories from social and cognitive psychology, each turned into a prediction the reviews could confirm or reject. All three tests were run in R and reported whatever the result.</p>
 <div class="th" id="th"></div>
 <div class="pe">
 <div class="pec">
 <h3>A strong ending cuts the damage from long lines</h3>
-<p style="margin:0;font-size:14.5px;color:#6b5873">Share of 1–2 star reviews, by whether the review mentions lines and whether it mentions a strong ending (fireworks, a night show, an evening parade).</p>
+<p style="margin:0;font-size:14.5px;color:#50627b">Share of 1–2 star reviews, by whether the review mentions lines and whether it mentions a strong ending (fireworks, a night show, an evening parade).</p>
 <div class="pg" id="pg"></div>
-<div class="pk"><span><i style="background:#0f7f8f"></i>No line mentions</span><span><i style="background:#2b1838"></i>Mentions lines</span></div>
+<div class="pk"><span><i style="background:#0f7f8f"></i>No line mentions</span><span><i style="background:#14294a"></i>Mentions lines</span></div>
 </div>
 <div>
 <h3>What the peak-end result means</h3>
 <ul id="peul"></ul>
-<p class="src" style="color:#bfaec7">Regression controls for the other themes, park and review length. Associations, not causes: guests who stay for the fireworks may also be having a better day overall. A controlled experiment (phase 3) can separate the two.</p>
+<p class="src" style="color:#a6b6ca">Regression controls for the other themes, park and review length. Associations, not causes: guests who stay for the fireworks may also be having a better day overall. A controlled experiment (phase 3) can separate the two.</p>
 </div>
 </div>
 </div></section>
@@ -333,7 +433,167 @@ td.n{font-variant-numeric:tabular-nums}
 @media(max-width:900px){.nw{grid-template-columns:1fr}}
 @media(max-width:520px){.db .r,.dbx{grid-template-columns:7em minmax(0,1fr) 5.5em;font-size:13.5px}}
 </style>
-<section class="band" id="now"><div class="w">
+<style>
+.lab .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.tagp{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--panel);color:var(--deep)}
+.seg{display:grid;gap:6px}
+.seg .opts{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;font-size:14.5px;cursor:pointer;text-align:left}
+.seg button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.rng{display:grid;gap:4px}
+.rng .top{display:flex;justify-content:space-between;font-weight:600;font-size:14.5px}
+.rng .top b{font-family:Outfit,system-ui,sans-serif;font-size:20px}
+.rng input{width:100%;accent-color:var(--coral);min-height:32px}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-family:Outfit,system-ui,sans-serif;font-size:clamp(44px,6vw,64px);line-height:1;color:#fff}
+.wf{display:grid;gap:8px}
+.wfr{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14.5px}
+.wfr .tr{position:relative;height:22px;background:var(--panel);border-radius:4px}
+.wfr .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
+.wfr .tr .zero{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--soft);left:50%}
+.wfr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ev{display:inline-block;font-size:11.5px;font-weight:600;border-radius:99px;padding:0 7px;margin-left:4px;vertical-align:1px;border:1px solid}
+.ev.m{color:var(--teal);border-color:var(--teal)}.ev.d{color:var(--deep);border-color:var(--deep)}.ev.a{color:var(--soft);border-color:var(--soft);border-style:dashed}
+.bf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bf div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.bf span{display:block;font-size:13.5px;color:var(--soft)}
+.bf b{font-size:16px}
+.lev{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.lev li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.lev li b.g{color:var(--teal);font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bf{grid-template-columns:1fr}.wfr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.2em;font-size:13.5px}}
+</style>
+<section class="band lab" id="lab" data-page="lab"><div class="w">
+<div class="head"><h2>Guest Experience Lab</h2><span class="tagp">Illustrative prototype, not a validated prediction model</span></div>
+<p class="lede">The guest calculator (in Fun stuff) takes the guest's side. This tool takes the park's: if you run the ride, which changes would most improve how guests rate the day? Set a scenario and the model combines the effects found in 42,656 reviews, marking how strong the evidence is for each one.</p>
+<div class="calc">
+<form class="form" id="lf">
+<div class="rng"><div class="top"><label for="lact">Actual wait</label><b id="lactv"></b></div><input type="range" id="lact" min="5" max="120" step="5" value="45"></div>
+<div class="rng"><div class="top"><label for="lpost">Posted wait</label><b id="lpostv"></b></div><input type="range" id="lpost" min="5" max="150" step="5" value="60"></div>
+<div class="seg"><span style="font-weight:600;font-size:14.5px">Queue environment</span><div class="opts" id="lq" role="group" aria-label="Queue environment"><button type="button" data-v="0" aria-pressed="true">Standard queue</button><button type="button" data-v="1" aria-pressed="false">Immersive themed queue</button><button type="button" data-v="2" aria-pressed="false">Interactive entertainment</button></div></div>
+<div class="seg"><span style="font-weight:600;font-size:14.5px">End-of-day experience</span><div class="opts" id="le" role="group" aria-label="End-of-day experience"><button type="button" data-v="0" aria-pressed="true">Ordinary departure</button><button type="button" data-v="1" aria-pressed="false">Memorable nighttime spectacular</button></div></div>
+<div><h3 style="font-size:16px;margin:4px 0 8px">Behavioral factors to investigate</h3>
+<div class="bf">
+<div><span>Wait expectations</span><b id="bf1"></b></div>
+<div><span>Reported wait threshold</span><b id="bf2"></b></div>
+<div><span>Queue engagement</span><b id="bf3"></b></div>
+<div><span>Peak-end intervention</span><b id="bf4"></b></div>
+</div></div>
+</form>
+<div class="out">
+<div class="verdict"><div class="score"><b id="lscore"></b><span style="color:#dbe7f5">illustrative star rating, out of 5</span></div><p id="lsum" style="margin-top:8px"></p></div>
+<div class="tlw"><h3 style="font-size:16px;margin-bottom:6px">How the rating is built</h3><div class="wf" id="lwf"></div>
+<p class="src" style="margin:10px 0 0"><span class="ev m">measured</span> effect found in the reviews · <span class="ev d">direction only</span> right direction, not statistically significant · <span class="ev a">assumption</span> not supported by the reviews yet; a placeholder to test</p></div>
+<div><h3 style="font-size:16px;margin-bottom:8px">Biggest levers for this scenario</h3><ul class="lev" id="llev"></ul></div>
+</div>
+</div>
+<p class="src" style="margin-top:18px"><b>How it works.</b> The starting point is the average rating of Disneyland reviews that report a wait under 30 minutes (<span id="lmn"></span>). The wait penalty steps down by reported-wait band, matching the 30-minute cliff. A strong ending keeps only <span id="lmk"></span> of the line penalty and adds the bonus that fireworks or a night show give reviews without long lines, both from the peak-end test. The expectation effect is half the gap between "shorter than expected" and "longer than expected" reviews. Reviews that mention engaging queues scored no differently (n = 347, p = 0.81), so the queue effects are placeholders: an immersive queue is set to cancel 10% of the wait penalty and interactive entertainment 20%, the kind of effect the occupied-time research of Maister (1985) would predict. All of these are associations from reviews, not causal effects.</p>
+<p class="src" style="margin:6px 0 0"><b>Next step.</b> Future experimental results could quantify the effects of these interventions on satisfaction and perceived fairness. Once the phase 3 experiment collects original data, its estimated effects can replace the placeholders, and the Lab can model satisfaction under different conditions with real confidence ranges.</p>
+</div></section>
+
+<style>
+.sgc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.sc h3{font-size:18px;margin:0}
+.sc .hyp{font-size:14px;color:var(--soft);margin:0}
+.sc .vd{justify-self:start;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--panel);color:var(--deep)}
+.sc .sst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sc .sst div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.sc .sst b{display:block;font-family:Outfit,system-ui,sans-serif;font-size:22px;line-height:1.1}
+.sc .sst span{font-size:12.5px;color:var(--soft);display:block}
+.sc p{margin:0;font-size:14.5px}
+.sc .mv{border-top:1px solid var(--line);padding-top:10px}
+.sc .mv strong{color:var(--teal)}
+.hmw{overflow-x:auto;margin-top:6px}
+.hmt{border-collapse:separate;border-spacing:3px;font-size:14px;min-width:640px;width:100%}
+.hmt th{font-weight:600;text-align:left;padding:4px 6px;font-size:13px;color:var(--soft)}
+.hmt td{text-align:center;padding:8px 4px;border-radius:6px;font-variant-numeric:tabular-nums;font-weight:600}
+.hmt td.l{text-align:left;font-weight:600;color:var(--ink);background:none}
+.pb{display:grid;gap:8px}
+.pbr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14.5px}
+.pbr .tr{height:20px;background:var(--panel);border-radius:4px;position:relative}
+.pbr .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--deep);border-radius:4px}
+.pbr.all .tr i{background:var(--soft)}
+.uni{background:var(--plum);color:#fff;border-radius:18px;padding:clamp(18px,3vw,26px);margin-top:20px}
+.uni h3{color:#fff}.uni p{color:#dbe7f5;margin:0}
+.sg2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:26px}
+@media(max-width:1100px){.sgc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.sg2{grid-template-columns:1fr}}
+@media(max-width:600px){.sgc{grid-template-columns:1fr}.pbr{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;font-size:13.5px}}
+</style>
+<style>
+.trk{background:var(--sky);color:#13253f}
+.trk .lede{color:#3d4f68}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{background:#ffffff;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;color:#13253f}
+.chips span b{font-family:Outfit,system-ui,sans-serif}
+.qt{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:#13253f;background:#ffffff;border:2px solid #13253f;border-radius:10px;padding:6px 12px;text-decoration:none}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.tkc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
+.tkc h3{font-size:18px;margin-bottom:2px}
+.tkc .src{margin:0 0 10px}
+.tkc.wide{grid-column:1/-1}
+.pbar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em 4.6em;gap:10px;align-items:center;font-size:14.5px;margin-top:7px}
+.pbar .tr{height:20px;background:var(--panel);border-radius:4px;position:relative}
+.pbar .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.pbar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pbar.h{font-size:12.5px;color:var(--soft);font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--soft);margin-top:10px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tsel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.tsel select{min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:8px 12px;background:var(--card);color:var(--ink)}
+.rtab{width:100%;border-collapse:collapse;font-size:14.5px}
+.rtab th{text-align:right;font-size:12.5px;color:var(--soft);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+.rtab th:first-child,.rtab td:first-child{text-align:left}
+.rtab td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.nowl{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.nowl li{display:flex;justify-content:space-between;gap:10px;background:var(--panel);border-radius:10px;padding:9px 12px;font-size:14.5px}
+.nowl b{font-family:Outfit,system-ui,sans-serif}
+.qlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.qlist li{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15px}
+.tmsg{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px}
+.svgc{width:100%;height:auto;display:block}
+@media(max-width:900px){.tg{grid-template-columns:1fr}.qlist{grid-template-columns:1fr}}
+@media(max-width:560px){.pbar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em 3.8em;font-size:13px}.rtab{font-size:13px}}
+</style>
+<section class="band trk" id="tracker" data-page="tracker"><div class="w">
+<h2>Live wait tracker: 10 US parks, every 15 minutes</h2>
+<p class="lede">Everything else on this site uses public data that ends in 2020. This is my own dataset. An automated pipeline I built records the posted wait at every ride in all six Disney parks and four Universal parks in the US, every 15 minutes, in the paid-access era and including Epic Universe. This page updates itself as the data grows.</p>
+<div class="chips" id="tchips"><span>Loading the latest data…</span></div>
+<p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="qt" href="https://queue-times.com/" rel="noopener">Powered by Queue-Times.com</a><a href="https://github.com/ariannatucker/park-wait-tracker" style="color:#1d4f86;font-weight:600">Pipeline code and raw data on GitHub</a></p>
+</div></section>
+<section class="band" id="tracker-data" data-page="tracker"><div class="w">
+<div id="tbody"><p class="tmsg" id="tmsg">Loading live data from GitHub…</p></div>
+<div class="tkc" style="margin-top:22px"><h3>Questions this dataset is built to answer</h3><p class="src">Hypotheses to test once a few weeks of data are in. Nothing here is a finding yet.</p>
+<ul class="qlist">
+<li><b>Epic Universe:</b> does the newest park have the longest lines in the US, and do its lines stay past the 30-minute cliff longer than Disney's?</li>
+<li><b>The cliff today:</b> what share of the day do headliners spend above 30 minutes, where review ratings start to drop?</li>
+<li><b>Best time to ride:</b> do all ten parks peak at the same hour, or does the best time differ by resort?</li>
+<li><b>Reliability:</b> which rides break down most, and are newer rides less reliable? Closures hurt ratings more than anything else in the reviews.</li>
+<li><b>Seasons:</b> how far do waits fall after the holidays, and does the drop differ between Disney and Universal?</li>
+<li><b>Paid access:</b> are standby waits longest on the rides sold as single-ride paid passes?</li>
+</ul></div>
+<p class="src" style="margin-top:14px"><b>How it works.</b> A GitHub Action runs a Python script every 15 minutes that reads current posted waits from Queue-Times and saves them to the repository (GitHub sometimes runs it late, so some gaps are normal). Snapshots are skipped when a park has no ride open. Averages use "queue rides", ones whose posted wait reached 10 minutes at least once, so shows and walk-throughs don't pull them down. Uptime is the share of snapshots, while the park had rides running, when that ride was open; a ride closed for a long refurbishment shows near 0%. Times are each park's local time. These are posted waits, which in the historical data ran longer than what guests actually waited.</p>
+</div></section>
+
+<section class="band" id="segments" data-page="segments"><div class="w">
+<div class="head" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px"><h2>Who are the guests? A segmentation study</h2><span class="tagp">Hypothesized segments, tested in reviews</span></div>
+<p class="lede">Parks don't serve one average guest. I tested four hypothesized segments by flagging reviews where guests describe themselves: bringing kids, holding an annual pass or visiting "many times", watching the budget, or making a first or once-in-a-lifetime trip. <span id="sgany"></span> These are hypotheses to investigate, not established guest types.</p>
+<div class="sgc" id="sgc"></div>
+<div class="sg2">
+<div><h3 style="font-size:18px;margin-bottom:2px">What each segment talks about more, or less, than its own average</h3>
+<p class="src" style="margin:0 0 8px">1.00 = the segment's typical rate across these ten topics. Teal: emphasized more; coral: less.</p>
+<div class="hmw"><table class="hmt" id="sghm"></table></div></div>
+<div><h3 style="font-size:18px;margin-bottom:2px">Who loses the most stars to lines?</h3>
+<p class="src" style="margin:0 0 10px">Average rating of reviews that mention lines minus those that don't.</p>
+<div class="pb" id="sgpb"></div>
+<p class="src" style="margin:10px 0 0" id="sgpbn"></p></div>
+</div>
+<div class="uni"><h3>What holds for every segment</h3><p id="sguni"></p></div>
+<p class="src" style="margin-top:16px"><b>How to read this.</b> Segments come from keyword cues in each review (for example "our kids", "annual pass", "on a budget", "first time"), so a review can fit several segments or none. The comparisons are associations, not causes. Flagged reviews run longer and mention every topic more often, so the topic chart compares each segment with its own average rather than with all reviews. The budget cue includes bringing your own food, which partly explains that segment's focus on food. Significance: Welch t-tests for ratings, chi-square tests for topic mentions, and a regression with a lines × segment interaction for the line penalty. Code: script 08 in the R project. The next step is to check these segments in the phase 2 interviews, with a screening question that asks guests which type fits them.</p>
+</div></section>
+
+<section class="band" id="now" data-page="methods"><div class="w">
 <h2>The 2025 check: standby waits are about half what they were in 2019</h2>
 <p class="lede">The historical data ends in early 2020, before paid Lightning Lane. To check whether the patterns still apply, I compared each ride's average posted wait in 2019 and 2025 using Queue-Times, which has tracked both years the same way.</p>
 <div class="nw">
@@ -394,7 +654,7 @@ td.n{font-variant-numeric:tabular-nums}
 @media(max-width:900px){.lanes,.acg{grid-template-columns:1fr}}
 @media(max-width:560px){.sides{grid-template-columns:1fr}}
 </style>
-<section class="band ac" id="access"><div class="w">
+<section class="band ac" id="access" data-page="access"><div class="w">
 <h2>The policy side: when skipping the line is an accommodation</h2>
 <p class="lede">Paid lanes are not the only way past the standby line. Disney's Disability Access Service (DAS) lets eligible guests with disabilities skip it too, and changes to who qualifies have become a legal and governance question. Everyone shares the same ride capacity, so fairness, access and wait times are all part of one system.</p>
 <div class="lanes">
@@ -477,7 +737,7 @@ td.n{font-variant-numeric:tabular-nums}
 .mt ul{padding-left:1.1em;margin:.4em 0}.mt li{margin-bottom:8px;font-size:15.5px}
 @media(max-width:820px){.mt{grid-template-columns:1fr}}
 </style>
-<section class="band" id="methods"><div class="w">
+<section class="band" id="methods" data-page="methods"><div class="w">
 <h2>Data, methods and limits</h2>
 <div class="mt">
 <div><h3>Data</h3><ul id="mdata"></ul>
@@ -489,6 +749,7 @@ td.n{font-variant-numeric:tabular-nums}
 <li><b>Psychology tests.</b> Phrase dictionaries for "shorter/longer than expected", engaging queues, and strong endings; the peak-end test uses a lines × ending interaction term, checked by park and with a logistic regression of 1–2 star reviews.</li>
 <li><b>Statistical tests.</b> Chi-square test across wait buckets (p &lt; 0.001), two-proportion test for the 30-minute jump (p &lt; 0.001, 95% CI 10.5 to 21 points), and a paired Wilcoxon signed-rank test for actual vs. posted waits (p &lt; 0.001).</li>
 <li><b>Tools.</b> Analysis in R (lm, chisq.test, prop.test, wilcox.test); site data prepared in Python.</li>
+<li><b>Guest segments.</b> Keyword cues flag four hypothesized segments (a review can fit several); each is compared with all other reviews on rating (Welch t-test), topic mentions (chi-square), what drives its rating (regression within the segment) and its line penalty (lines × segment interaction).</li>
 <li><b>Calculator.</b> Steps through the chosen rides in order, looking up the median (and 25th and 75th percentile) posted wait for that ride, month and hour.</li>
 </ul></div>
 <div><h3>Limits to keep in mind</h3><ul>
@@ -504,19 +765,19 @@ td.n{font-variant-numeric:tabular-nums}
 
 <style>
 .p2{background:var(--plum);color:#f6ecf2}
-.p2 h2,.p2 h3{color:#fff}.p2 p{color:#d9c8e0}
+.p2 h2,.p2 h3{color:#fff}.p2 p{color:#c9d8ea}
 .qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;margin:20px 0 30px}
 .q{border-top:2px solid var(--coral);padding-top:10px}.q p{margin:0}
-details{background:#3a2150;border-radius:14px;margin-top:10px;padding:0 18px}
+details{background:#1d3a63;border-radius:14px;margin-top:10px;padding:0 18px}
 summary{cursor:pointer;padding:14px 0;font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:18px;color:#fff;min-height:44px}
-summary span{font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:14px;color:#bfaec7;margin-left:8px}
-details ol{margin:0 0 16px;padding-left:1.3em;color:#eadcf0}
+summary span{font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:14px;color:#a6b6ca;margin-left:8px}
+details ol{margin:0 0 16px;padding-left:1.3em;color:#dbe7f5}
 details li{margin-bottom:10px}
-details li em{display:block;font-style:normal;color:#bfaec7;font-size:14.5px}
-.p2 .btn{background:var(--coral);color:#2b1838;border:0;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+details li em{display:block;font-style:normal;color:#a6b6ca;font-size:14.5px}
+.p2 .btn{background:var(--coral);color:#14294a;border:0;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
 @media(max-width:700px){.qg{grid-template-columns:1fr}}
 </style>
-<section class="band p2" id="phase2"><div class="w">
+<section class="band p2" id="phase2" data-page="next"><div class="w">
 <h2>Phase 2: interviews to explain the numbers</h2>
 <p>The data shows <i>what</i> happens: ratings fall past 30 minutes, closures hurt more than lines, priority access goes with happier reviews. It cannot say <i>why</i>. Sixteen guest interviews, starting January 2027, will test four explanations.</p>
 <div class="qg" id="qg"></div>
@@ -541,7 +802,7 @@ details li em{display:block;font-style:normal;color:#bfaec7;font-size:14.5px}
 @media(max-width:900px){.xg{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}.cells{grid-template-columns:5.5em repeat(2,minmax(0,1fr));font-size:13.5px}}
 </style>
-<section class="band x3" id="phase3"><div class="w">
+<section class="band x3" id="phase3" data-page="next"><div class="w">
 <div><h2>Phase 3: an experiment at Berkeley</h2>
 <p class="lede" style="margin:0">Reviews can't separate cause from coincidence, and the expectation test had too few reviews to settle. A short online experiment can do both: every participant reads the same 30-minute wait, and only the conditions change.</p></div>
 <div class="xg">
@@ -583,19 +844,12 @@ details li em{display:block;font-style:normal;color:#bfaec7;font-size:14.5px}
 .ab .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .skills{display:flex;flex-wrap:wrap;gap:8px}
 .skills span{background:var(--panel);border-radius:99px;padding:6px 12px;font-size:14.5px}
-footer{background:var(--plum);color:#d9c8e0;font-size:14px;padding:22px max(5vw,16px)}
+footer{background:var(--plum);color:#c9d8ea;font-size:14px;padding:22px max(5vw,16px)}
 @media(max-width:820px){.ab .w{grid-template-columns:1fr}}
 </style>
-<section class="band ab" id="about"><div class="w">
-<div>
-<h2>About the researcher</h2>
-<p><b>Arianna Tucker</b> · B.A. Psychology &amp; Political Science · UC Berkeley, expected May 2029</p>
-<p>I study how people think and decide, and I want to use that to understand guests. As a research apprentice in Berkeley's Undergraduate Research Apprentice Program, I interview community members and pair what they tell me with sensor data. My upper-division social psychology coursework shapes the questions here, from expectations to fairness. This project applies the same mix of numbers and conversations to how theme parks turn waiting, planning and paying into part of the experience.</p>
-<p>arianna_tucker@berkeley.edu · <a href="resume.html">Resume</a></p>
-</div>
-<div><h3>Skills shown here</h3><div class="skills" id="skills"></div></div>
-</div></section>
-<footer><div class="w">Independent student project. Not affiliated with, sponsored by or endorsed by The Walt Disney Company, Universal Destinations &amp; Experiences, TouringPlans or TripAdvisor. Data: TouringPlans wait-time data via the <a href="https://github.com/LucyMcGowan/touringplans" style="color:#ffb39f">touringplans</a> package; Disneyland TripAdvisor reviews (Kaggle "Disneyland Reviews" dataset) and Disneyland crowd levels via <a href="https://github.com/ennegineer/DisneyETL" style="color:#ffb39f">DisneyETL</a>.</div></footer>
+
+<div class="pager" id="pager"></div>
+<footer><div class="w">Independent student project. Not affiliated with, sponsored by or endorsed by The Walt Disney Company, Universal Destinations &amp; Experiences, TouringPlans or TripAdvisor. Data: TouringPlans wait-time data via the <a href="https://github.com/LucyMcGowan/touringplans" style="color:#9fd0ff">touringplans</a> package; Disneyland TripAdvisor reviews (Kaggle "Disneyland Reviews" dataset) and Disneyland crowd levels via <a href="https://github.com/ennegineer/DisneyETL" style="color:#9fd0ff">DisneyETL</a>.</div></footer>
 
 <script>
 const W={"rides":[{"key":"alien_saucers","name":"Alien Swirling Saucers","short":"Alien Saucers","park":"HS","land":"Toy Story Land","duration":2.5,"n_posted":71224,"days":623},{"key":"expedition_everest","name":"Expedition Everest - Legend of the Forbidden Mountain","short":"Expedition Everest","park":"AK","land":"Asia","duration":4.0,"n_posted":196790,"days":1891},{"key":"flight_of_passage","name":"Avatar Flight of Passage","short":"Flight of Passage","park":"AK","land":"Pandora - The World of Avatar","duration":6.0,"n_posted":122426,"days":1021},{"key":"kilimanjaro_safaris","name":"Kilimanjaro Safaris","short":"Kilimanjaro Safaris","park":"AK","land":"Africa","duration":20.0,"n_posted":192106,"days":1893},{"key":"navi_river","name":"Na'vi River Journey","short":"Na'vi River","park":"AK","land":"Pandora - The World of Avatar","duration":5.0,"n_posted":119678,"days":1018},{"key":"pirates_of_caribbean","name":"Pirates of the Caribbean","short":"Pirates of Caribbean","park":"MK","land":"Adventureland","duration":7.5,"n_posted":211674,"days":1763},{"key":"rock_n_rollercoaster","name":"Rock 'n' Roller Coaster Starring Aerosmith","short":"Rock Coaster","park":"HS","land":"Sunset Boulevard","duration":1.5,"n_posted":206643,"days":1880},{"key":"seven_dwarfs_train","name":"Seven Dwarfs Mine Train","short":"7 Dwarfs Train","park":"MK","land":"Fantasyland","duration":3.0,"n_posted":235378,"days":1897},{"key":"slinky_dog","name":"Slinky Dog Dash","short":"Slinky Dog","park":"HS","land":"Toy Story Land","duration":3.0,"n_posted":70602,"days":623},{"key":"soarin","name":"Soarin' Around the World","short":"Soarin'","park":"EPCOT","land":"World Nature","duration":8.0,"n_posted":207940,"days":1752},{"key":"spaceship_earth","name":"Spaceship Earth","short":"Spaceship Earth","park":"EPCOT","land":"World Celebration","duration":16.0,"n_posted":210845,"days":1896},{"key":"toy_story_mania","name":"Toy Story Mania!","short":"Toy Story Mania!","park":"HS","land":"Toy Story Land","duration":6.5,"n_posted":210688,"days":1887}],"grid":{"alien_saucers":{"1-8":[5,30,40],"1-9":[25,35,45],"1-10":[35,40,50],"1-11":[35,40,50],"1-12":[35,40,45],"1-13":[30,40,45],"1-14":[35,40,50],"1-15":[30,35,45],"1-16":[30,35,45],"1-17":[25,30,40],"1-18":[20,30,35],"1-19":[10,15,25],"1-20":[5,10,20],"1-21":[5,10,20],"1-22":[5,5,10],"2-8":[5,30,45],"2-9":[35,45,50],"2-10":[40,45,55],"2-11":[40,45,55],"2-12":[40,40,50],"2-13":[35,40,50],"2-14":[35,40,45],"2-15":[35,40,45],"2-16":[30,35,40],"2-17":[30,35,40],"2-18":[25,30,35],"2-19":[10,15,25],"2-20":[5,5,10],"2-21":[5,10,20],"3-8":[5,10,35],"3-9":[25,40,50],"3-10":[40,45,50],"3-11":[45,50,55],"3-12":[40,45,50],"3-13":[40,45,50],"3-14":[40,45,55],"3-15":[35,40,45],"3-16":[34,40,45],"3-17":[30,35,40],"3-18":[30,35,40],"3-19":[20,30,35],"3-20":[5,10,15],"3-21":[5,5,10],"3-22":[5,5,5],"4-8":[5,5,10],"4-9":[20,32,40],"4-10":[40,40,50],"4-11":[40,40,50],"4-12":[35,40,45],"4-13":[35,40,50],"4-14":[35,40,45],"4-15":[30,40,44],"4-16":[30,35,40],"4-17":[25,30,35],"4-18":[25,30,35],"4-19":[20,25,30],"4-20":[5,10,15],"5-8":[5,5,10],"5-9":[20,35,45],"5-10":[35,40,45],"5-11":[35,40,45],"5-12":[35,40,45],"5-13":[30,35,40],"5-14":[30,35,40],"5-15":[30,30,35],"5-16":[25,30,35],"5-17":[25,30,35],"5-18":[25,30,35],"5-19":[25,30,35],"5-20":[10,15,20],"5-21":[5,5,10],"5-22":[5,5,5],"6-8":[5,5,35],"6-9":[20,35,45],"6-10":[35,40,45],"6-11":[40,40,45],"6-12":[35,40,45],"6-13":[35,40,45],"6-14":[35,40,45],"6-15":[30,35,40],"6-16":[30,35,40],"6-17":[25,30,35],"6-18":[30,30,35],"6-19":[25,30,35],"6-20":[10,15,25],"6-21":[5,5,25],"6-22":[5,5,50],"7-8":[10,20,30],"7-9":[25,35,40],"7-10":[35,40,45],"7-11":[35,40,50],"7-12":[35,40,45],"7-13":[35,40,45],"7-14":[35,40,45],"7-15":[30,35,45],"7-16":[30,35,45],"7-17":[30,35,40],"7-18":[30,35,45],"7-19":[30,35,45],"7-20":[15,25,35],"7-21":[15,25,30],"7-22":[5,10,25],"8-8":[10,20,30],"8-9":[25,30,40],"8-10":[30,35,40],"8-11":[35,40,40],"8-12":[35,40,40],"8-13":[35,35,40],"8-14":[30,40,45],"8-15":[30,35,40],"8-16":[25,30,40],"8-17":[25,30,35],"8-18":[30,35,40],"8-19":[30,35,40],"8-20":[15,25,35],"8-21":[15,25,30],"8-22":[5,15,30],"9-8":[5,10,15],"9-9":[10,20,35],"9-10":[25,30,40],"9-11":[30,35,40],"9-12":[25,30,40],"9-13":[25,30,35],"9-14":[25,30,35],"9-15":[25,30,35],"9-16":[20,25,35],"9-17":[15,25,35],"9-18":[15,25,30],"9-19":[15,20,30],"9-20":[5,10,20],"9-21":[5,5,10],"10-8":[5,10,15],"10-9":[15,25,40],"10-10":[30,40,45],"10-11":[35,40,50],"10-12":[30,40,45],"10-13":[30,35,45],"10-14":[30,35,40],"10-15":[30,35,40],"10-16":[25,30,40],"10-17":[25,30,35],"10-18":[25,30,35],"10-19":[15,20,25],"10-20":[10,10,15],"10-21":[5,10,15],"11-8":[5,5,20],"11-9":[20,35,45],"11-10":[35,40,50],"11-11":[40,45,55],"11-12":[35,40,50],"11-13":[35,40,50],"11-14":[35,40,50],"11-15":[35,40,45],"11-16":[30,35,40],"11-17":[30,35,40],"11-18":[25,35,45],"11-19":[20,25,35],"11-20":[10,15,25],"11-21":[5,10,15],"12-8":[5,20,30],"12-9":[25,35,45],"12-10":[35,45,50],"12-11":[35,45,58],"12-12":[35,45,55],"12-13":[35,40,55],"12-14":[35,45,55],"12-15":[30,40,50],"12-16":[30,40,50],"12-17":[30,35,45],"12-18":[25,35,45],"12-19":[15,25,35],"12-20":[10,15,25],"12-21":[5,10,15],"12-22":[5,10,15]},"expedition_everest":{"1-8":[5,5,15],"1-9":[10,15,30],"1-10":[25,35,50],"1-11":[30,45,65],"1-12":[30,45,65],"1-13":[30,45,65],"1-14":[30,45,65],"1-15":[25,40,65],"1-16":[25,40,60],"1-17":[30,40,60],"1-18":[15,30,40],"1-19":[5,15,25],"1-20":[5,5,15],"1-21":[5,5,5],"1-22":[5,5,5],"2-8":[5,5,15],"2-9":[10,15,30],"2-10":[30,40,55],"2-11":[35,50,70],"2-12":[35,50,70],"2-13":[35,50,75],"2-14":[30,45,70],"2-15":[30,45,65],"2-16":[25,40,56],"2-17":[20,35,55],"2-18":[15,30,45],"2-19":[10,15,30],"2-20":[5,10,15],"2-21":[5,5,5],"2-22":[5,5,5],"3-8":[5,10,15],"3-9":[15,25,40],"3-10":[35,50,65],"3-11":[40,55,70],"3-12":[40,55,70],"3-13":[40,55,70],"3-14":[40,55,70],"3-15":[35,50,70],"3-16":[30,45,65],"3-17":[25,40,55],"3-18":[15,30,50],"3-19":[15,30,45],"3-20":[10,20,30],"3-21":[10,15,30],"3-22":[5,10,15],"4-8":[5,5,10],"4-9":[10,15,30],"4-10":[30,40,50],"4-11":[35,45,60],"4-12":[40,50,60],"4-13":[35,45,60],"4-14":[35,45,55],"4-15":[30,40,55],"4-16":[25,35,50],"4-17":[20,30,45],"4-18":[15,25,40],"4-19":[15,25,35],"4-20":[10,15,25],"4-21":[5,10,20],"4-22":[5,5,10],"5-8":[5,5,10],"5-9":[10,15,25],"5-10":[30,35,45],"5-11":[35,45,55],"5-12":[35,45,60],"5-13":[35,45,60],"5-14":[30,40,55],"5-15":[30,40,50],"5-16":[25,35,45],"5-17":[20,30,40],"5-18":[15,25,40],"5-19":[20,30,40],"5-20":[10,20,30],"5-21":[5,10,20],"5-22":[5,10,20],"6-8":[5,5,10],"6-9":[10,20,30],"6-10":[30,40,45],"6-11":[35,45,55],"6-12":[35,45,55],"6-13":[35,40,55],"6-14":[35,40,50],"6-15":[30,35,45],"6-16":[25,35,45],"6-17":[20,30,40],"6-18":[15,25,40],"6-19":[20,25,35],"6-20":[15,25,30],"6-21":[10,15,25],"6-22":[5,10,15],"7-8":[5,5,10],"7-9":[10,15,20],"7-10":[30,35,45],"7-11":[35,40,50],"7-12":[35,45,55],"7-13":[35,45,55],"7-14":[35,40,50],"7-15":[30,40,50],"7-16":[25,35,45],"7-17":[25,35,45],"7-18":[20,35,45],"7-19":[20,30,45],"7-20":[15,25,30],"7-21":[10,15,20],"7-22":[5,5,10],"8-8":[5,5,10],"8-9":[10,15,20],"8-10":[25,35,40],"8-11":[30,40,45],"8-12":[30,40,45],"8-13":[30,40,50],"8-14":[30,35,45],"8-15":[25,35,45],"8-16":[20,30,40],"8-17":[20,30,35],"8-18":[15,25,35],"8-19":[20,25,35],"8-20":[10,20,25],"8-21":[5,10,20],"8-22":[5,5,10],"9-8":[5,5,5],"9-9":[5,10,15],"9-10":[15,25,30],"9-11":[20,30,35],"9-12":[20,30,35],"9-13":[20,25,35],"9-14":[15,25,35],"9-15":[15,20,30],"9-16":[10,15,25],"9-17":[10,15,25],"9-18":[5,10,20],"9-19":[5,10,15],"9-20":[5,5,10],"9-21":[5,5,10],"9-22":[5,5,10],"10-8":[5,5,10],"10-9":[10,15,25],"10-10":[25,30,40],"10-11":[30,40,45],"10-12":[30,40,50],"10-13":[30,40,50],"10-14":[30,35,50],"10-15":[25,35,45],"10-16":[20,30,40],"10-17":[15,25,35],"10-18":[15,25,35],"10-19":[5,15,20],"10-20":[5,10,15],"10-21":[5,5,10],"11-8":[5,5,15],"11-9":[10,15,30],"11-10":[25,35,50],"11-11":[30,45,60],"11-12":[30,45,60],"11-13":[30,45,65],"11-14":[30,40,60],"11-15":[25,40,60],"11-16":[25,35,55],"11-17":[20,35,50],"11-18":[10,20,40],"11-19":[10,15,28],"11-20":[10,20,30],"11-21":[5,15,20],"12-8":[5,10,20],"12-9":[10,20,35],"12-10":[30,40,55],"12-11":[35,50,65],"12-12":[35,50,70],"12-13":[40,55,75],"12-14":[35,50,75],"12-15":[35,50,70],"12-16":[30,45,65],"12-17":[30,45,65],"12-18":[20,30,55],"12-19":[10,20,40],"12-20":[10,25,40],"12-21":[5,10,30],"12-22":[5,5,15]},"flight_of_passage":{"1-8":[90,120,180],"1-9":[165,180,210],"1-10":[180,195,225],"1-11":[165,180,210],"1-12":[140,170,205],"1-13":[125,150,180],"1-14":[135,150,190],"1-15":[135,160,186],"1-16":[135,155,205],"1-17":[125,150,190],"1-18":[120,140,180],"1-19":[110,140,180],"1-20":[80,155,195],"1-21":[15,20,45],"1-22":[15,15,20],"2-8":[90,135,180],"2-9":[150,180,195],"2-10":[170,180,210],"2-11":[160,180,195],"2-12":[140,160,190],"2-13":[130,150,170],"2-14":[125,150,170],"2-15":[130,150,180],"2-16":[120,150,180],"2-17":[115,135,180],"2-18":[115,130,165],"2-19":[105,120,150],"2-20":[64,120,140],"2-21":[10,15,25],"2-22":[5,10,15],"3-8":[120,150,180],"3-9":[150,180,195],"3-10":[150,180,195],"3-11":[140,165,195],"3-12":[125,150,180],"3-13":[125,152,175],"3-14":[125,150,180],"3-15":[120,150,180],"3-16":[120,150,165],"3-17":[110,135,155],"3-18":[105,130,150],"3-19":[100,130,160],"3-20":[105,120,152],"3-21":[80,120,164],"3-22":[20,130,170],"4-8":[75,105,150],"4-9":[135,150,195],"4-10":[150,165,195],"4-11":[135,160,180],"4-12":[115,140,160],"4-13":[110,130,145],"4-14":[110,130,145],"4-15":[118,135,150],"4-16":[110,130,155],"4-17":[95,120,150],"4-18":[95,120,135],"4-19":[95,120,145],"4-20":[95,120,135],"4-21":[80,110,135],"4-22":[69,110,142],"5-8":[60,75,135],"5-9":[120,135,165],"5-10":[130,150,165],"5-11":[120,135,150],"5-12":[110,125,145],"5-13":[110,120,140],"5-14":[110,120,135],"5-15":[105,125,150],"5-16":[105,120,140],"5-17":[90,110,130],"5-18":[85,105,120],"5-19":[94,105,125],"5-20":[90,105,125],"5-21":[85,105,130],"5-22":[60,90,120],"6-8":[70,105,150],"6-9":[135,150,180],"6-10":[140,150,180],"6-11":[130,150,165],"6-12":[120,135,150],"6-13":[110,120,135],"6-14":[105,120,135],"6-15":[105,120,140],"6-16":[110,120,140],"6-17":[105,115,135],"6-18":[95,110,130],"6-19":[105,120,135],"6-20":[95,115,125],"6-21":[95,110,120],"6-22":[90,115,125],"7-8":[60,90,120],"7-9":[120,150,180],"7-10":[150,165,195],"7-11":[135,160,180],"7-12":[120,140,160],"7-13":[115,130,150],"7-14":[115,130,145],"7-15":[115,130,145],"7-16":[110,120,140],"7-17":[110,120,140],"7-18":[110,120,140],"7-19":[105,120,135],"7-20":[105,120,140],"7-21":[90,110,130],"7-22":[80,105,130],"8-8":[60,90,120],"8-9":[120,150,180],"8-10":[135,160,180],"8-11":[120,140,165],"8-12":[95,120,136],"8-13":[95,115,135],"8-14":[105,120,140],"8-15":[95,120,145],"8-16":[95,115,140],"8-17":[95,110,130],"8-18":[95,115,135],"8-19":[95,115,130],"8-20":[90,110,135],"8-21":[85,110,140],"8-22":[95,120,150],"9-8":[55,60,90],"9-9":[70,105,120],"9-10":[75,105,140],"9-11":[75,92,120],"9-12":[75,85,110],"9-13":[75,90,115],"9-14":[75,90,115],"9-15":[65,90,115],"9-16":[60,80,105],"9-17":[65,80,100],"9-18":[65,80,105],"9-19":[70,85,110],"9-20":[60,90,115],"9-21":[20,70,90],"9-22":[10,15,20],"10-8":[75,110,135],"10-9":[105,135,180],"10-10":[120,150,180],"10-11":[105,135,170],"10-12":[95,130,160],"10-13":[105,120,150],"10-14":[105,125,150],"10-15":[105,120,150],"10-16":[95,120,150],"10-17":[95,125,150],"10-18":[90,115,140],"10-19":[90,110,140],"10-20":[85,120,140],"10-21":[30,90,145],"10-22":[10,15,20],"11-8":[90,135,180],"11-9":[135,165,180],"11-10":[150,180,195],"11-11":[130,150,180],"11-12":[110,135,165],"11-13":[105,130,155],"11-14":[115,135,170],"11-15":[110,145,185],"11-16":[105,140,180],"11-17":[105,130,170],"11-18":[105,120,150],"11-19":[95,120,150],"11-20":[105,125,150],"11-21":[35,135,150],"11-22":[5,5,10],"12-8":[90,120,210],"12-9":[150,180,225],"12-10":[150,190,225],"12-11":[140,180,210],"12-12":[135,155,195],"12-13":[125,152,190],"12-14":[125,160,185],"12-15":[135,165,190],"12-16":[130,160,195],"12-17":[125,150,190],"12-18":[125,150,185],"12-19":[120,150,185],"12-20":[130,165,202],"12-21":[105,160,180],"12-22":[20,60,150]},"kilimanjaro_safaris":{"1-8":[5,10,10],"1-9":[10,15,35],"1-10":[20,45,65],"1-11":[35,58,80],"1-12":[30,55,75],"1-13":[25,50,75],"1-14":[25,50,70],"1-15":[20,45,75],"1-16":[14,40,75],"1-17":[25,55,75],"1-18":[10,20,45],"1-19":[10,10,15],"2-8":[5,10,15],"2-9":[10,25,45],"2-10":[30,60,80],"2-11":[50,75,95],"2-12":[45,65,90],"2-13":[35,60,85],"2-14":[35,55,75],"2-15":[30,60,75],"2-16":[30,55,80],"2-17":[30,55,85],"2-18":[20,45,65],"2-19":[10,15,25],"2-20":[15,15,15],"3-8":[5,10,20],"3-9":[10,25,45],"3-10":[45,65,80],"3-11":[60,75,95],"3-12":[50,70,95],"3-13":[40,60,90],"3-14":[40,60,85],"3-15":[40,60,85],"3-16":[35,55,85],"3-17":[30,55,75],"3-18":[20,45,65],"3-19":[15,35,55],"3-20":[10,15,35],"3-21":[5,10,15],"3-22":[5,10,15],"4-8":[5,5,10],"4-9":[10,25,45],"4-10":[40,55,70],"4-11":[55,70,85],"4-12":[45,65,85],"4-13":[35,55,75],"4-14":[30,45,65],"4-15":[25,45,65],"4-16":[20,40,65],"4-17":[15,35,55],"4-18":[10,30,50],"4-19":[15,35,55],"4-20":[10,15,30],"4-21":[5,10,15],"4-22":[5,5,15],"5-8":[5,5,15],"5-9":[10,25,40],"5-10":[40,50,65],"5-11":[45,65,75],"5-12":[35,50,70],"5-13":[25,45,60],"5-14":[25,40,55],"5-15":[20,40,55],"5-16":[20,35,50],"5-17":[15,25,45],"5-18":[15,25,45],"5-19":[20,35,45],"5-20":[15,25,40],"5-21":[5,15,20],"5-22":[10,10,25],"6-8":[5,10,15],"6-9":[10,25,35],"6-10":[35,50,65],"6-11":[40,65,85],"6-12":[30,50,75],"6-13":[30,45,65],"6-14":[25,40,65],"6-15":[20,40,55],"6-16":[20,35,55],"6-17":[15,30,50],"6-18":[10,30,55],"6-19":[15,35,60],"6-20":[15,25,50],"6-21":[10,20,30],"6-22":[10,10,15],"7-8":[5,5,10],"7-9":[10,15,20],"7-10":[20,30,45],"7-11":[30,45,60],"7-12":[30,45,60],"7-13":[25,40,55],"7-14":[20,40,55],"7-15":[20,35,55],"7-16":[15,35,55],"7-17":[15,30,45],"7-18":[10,25,45],"7-19":[15,30,45],"7-20":[15,25,40],"7-21":[10,15,30],"7-22":[10,10,15],"8-8":[5,5,10],"8-9":[10,15,25],"8-10":[20,35,50],"8-11":[30,45,60],"8-12":[25,40,55],"8-13":[20,35,45],"8-14":[20,35,50],"8-15":[15,30,50],"8-16":[15,25,45],"8-17":[15,25,45],"8-18":[15,25,45],"8-19":[15,30,45],"8-20":[10,25,45],"8-21":[10,10,30],"8-22":[10,10,10],"9-8":[5,10,15],"9-9":[10,15,25],"9-10":[20,35,45],"9-11":[25,45,55],"9-12":[15,30,45],"9-13":[15,25,35],"9-14":[15,20,35],"9-15":[10,20,30],"9-16":[10,15,25],"9-17":[10,15,25],"9-18":[10,15,30],"9-19":[10,15,30],"9-20":[10,10,15],"9-21":[10,10,15],"9-22":[10,10,10],"10-8":[5,10,25],"10-9":[11,20,35],"10-10":[35,45,65],"10-11":[45,65,75],"10-12":[35,55,75],"10-13":[25,45,65],"10-14":[25,40,55],"10-15":[25,40,55],"10-16":[20,30,45],"10-17":[15,30,50],"10-18":[15,35,50],"10-19":[10,20,45],"10-20":[10,10,15],"10-21":[5,10,14],"11-8":[5,10,15],"11-9":[15,25,45],"11-10":[45,55,75],"11-11":[55,70,85],"11-12":[40,60,80],"11-13":[35,50,75],"11-14":[35,50,70],"11-15":[30,50,65],"11-16":[25,45,65],"11-17":[30,55,70],"11-18":[15,25,45],"11-19":[10,15,18],"11-20":[10,10,15],"11-21":[10,10,15],"12-8":[5,10,15],"12-9":[10,25,45],"12-10":[38,55,75],"12-11":[55,75,90],"12-12":[40,65,90],"12-13":[40,60,90],"12-14":[40,60,85],"12-15":[40,65,85],"12-16":[30,60,90],"12-17":[40,65,90],"12-18":[15,35,65],"12-19":[10,15,25],"12-20":[10,15,15],"12-21":[10,10,15]},"navi_river":{"1-8":[10,20,55],"1-9":[45,60,75],"1-10":[70,80,90],"1-11":[80,90,105],"1-12":[75,90,105],"1-13":[70,85,105],"1-14":[70,85,95],"1-15":[75,90,105],"1-16":[75,85,105],"1-17":[70,80,95],"1-18":[60,75,90],"1-19":[40,60,75],"1-20":[10,45,70],"1-21":[5,10,10],"1-22":[5,10,10],"2-8":[10,25,50],"2-9":[45,60,70],"2-10":[70,85,95],"2-11":[85,95,105],"2-12":[80,90,110],"2-13":[75,85,105],"2-14":[75,85,105],"2-15":[75,85,95],"2-16":[75,85,95],"2-17":[70,85,95],"2-18":[60,80,90],"2-19":[40,50,70],"2-20":[10,25,45],"2-21":[5,5,5],"2-22":[5,5,5],"3-8":[15,32,60],"3-9":[50,65,80],"3-10":[75,85,105],"3-11":[80,95,110],"3-12":[80,90,110],"3-13":[80,95,110],"3-14":[80,90,110],"3-15":[80,90,106],"3-16":[80,90,105],"3-17":[75,85,105],"3-18":[70,80,95],"3-19":[50,65,85],"3-20":[45,62,80],"3-21":[15,40,70],"3-22":[5,20,41],"4-8":[10,20,45],"4-9":[40,55,70],"4-10":[65,80,95],"4-11":[75,95,110],"4-12":[75,90,105],"4-13":[70,90,105],"4-14":[65,80,95],"4-15":[70,90,95],"4-16":[65,80,105],"4-17":[60,75,95],"4-18":[55,75,95],"4-19":[50,75,90],"4-20":[35,55,80],"4-21":[20,30,45],"4-22":[10,25,35],"5-8":[10,20,40],"5-9":[36,50,60],"5-10":[60,70,80],"5-11":[70,85,95],"5-12":[70,80,95],"5-13":[60,75,90],"5-14":[60,75,85],"5-15":[65,75,80],"5-16":[60,70,75],"5-17":[50,60,75],"5-18":[50,60,75],"5-19":[50,60,70],"5-20":[40,50,60],"5-21":[15,30,45],"5-22":[10,15,50],"6-8":[10,25,45],"6-9":[45,60,71],"6-10":[65,80,90],"6-11":[75,85,105],"6-12":[75,90,105],"6-13":[70,80,105],"6-14":[65,80,90],"6-15":[70,80,90],"6-16":[60,75,90],"6-17":[60,70,85],"6-18":[60,70,85],"6-19":[60,70,85],"6-20":[55,65,80],"6-21":[30,50,65],"6-22":[20,35,60],"7-8":[10,15,30],"7-9":[30,45,60],"7-10":[60,70,80],"7-11":[70,80,90],"7-12":[75,80,90],"7-13":[70,80,90],"7-14":[65,75,85],"7-15":[60,75,85],"7-16":[60,70,85],"7-17":[55,65,75],"7-18":[55,65,75],"7-19":[55,65,80],"7-20":[45,60,75],"7-21":[20,35,50],"7-22":[15,25,40],"8-8":[10,20,30],"8-9":[30,45,60],"8-10":[60,70,75],"8-11":[65,75,85],"8-12":[70,80,90],"8-13":[65,75,85],"8-14":[60,70,80],"8-15":[55,65,75],"8-16":[55,65,75],"8-17":[50,60,70],"8-18":[45,60,75],"8-19":[50,60,75],"8-20":[30,50,65],"8-21":[15,25,50],"8-22":[20,30,40],"9-8":[10,20,30],"9-9":[25,45,55],"9-10":[50,60,75],"9-11":[50,65,75],"9-12":[50,70,85],"9-13":[45,65,80],"9-14":[45,60,75],"9-15":[45,60,70],"9-16":[45,60,75],"9-17":[45,55,75],"9-18":[40,60,75],"9-19":[35,50,65],"9-20":[15,30,45],"9-21":[5,15,34],"9-22":[5,10,28],"10-8":[15,25,45],"10-9":[40,60,70],"10-10":[65,80,90],"10-11":[70,85,105],"10-12":[70,90,105],"10-13":[70,80,105],"10-14":[65,75,95],"10-15":[60,80,95],"10-16":[60,70,90],"10-17":[60,75,95],"10-18":[55,70,90],"10-19":[35,60,75],"10-20":[25,35,60],"10-21":[5,20,40],"10-22":[5,5,5],"11-8":[15,30,55],"11-9":[45,60,80],"11-10":[70,85,105],"11-11":[80,95,120],"11-12":[80,95,120],"11-13":[75,95,116],"11-14":[75,95,115],"11-15":[70,95,115],"11-16":[75,90,110],"11-17":[70,90,110],"11-18":[60,85,105],"11-19":[45,65,85],"11-20":[35,65,90],"11-21":[10,40,50],"11-22":[5,5,10],"12-8":[10,30,50],"12-9":[45,65,90],"12-10":[75,95,115],"12-11":[90,105,120],"12-12":[85,105,120],"12-13":[80,105,120],"12-14":[80,95,120],"12-15":[75,95,125],"12-16":[80,95,120],"12-17":[75,95,120],"12-18":[65,90,115],"12-19":[50,70,105],"12-20":[60,90,115],"12-21":[30,65,90],"12-22":[5,20,40]},"pirates_of_caribbean":{"1-8":[5,5,5],"1-9":[5,5,10],"1-10":[10,20,35],"1-11":[25,35,45],"1-12":[30,40,50],"1-13":[30,40,50],"1-14":[30,40,50],"1-15":[20,35,45],"1-16":[30,40,50],"1-17":[25,35,45],"1-18":[15,30,40],"1-19":[5,15,25],"1-20":[5,10,15],"1-21":[5,10,20],"1-22":[5,10,15],"2-8":[5,5,5],"2-9":[5,10,15],"2-10":[15,25,40],"2-11":[30,40,50],"2-12":[35,45,55],"2-13":[35,45,55],"2-14":[35,45,55],"2-15":[25,40,50],"2-16":[30,40,50],"2-17":[25,40,50],"2-18":[20,30,45],"2-19":[10,20,30],"2-20":[5,10,20],"2-21":[5,10,15],"2-22":[5,5,15],"3-8":[5,5,5],"3-9":[5,10,15],"3-10":[15,30,40],"3-11":[35,45,50],"3-12":[40,45,55],"3-13":[36,50,55],"3-14":[40,50,60],"3-15":[30,45,55],"3-16":[35,45,55],"3-17":[35,40,50],"3-18":[25,35,45],"3-19":[20,30,40],"3-20":[10,20,30],"3-21":[5,10,15],"3-22":[5,10,15],"4-8":[5,5,5],"4-9":[5,10,10],"4-10":[10,20,35],"4-11":[30,35,45],"4-12":[30,40,50],"4-13":[30,40,50],"4-14":[30,40,50],"4-15":[20,30,45],"4-16":[25,35,45],"4-17":[20,30,40],"4-18":[15,25,35],"4-19":[10,25,30],"4-20":[10,15,25],"4-21":[5,5,10],"4-22":[5,5,10],"5-8":[5,5,5],"5-9":[5,5,10],"5-10":[10,20,30],"5-11":[30,35,45],"5-12":[30,40,45],"5-13":[30,40,45],"5-14":[30,35,45],"5-15":[20,30,40],"5-16":[25,35,40],"5-17":[20,30,40],"5-18":[15,25,35],"5-19":[15,20,30],"5-20":[10,15,25],"5-21":[5,5,10],"5-22":[5,5,15],"6-8":[5,5,5],"6-9":[5,10,15],"6-10":[20,30,40],"6-11":[35,45,50],"6-12":[35,45,55],"6-13":[35,45,55],"6-14":[35,45,50],"6-15":[25,35,45],"6-16":[30,35,45],"6-17":[25,35,45],"6-18":[20,30,40],"6-19":[15,25,35],"6-20":[10,20,30],"6-21":[5,10,10],"6-22":[5,10,15],"7-8":[5,5,5],"7-9":[5,10,10],"7-10":[15,20,30],"7-11":[30,40,45],"7-12":[35,40,50],"7-13":[30,40,50],"7-14":[30,40,50],"7-15":[25,35,45],"7-16":[30,35,45],"7-17":[25,35,45],"7-18":[20,30,40],"7-19":[20,25,35],"7-20":[10,20,25],"7-21":[5,10,10],"7-22":[5,10,20],"8-8":[5,5,5],"8-9":[5,10,10],"8-10":[15,20,30],"8-11":[25,35,40],"8-12":[25,35,45],"8-13":[25,35,45],"8-14":[20,30,40],"8-15":[20,30,40],"8-16":[20,30,40],"8-17":[20,30,35],"8-18":[15,25,35],"8-19":[15,25,30],"8-20":[10,15,25],"8-21":[5,5,10],"8-22":[5,10,15],"9-8":[5,5,10],"9-9":[5,10,10],"9-10":[10,20,25],"9-11":[15,25,35],"9-12":[15,30,40],"9-13":[15,25,40],"9-14":[10,20,35],"9-15":[10,25,35],"9-16":[10,20,35],"9-17":[10,20,35],"9-18":[10,15,30],"9-19":[10,20,30],"9-20":[5,10,20],"9-21":[5,10,15],"9-22":[5,10,15],"10-8":[5,5,10],"10-9":[5,10,15],"10-10":[15,25,40],"10-11":[25,35,45],"10-12":[28,35,50],"10-13":[25,35,50],"10-14":[20,35,45],"10-15":[20,30,45],"10-16":[20,30,45],"10-17":[20,30,45],"10-18":[15,20,40],"10-19":[15,20,35],"10-20":[10,20,30],"10-21":[10,10,20],"10-22":[10,10,20],"11-8":[5,5,5],"11-9":[5,10,15],"11-10":[15,25,35],"11-11":[30,40,50],"11-12":[30,40,50],"11-13":[30,40,50],"11-14":[25,35,45],"11-15":[25,35,50],"11-16":[25,40,50],"11-17":[25,35,45],"11-18":[10,25,40],"11-19":[10,25,35],"11-20":[5,15,25],"11-21":[5,10,20],"11-22":[5,5,10],"12-8":[5,5,10],"12-9":[5,10,20],"12-10":[15,25,41],"12-11":[30,40,50],"12-12":[30,40,50],"12-13":[30,40,55],"12-14":[25,40,55],"12-15":[25,40,55],"12-16":[30,45,60],"12-17":[25,40,55],"12-18":[10,30,45],"12-19":[10,25,40],"12-20":[5,15,30],"12-21":[10,10,20],"12-22":[5,10,15]},"rock_n_rollercoaster":{"1-8":[5,30,55],"1-9":[25,40,60],"1-10":[50,65,88],"1-11":[60,70,100],"1-12":[50,65,90],"1-13":[45,70,90],"1-14":[50,70,95],"1-15":[50,70,90],"1-16":[50,70,95],"1-17":[50,70,90],"1-18":[45,60,80],"1-19":[30,45,65],"1-20":[30,45,65],"1-21":[20,35,60],"1-22":[15,20,30],"2-8":[5,25,55],"2-9":[25,40,65],"2-10":[50,70,95],"2-11":[60,80,105],"2-12":[50,70,95],"2-13":[50,70,90],"2-14":[50,70,95],"2-15":[50,70,95],"2-16":[50,70,90],"2-17":[50,65,90],"2-18":[45,60,80],"2-19":[30,45,65],"2-20":[20,40,60],"2-21":[20,30,35],"2-22":[10,20,30],"3-8":[5,25,45],"3-9":[30,45,70],"3-10":[60,85,115],"3-11":[70,95,115],"3-12":[60,85,110],"3-13":[60,80,105],"3-14":[60,90,115],"3-15":[60,85,110],"3-16":[60,80,110],"3-17":[50,75,100],"3-18":[55,80,105],"3-19":[50,70,95],"3-20":[30,50,80],"3-21":[30,30,50],"3-22":[15,35,48],"4-8":[5,20,30],"4-9":[20,40,55],"4-10":[50,65,90],"4-11":[50,70,95],"4-12":[45,65,85],"4-13":[45,65,90],"4-14":[45,65,85],"4-15":[50,60,85],"4-16":[45,60,90],"4-17":[40,55,70],"4-18":[45,60,75],"4-19":[40,60,75],"4-20":[25,40,60],"4-21":[20,30,40],"4-22":[20,30,50],"5-8":[5,20,30],"5-9":[25,35,50],"5-10":[50,60,80],"5-11":[50,70,95],"5-12":[40,60,90],"5-13":[45,65,90],"5-14":[40,65,90],"5-15":[45,60,80],"5-16":[40,60,85],"5-17":[35,50,75],"5-18":[40,58,75],"5-19":[40,60,85],"5-20":[30,45,70],"5-21":[20,30,45],"5-22":[10,30,40],"6-8":[5,25,40],"6-9":[35,45,65],"6-10":[60,75,95],"6-11":[70,90,105],"6-12":[50,70,95],"6-13":[50,70,95],"6-14":[55,70,90],"6-15":[60,70,90],"6-16":[60,70,90],"6-17":[45,60,80],"6-18":[50,65,80],"6-19":[60,70,85],"6-20":[45,60,75],"6-21":[20,35,45],"6-22":[20,40,48],"7-8":[5,15,30],"7-9":[30,45,60],"7-10":[55,70,90],"7-11":[65,85,100],"7-12":[50,70,90],"7-13":[50,70,90],"7-14":[50,70,90],"7-15":[60,70,90],"7-16":[60,75,95],"7-17":[50,70,85],"7-18":[50,70,90],"7-19":[55,70,90],"7-20":[45,60,80],"7-21":[25,40,55],"7-22":[20,30,45],"8-8":[5,10,25],"8-9":[30,40,50],"8-10":[50,60,75],"8-11":[50,70,90],"8-12":[45,60,80],"8-13":[45,60,75],"8-14":[45,60,80],"8-15":[50,65,80],"8-16":[45,60,80],"8-17":[40,55,75],"8-18":[40,55,70],"8-19":[45,60,75],"8-20":[30,45,65],"8-21":[20,30,45],"8-22":[20,30,44],"9-8":[5,10,20],"9-9":[15,20,30],"9-10":[30,40,55],"9-11":[35,50,70],"9-12":[30,40,55],"9-13":[30,40,50],"9-14":[30,40,50],"9-15":[30,40,50],"9-16":[30,40,50],"9-17":[25,35,50],"9-18":[30,40,50],"9-19":[30,40,50],"9-20":[20,25,40],"9-21":[15,20,30],"9-22":[30,30,30],"10-8":[5,20,30],"10-9":[20,30,50],"10-10":[50,60,80],"10-11":[55,70,90],"10-12":[45,60,80],"10-13":[45,60,80],"10-14":[50,60,85],"10-15":[45,60,80],"10-16":[45,60,85],"10-17":[40,60,75],"10-18":[40,50,70],"10-19":[35,50,65],"10-20":[20,35,50],"10-21":[20,25,35],"10-22":[32,35,40],"11-8":[5,20,35],"11-9":[25,35,55],"11-10":[50,65,90],"11-11":[50,70,90],"11-12":[45,60,90],"11-13":[50,65,90],"11-14":[50,70,95],"11-15":[45,65,85],"11-16":[50,65,85],"11-17":[45,60,85],"11-18":[45,60,85],"11-19":[35,50,80],"11-20":[30,50,75],"11-21":[30,40,60],"11-22":[30,48,70],"12-8":[18,30,45],"12-9":[30,45,65],"12-10":[50,70,95],"12-11":[55,80,105],"12-12":[55,75,105],"12-13":[60,75,105],"12-14":[60,80,105],"12-15":[60,80,110],"12-16":[60,80,115],"12-17":[55,75,105],"12-18":[50,70,105],"12-19":[40,65,95],"12-20":[31,65,95],"12-21":[35,60,90],"12-22":[30,50,80]},"seven_dwarfs_train":{"1-8":[30,30,55],"1-9":[45,60,80],"1-10":[65,80,100],"1-11":[70,90,110],"1-12":[80,100,120],"1-13":[80,105,120],"1-14":[90,110,130],"1-15":[80,105,130],"1-16":[90,110,130],"1-17":[85,105,130],"1-18":[70,90,120],"1-19":[50,70,90],"1-20":[40,60,80],"1-21":[40,60,80],"1-22":[39,50,70],"2-8":[30,45,50],"2-9":[45,60,85],"2-10":[70,80,105],"2-11":[80,100,120],"2-12":[80,105,125],"2-13":[80,105,130],"2-14":[90,110,130],"2-15":[80,105,130],"2-16":[80,105,130],"2-17":[80,100,120],"2-18":[70,90,120],"2-19":[60,80,100],"2-20":[40,60,85],"2-21":[40,50,70],"2-22":[40,50,70],"3-8":[30,45,65],"3-9":[50,70,90],"3-10":[70,90,110],"3-11":[80,100,120],"3-12":[80,110,125],"3-13":[90,110,135],"3-14":[90,110,140],"3-15":[90,110,130],"3-16":[90,110,130],"3-17":[90,105,130],"3-18":[70,95,120],"3-19":[70,90,110],"3-20":[60,80,100],"3-21":[45,60,80],"3-22":[40,60,75],"4-8":[30,45,60],"4-9":[45,60,75],"4-10":[65,80,90],"4-11":[80,90,110],"4-12":[80,100,120],"4-13":[80,100,120],"4-14":[80,100,120],"4-15":[80,95,120],"4-16":[80,95,120],"4-17":[80,90,110],"4-18":[65,85,110],"4-19":[60,80,100],"4-20":[60,80,95],"4-21":[40,60,80],"4-22":[40,55,70],"5-8":[30,40,45],"5-9":[45,60,70],"5-10":[60,75,85],"5-11":[70,80,95],"5-12":[70,85,105],"5-13":[75,90,105],"5-14":[80,90,105],"5-15":[70,90,105],"5-16":[70,90,105],"5-17":[70,90,100],"5-18":[60,80,100],"5-19":[65,80,95],"5-20":[60,70,90],"5-21":[40,50,70],"5-22":[40,50,65],"6-8":[30,45,60],"6-9":[50,60,75],"6-10":[65,75,90],"6-11":[80,90,110],"6-12":[80,100,115],"6-13":[90,105,120],"6-14":[85,105,120],"6-15":[80,95,120],"6-16":[80,90,110],"6-17":[80,100,110],"6-18":[70,90,110],"6-19":[70,90,110],"6-20":[70,90,105],"6-21":[50,60,80],"6-22":[40,55,65],"7-8":[30,30,45],"7-9":[45,60,70],"7-10":[60,75,90],"7-11":[70,90,100],"7-12":[80,90,110],"7-13":[80,100,115],"7-14":[90,105,120],"7-15":[80,100,120],"7-16":[90,100,120],"7-17":[90,100,120],"7-18":[80,100,120],"7-19":[80,95,120],"7-20":[75,90,110],"7-21":[45,60,90],"7-22":[40,50,70],"8-8":[10,30,40],"8-9":[45,60,65],"8-10":[60,70,80],"8-11":[70,80,95],"8-12":[70,90,105],"8-13":[80,95,110],"8-14":[80,95,110],"8-15":[80,95,110],"8-16":[80,95,110],"8-17":[80,95,110],"8-18":[70,90,110],"8-19":[70,90,105],"8-20":[65,85,100],"8-21":[40,60,70],"8-22":[35,50,60],"9-8":[20,30,35],"9-9":[35,45,60],"9-10":[50,60,70],"9-11":[50,60,80],"9-12":[55,70,80],"9-13":[60,70,85],"9-14":[50,70,90],"9-15":[50,70,85],"9-16":[50,70,80],"9-17":[50,70,90],"9-18":[40,60,80],"9-19":[40,55,75],"9-20":[30,40,60],"9-21":[30,35,50],"9-22":[30,35,50],"10-8":[30,35,50],"10-9":[45,60,65],"10-10":[60,70,80],"10-11":[65,80,100],"10-12":[65,85,105],"10-13":[70,80,110],"10-14":[60,80,110],"10-15":[60,80,105],"10-16":[60,80,105],"10-17":[60,80,105],"10-18":[40,60,90],"10-19":[40,50,90],"10-20":[35,45,75],"10-21":[35,40,55],"10-22":[30,40,50],"11-8":[30,45,60],"11-9":[50,60,75],"11-10":[60,75,90],"11-11":[70,90,105],"11-12":[70,90,115],"11-13":[70,90,120],"11-14":[70,90,120],"11-15":[70,90,120],"11-16":[70,90,120],"11-17":[65,90,115],"11-18":[50,75,110],"11-19":[40,70,100],"11-20":[40,60,90],"11-21":[35,45,75],"11-22":[35,40,60],"12-8":[30,45,65],"12-9":[50,60,85],"12-10":[60,80,105],"12-11":[70,90,120],"12-12":[80,100,125],"12-13":[80,105,140],"12-14":[75,100,140],"12-15":[75,110,140],"12-16":[80,105,140],"12-17":[70,100,130],"12-18":[45,85,125],"12-19":[40,75,120],"12-20":[40,60,96],"12-21":[40,50,80],"12-22":[40,50,75]},"slinky_dog":{"1-8":[48,80,100],"1-9":[75,90,110],"1-10":[75,95,120],"1-11":[80,95,120],"1-12":[75,90,115],"1-13":[75,90,110],"1-14":[80,90,110],"1-15":[75,90,115],"1-16":[70,85,105],"1-17":[65,75,95],"1-18":[60,70,90],"1-19":[40,50,65],"1-20":[35,50,65],"1-21":[29,55,60],"1-22":[10,20,30],"2-8":[60,100,130],"2-9":[85,95,120],"2-10":[85,100,120],"2-11":[85,105,120],"2-12":[80,95,115],"2-13":[75,90,110],"2-14":[80,90,110],"2-15":[80,90,110],"2-16":[75,85,105],"2-17":[70,80,90],"2-18":[65,70,90],"2-19":[45,55,65],"2-20":[25,40,55],"2-21":[15,35,50],"3-8":[20,75,110],"3-9":[90,110,120],"3-10":[90,105,120],"3-11":[90,110,120],"3-12":[90,105,120],"3-13":[90,105,115],"3-14":[95,105,120],"3-15":[90,105,115],"3-16":[80,90,105],"3-17":[75,90,95],"3-18":[70,80,95],"3-19":[59,70,85],"3-20":[40,50,65],"3-21":[25,30,55],"3-22":[20,25,40],"4-8":[15,48,80],"4-9":[79,95,110],"4-10":[75,85,105],"4-11":[80,90,105],"4-12":[75,90,105],"4-13":[75,90,105],"4-14":[80,90,100],"4-15":[70,82,105],"4-16":[65,75,95],"4-17":[65,75,90],"4-18":[65,75,85],"4-19":[50,60,70],"4-20":[35,40,50],"5-8":[20,35,80],"5-9":[75,85,95],"5-10":[65,75,95],"5-11":[75,85,105],"5-12":[70,80,95],"5-13":[70,80,90],"5-14":[70,80,90],"5-15":[65,75,85],"5-16":[65,70,75],"5-17":[60,65,75],"5-18":[60,70,75],"5-19":[60,70,80],"5-20":[40,50,60],"5-21":[15,20,30],"5-22":[10,20,25],"6-8":[10,40,105],"6-9":[95,105,115],"6-10":[80,90,105],"6-11":[85,95,105],"6-12":[85,95,105],"6-13":[85,95,105],"6-14":[85,95,105],"6-15":[75,85,95],"6-16":[75,80,90],"6-17":[70,80,85],"6-18":[75,80,85],"6-19":[65,75,85],"6-20":[45,55,65],"6-21":[25,38,149],"6-22":[25,30,180],"7-8":[40,60,75],"7-9":[65,80,95],"7-10":[70,80,90],"7-11":[70,85,95],"7-12":[70,85,95],"7-13":[75,85,105],"7-14":[75,85,95],"7-15":[70,80,90],"7-16":[70,75,90],"7-17":[70,75,90],"7-18":[70,80,90],"7-19":[70,75,85],"7-20":[50,60,75],"7-21":[50,55,60],"7-22":[35,50,60],"8-8":[40,55,70],"8-9":[55,65,95],"8-10":[60,70,85],"8-11":[65,75,90],"8-12":[65,75,90],"8-13":[70,75,90],"8-14":[65,80,90],"8-15":[65,75,90],"8-16":[60,65,80],"8-17":[60,65,80],"8-18":[65,70,80],"8-19":[65,70,80],"8-20":[50,60,65],"8-21":[45,55,65],"8-22":[40,50,70],"9-8":[10,35,45],"9-9":[45,60,75],"9-10":[50,60,65],"9-11":[55,60,70],"9-12":[50,60,70],"9-13":[50,60,70],"9-14":[55,60,70],"9-15":[50,55,70],"9-16":[45,55,65],"9-17":[45,55,60],"9-18":[45,55,65],"9-19":[45,50,60],"9-20":[35,45,50],"9-21":[30,35,45],"10-8":[20,40,55],"10-9":[60,75,90],"10-10":[60,75,90],"10-11":[65,80,95],"10-12":[65,75,90],"10-13":[65,75,90],"10-14":[65,75,90],"10-15":[60,70,90],"10-16":[60,70,80],"10-17":[55,65,80],"10-18":[55,65,80],"10-19":[45,55,65],"10-20":[40,45,55],"10-21":[35,40,50],"11-8":[25,60,81],"11-9":[70,85,105],"11-10":[70,85,105],"11-11":[80,90,110],"11-12":[75,85,114],"11-13":[75,85,110],"11-14":[80,90,115],"11-15":[75,85,108],"11-16":[70,80,105],"11-17":[65,80,104],"11-18":[65,75,95],"11-19":[55,65,80],"11-20":[40,55,65],"11-21":[40,50,60],"12-8":[40,65,85],"12-9":[75,90,110],"12-10":[75,90,110],"12-11":[80,95,115],"12-12":[80,95,119],"12-13":[79,95,120],"12-14":[80,95,125],"12-15":[75,90,120],"12-16":[70,85,110],"12-17":[65,80,110],"12-18":[65,75,95],"12-19":[50,60,80],"12-20":[35,45,65],"12-21":[30,40,55],"12-22":[25,40,60]},"soarin":{"1-8":[10,10,15],"1-9":[15,25,40],"1-10":[45,55,70],"1-11":[49,60,80],"1-12":[45,55,75],"1-13":[40,50,70],"1-14":[40,50,65],"1-15":[40,50,70],"1-16":[35,50,70],"1-17":[35,45,60],"1-18":[30,45,60],"1-19":[25,40,55],"1-20":[15,25,40],"1-21":[10,15,25],"1-22":[10,15,25],"2-8":[10,10,15],"2-9":[15,30,50],"2-10":[50,60,75],"2-11":[50,60,80],"2-12":[45,60,70],"2-13":[40,55,70],"2-14":[40,50,65],"2-15":[40,50,70],"2-16":[40,50,65],"2-17":[35,50,60],"2-18":[35,45,60],"2-19":[30,40,55],"2-20":[15,25,40],"2-21":[10,15,20],"2-22":[10,15,25],"3-8":[10,10,20],"3-9":[20,35,60],"3-10":[55,70,85],"3-11":[60,75,90],"3-12":[55,65,80],"3-13":[50,60,80],"3-14":[45,60,75],"3-15":[50,60,80],"3-16":[45,60,75],"3-17":[45,55,70],"3-18":[40,50,65],"3-19":[40,45,60],"3-20":[20,35,50],"3-21":[15,20,30],"3-22":[15,22,30],"4-8":[10,10,15],"4-9":[15,25,50],"4-10":[50,60,80],"4-11":[50,65,85],"4-12":[45,60,75],"4-13":[40,55,75],"4-14":[40,50,70],"4-15":[45,55,75],"4-16":[40,50,70],"4-17":[35,45,65],"4-18":[30,45,60],"4-19":[30,40,60],"4-20":[15,30,45],"4-21":[10,15,25],"4-22":[10,20,30],"5-8":[10,10,15],"5-9":[15,25,45],"5-10":[45,55,70],"5-11":[50,60,80],"5-12":[45,60,75],"5-13":[40,55,70],"5-14":[40,55,70],"5-15":[40,55,70],"5-16":[35,50,65],"5-17":[30,45,65],"5-18":[30,40,55],"5-19":[30,40,55],"5-20":[15,30,40],"5-21":[10,15,25],"5-22":[10,15,25],"6-8":[10,10,30],"6-9":[20,35,60],"6-10":[46,60,75],"6-11":[50,65,90],"6-12":[50,65,85],"6-13":[45,60,80],"6-14":[45,60,80],"6-15":[45,55,80],"6-16":[40,55,75],"6-17":[35,50,70],"6-18":[35,45,61],"6-19":[35,45,60],"6-20":[20,30,45],"6-21":[15,20,30],"6-22":[15,20,35],"7-8":[10,10,15],"7-9":[15,20,30],"7-10":[35,50,60],"7-11":[45,55,70],"7-12":[40,50,70],"7-13":[40,45,65],"7-14":[35,45,60],"7-15":[35,45,65],"7-16":[35,45,65],"7-17":[30,40,65],"7-18":[25,40,55],"7-19":[25,35,55],"7-20":[15,25,40],"7-21":[10,15,25],"7-22":[10,15,25],"8-8":[10,10,15],"8-9":[15,20,30],"8-10":[35,45,60],"8-11":[40,50,65],"8-12":[35,45,60],"8-13":[35,45,55],"8-14":[30,40,55],"8-15":[30,45,55],"8-16":[30,40,55],"8-17":[25,40,50],"8-18":[25,35,45],"8-19":[25,35,45],"8-20":[15,25,35],"8-21":[10,15,25],"8-22":[15,20,25],"9-8":[10,10,10],"9-9":[10,15,20],"9-10":[20,35,50],"9-11":[30,40,50],"9-12":[30,35,45],"9-13":[25,35,45],"9-14":[20,35,45],"9-15":[20,35,45],"9-16":[20,35,45],"9-17":[15,30,40],"9-18":[15,25,40],"9-19":[15,30,40],"9-20":[10,20,30],"9-21":[10,15,25],"9-22":[10,15,20],"10-8":[10,10,15],"10-9":[15,25,40],"10-10":[40,55,70],"10-11":[45,55,75],"10-12":[40,55,70],"10-13":[40,50,65],"10-14":[40,50,65],"10-15":[40,50,65],"10-16":[35,50,65],"10-17":[35,45,60],"10-18":[30,40,55],"10-19":[30,45,55],"10-20":[15,35,45],"10-21":[15,25,40],"10-22":[15,20,25],"11-8":[10,10,20],"11-9":[20,30,50],"11-10":[45,60,75],"11-11":[45,65,85],"11-12":[40,55,75],"11-13":[40,55,75],"11-14":[40,55,70],"11-15":[40,55,75],"11-16":[35,50,70],"11-17":[35,50,65],"11-18":[30,45,60],"11-19":[35,45,60],"11-20":[20,35,45],"11-21":[15,20,30],"11-22":[10,15,25],"12-8":[10,10,25],"12-9":[20,30,50],"12-10":[50,60,85],"12-11":[55,70,90],"12-12":[45,65,90],"12-13":[45,65,90],"12-14":[45,60,85],"12-15":[45,60,80],"12-16":[40,55,80],"12-17":[40,50,75],"12-18":[35,45,65],"12-19":[35,45,65],"12-20":[30,40,55],"12-21":[15,30,45],"12-22":[15,30,45]},"spaceship_earth":{"1-8":[5,5,5],"1-9":[5,10,15],"1-10":[20,25,35],"1-11":[25,35,45],"1-12":[20,30,40],"1-13":[15,20,30],"1-14":[10,15,25],"1-15":[10,15,25],"1-16":[5,15,25],"1-17":[5,10,20],"1-18":[5,10,15],"1-19":[5,5,15],"1-20":[5,5,10],"1-21":[5,5,5],"1-22":[5,5,5],"2-8":[5,5,5],"2-9":[5,15,20],"2-10":[20,25,35],"2-11":[30,40,50],"2-12":[25,30,45],"2-13":[15,20,30],"2-14":[15,20,25],"2-15":[10,20,25],"2-16":[10,15,25],"2-17":[5,15,20],"2-18":[5,10,15],"2-19":[5,10,15],"2-20":[5,5,10],"2-21":[5,5,5],"2-22":[5,5,5],"3-8":[5,5,5],"3-9":[10,15,20],"3-10":[25,30,40],"3-11":[35,40,50],"3-12":[30,40,45],"3-13":[20,25,35],"3-14":[15,20,30],"3-15":[20,25,30],"3-16":[15,25,30],"3-17":[15,20,30],"3-18":[10,15,25],"3-19":[10,15,20],"3-20":[5,5,15],"3-21":[5,5,5],"3-22":[5,5,5],"4-8":[5,5,5],"4-9":[5,15,20],"4-10":[20,30,35],"4-11":[30,40,50],"4-12":[25,30,45],"4-13":[15,20,30],"4-14":[10,20,30],"4-15":[15,20,25],"4-16":[10,15,25],"4-17":[5,15,20],"4-18":[5,10,20],"4-19":[5,10,15],"4-20":[5,5,10],"4-21":[5,5,5],"4-22":[5,5,5],"5-8":[5,5,5],"5-9":[5,15,20],"5-10":[20,25,35],"5-11":[30,35,45],"5-12":[25,30,40],"5-13":[15,20,30],"5-14":[15,20,25],"5-15":[10,15,25],"5-16":[10,15,20],"5-17":[5,10,20],"5-18":[5,10,15],"5-19":[5,5,10],"5-20":[5,5,5],"5-21":[5,5,5],"5-22":[5,5,5],"6-8":[5,5,5],"6-9":[5,15,20],"6-10":[25,30,35],"6-11":[30,40,45],"6-12":[25,30,40],"6-13":[15,25,30],"6-14":[10,15,25],"6-15":[10,15,25],"6-16":[10,15,20],"6-17":[5,10,15],"6-18":[5,5,10],"6-19":[5,5,10],"6-20":[5,5,10],"6-21":[5,5,5],"6-22":[5,5,5],"7-8":[5,5,5],"7-9":[5,10,15],"7-10":[20,25,35],"7-11":[30,35,45],"7-12":[25,30,45],"7-13":[15,25,30],"7-14":[10,15,25],"7-15":[10,15,20],"7-16":[5,10,20],"7-17":[5,10,15],"7-18":[5,5,10],"7-19":[5,5,10],"7-20":[5,5,5],"7-21":[5,5,5],"7-22":[5,5,5],"8-8":[5,5,5],"8-9":[5,10,15],"8-10":[20,25,30],"8-11":[30,35,45],"8-12":[20,30,35],"8-13":[15,20,30],"8-14":[10,15,20],"8-15":[10,15,20],"8-16":[5,10,15],"8-17":[5,10,10],"8-18":[5,5,10],"8-19":[5,5,5],"8-20":[5,5,5],"8-21":[5,5,5],"8-22":[5,5,5],"9-8":[5,5,5],"9-9":[5,15,15],"9-10":[15,20,25],"9-11":[20,30,35],"9-12":[15,20,30],"9-13":[10,15,20],"9-14":[5,10,15],"9-15":[5,10,15],"9-16":[5,10,15],"9-17":[5,5,15],"9-18":[5,5,10],"9-19":[5,5,10],"9-20":[5,5,5],"9-21":[5,5,5],"9-22":[5,5,5],"10-8":[5,5,5],"10-9":[10,15,20],"10-10":[20,25,35],"10-11":[30,35,45],"10-12":[20,30,40],"10-13":[15,20,30],"10-14":[10,15,25],"10-15":[10,15,25],"10-16":[10,15,25],"10-17":[5,10,20],"10-18":[5,10,15],"10-19":[5,10,15],"10-20":[5,5,15],"10-21":[5,5,10],"10-22":[5,5,5],"11-8":[5,5,5],"11-9":[5,15,20],"11-10":[20,30,35],"11-11":[30,40,50],"11-12":[20,30,45],"11-13":[15,20,35],"11-14":[15,20,30],"11-15":[10,20,30],"11-16":[10,15,30],"11-17":[10,15,25],"11-18":[5,10,20],"11-19":[5,10,20],"11-20":[5,5,15],"11-21":[5,5,5],"11-22":[5,5,5],"12-8":[5,5,10],"12-9":[10,15,20],"12-10":[20,30,45],"12-11":[30,45,55],"12-12":[25,35,50],"12-13":[20,30,45],"12-14":[15,20,35],"12-15":[15,20,35],"12-16":[10,20,35],"12-17":[10,15,30],"12-18":[5,10,25],"12-19":[5,10,30],"12-20":[5,10,20],"12-21":[5,5,15],"12-22":[5,5,10]},"toy_story_mania":{"1-8":[15,30,50],"1-9":[35,55,75],"1-10":[55,70,90],"1-11":[55,70,95],"1-12":[55,70,95],"1-13":[50,70,90],"1-14":[60,75,100],"1-15":[55,75,100],"1-16":[55,70,105],"1-17":[50,70,95],"1-18":[40,55,70],"1-19":[20,30,50],"1-20":[20,35,70],"1-21":[20,30,45],"1-22":[5,20,30],"2-8":[20,30,55],"2-9":[35,60,75],"2-10":[60,75,95],"2-11":[60,75,105],"2-12":[55,75,105],"2-13":[55,75,95],"2-14":[65,85,105],"2-15":[55,75,105],"2-16":[55,70,100],"2-17":[50,65,95],"2-18":[40,50,70],"2-19":[20,30,45],"2-20":[15,25,45],"2-21":[15,25,35],"2-22":[10,15,30],"3-8":[15,30,45],"3-9":[40,60,75],"3-10":[60,75,100],"3-11":[60,75,98],"3-12":[55,75,95],"3-13":[60,80,105],"3-14":[65,85,110],"3-15":[65,80,105],"3-16":[60,75,100],"3-17":[55,65,95],"3-18":[50,65,90],"3-19":[35,55,80],"3-20":[20,30,50],"3-21":[20,35,45],"3-22":[15,35,45],"4-8":[15,25,55],"4-9":[35,55,85],"4-10":[55,65,85],"4-11":[50,65,85],"4-12":[55,65,85],"4-13":[55,70,85],"4-14":[60,75,95],"4-15":[60,75,95],"4-16":[55,70,85],"4-17":[50,60,80],"4-18":[50,65,80],"4-19":[45,60,75],"4-20":[15,30,45],"4-21":[20,30,45],"4-22":[20,30,40],"5-8":[15,25,45],"5-9":[30,50,65],"5-10":[50,60,75],"5-11":[50,60,75],"5-12":[45,60,75],"5-13":[50,65,80],"5-14":[55,65,80],"5-15":[50,60,75],"5-16":[45,60,75],"5-17":[40,55,65],"5-18":[45,55,65],"5-19":[45,60,75],"5-20":[20,35,55],"5-21":[10,20,40],"5-22":[10,30,45],"6-8":[15,20,50],"6-9":[30,45,70],"6-10":[45,60,80],"6-11":[50,65,75],"6-12":[45,60,75],"6-13":[50,70,85],"6-14":[55,70,85],"6-15":[50,65,80],"6-16":[50,60,75],"6-17":[40,55,75],"6-18":[45,55,70],"6-19":[45,55,75],"6-20":[25,35,55],"6-21":[15,20,35],"6-22":[20,30,38],"7-8":[15,20,30],"7-9":[25,35,55],"7-10":[45,55,75],"7-11":[50,60,70],"7-12":[50,60,75],"7-13":[50,60,75],"7-14":[50,65,80],"7-15":[50,60,75],"7-16":[50,60,80],"7-17":[45,55,70],"7-18":[45,50,65],"7-19":[45,55,70],"7-20":[25,40,50],"7-21":[10,20,25],"7-22":[10,20,30],"8-8":[10,20,30],"8-9":[25,35,55],"8-10":[40,50,65],"8-11":[45,60,70],"8-12":[45,55,70],"8-13":[50,60,75],"8-14":[50,62,80],"8-15":[50,60,75],"8-16":[45,55,70],"8-17":[40,50,65],"8-18":[40,50,65],"8-19":[40,50,70],"8-20":[20,30,50],"8-21":[10,20,25],"8-22":[10,20,30],"9-8":[10,15,20],"9-9":[20,30,45],"9-10":[30,45,55],"9-11":[35,45,55],"9-12":[30,45,60],"9-13":[30,40,55],"9-14":[35,45,60],"9-15":[30,45,60],"9-16":[30,40,55],"9-17":[30,40,54],"9-18":[30,40,55],"9-19":[20,30,50],"9-20":[10,15,20],"9-21":[10,10,20],"9-22":[20,30,35],"10-8":[10,20,35],"10-9":[25,40,55],"10-10":[45,55,70],"10-11":[45,60,75],"10-12":[45,60,75],"10-13":[50,60,80],"10-14":[50,65,80],"10-15":[45,60,75],"10-16":[45,55,75],"10-17":[40,50,65],"10-18":[40,50,65],"10-19":[15,30,45],"10-20":[10,20,35],"10-21":[10,20,30],"10-22":[30,40,45],"11-8":[10,20,45],"11-9":[30,45,65],"11-10":[50,65,85],"11-11":[50,65,85],"11-12":[50,65,85],"11-13":[50,65,90],"11-14":[55,70,90],"11-15":[50,70,90],"11-16":[50,65,90],"11-17":[45,60,80],"11-18":[40,55,70],"11-19":[25,40,55],"11-20":[20,30,45],"11-21":[20,30,45],"11-22":[30,40,54],"12-8":[15,30,50],"12-9":[30,45,65],"12-10":[50,65,85],"12-11":[50,65,85],"12-12":[55,70,90],"12-13":[55,70,95],"12-14":[60,75,100],"12-15":[55,75,105],"12-16":[50,70,95],"12-17":[50,70,95],"12-18":[45,60,80],"12-19":[30,50,75],"12-20":[20,40,70],"12-21":[20,40,65],"12-22":[25,45,65]}},"ratios":{"alien_saucers":{"n":1588,"median_ratio":0.86,"median_posted":35.0,"median_actual":28.0,"share_shorter":0.679},"expedition_everest":{"n":4065,"median_ratio":0.653,"median_posted":25.0,"median_actual":15.0,"share_shorter":0.818},"flight_of_passage":{"n":2316,"median_ratio":0.767,"median_posted":105.0,"median_actual":77.0,"share_shorter":0.772},"kilimanjaro_safaris":{"n":2951,"median_ratio":0.7,"median_posted":25.0,"median_actual":19.0,"share_shorter":0.719},"navi_river":{"n":2221,"median_ratio":0.669,"median_posted":45.0,"median_actual":27.0,"share_shorter":0.81},"pirates_of_caribbean":{"n":6721,"median_ratio":0.66,"median_posted":25.0,"median_actual":17.0,"share_shorter":0.824},"rock_n_rollercoaster":{"n":3254,"median_ratio":0.64,"median_posted":40.0,"median_actual":24.0,"share_shorter":0.796},"seven_dwarfs_train":{"n":4483,"median_ratio":0.671,"median_posted":45.0,"median_actual":29.0,"share_shorter":0.8},"slinky_dog":{"n":2357,"median_ratio":0.692,"median_posted":60.0,"median_actual":39.0,"share_shorter":0.871},"soarin":{"n":5334,"median_ratio":0.767,"median_posted":30.0,"median_actual":24.0,"share_shorter":0.744},"spaceship_earth":{"n":1961,"median_ratio":0.52,"median_posted":20.0,"median_actual":9.0,"share_shorter":0.841},"toy_story_mania":{"n":5305,"median_ratio":0.68,"median_posted":40.0,"median_actual":26.0,"share_shorter":0.804}},"seasonal":{"alien_saucers":{"value":31.4,"regular":34.2,"peak":40.3},"expedition_everest":{"value":25.6,"regular":34.5,"peak":39.0},"flight_of_passage":{"value":130.9,"regular":130.1,"peak":141.3},"kilimanjaro_safaris":{"value":33.8,"regular":42.3,"peak":45.3},"navi_river":{"value":68.9,"regular":70.4,"peak":76.0},"pirates_of_caribbean":{"value":24.3,"regular":27.8,"peak":31.5},"rock_n_rollercoaster":{"value":49.4,"regular":61.5,"peak":74.1},"seven_dwarfs_train":{"value":78.7,"regular":81.5,"peak":91.7},"slinky_dog":{"value":67.2,"regular":73.3,"peak":91.4},"soarin":{"value":34.5,"regular":41.6,"peak":53.8},"spaceship_earth":{"value":16.1,"regular":19.5,"peak":23.5},"toy_story_mania":{"value":42.7,"regular":50.5,"peak":55.8}},"overall":{"alien_saucers":35.0,"expedition_everest":30.0,"flight_of_passage":130.0,"kilimanjaro_safaris":35.0,"navi_river":70.0,"pirates_of_caribbean":25.0,"rock_n_rollercoaster":60.0,"seven_dwarfs_train":80.0,"slinky_dog":75.0,"soarin":45.0,"spaceship_earth":15.0,"toy_story_mania":55.0},"range":["2015-01-01","2020-03-14"]};
@@ -685,6 +939,80 @@ const drawX=()=>{
 xr.addEventListener('change',drawX);
 bindTips($('hm'),'[data-t]',t=>t.dataset.t);
 
+// ---------- guest experience lab ----------
+{
+const WB=R.wait_buckets,PK=PSY.peak,EX=PSY.expect;
+const base=WB[0].avg;
+const band=a=>a<30?0:a<60?1:a<90?2:a<120?3:4;
+const keep=Math.abs(PK.pen_yes)/Math.abs(PK.pen_no); // share of line penalty left with a strong ending
+const endBonus=PK.cells.ne[0]-PK.cells.nn[0];
+const expEff=(EX.better.avg-EX.worse.avg)/2;
+const QSH=[0,.10,.20],QN=['Standard queue','Immersive themed queue','Interactive entertainment'],QL=['Baseline','Enhanced (themed)','High (interactive)'];
+$('lmn').textContent=fmt(WB[0].n)+' reviews';$('lmk').textContent=Math.round(keep*100)+'%';
+const st={q:0,e:0};
+const model=(a,p,q,e)=>{const pen=WB[band(a)].avg-base;const qv=-pen*QSH[q];const after=pen+qv;
+ const ev=e?(-after*(1-keep)+endBonus):0;const gap=p-a;const xv=gap>=5?expEff:gap<=-5?-expEff:0;
+ const parts=[['Short-wait starting point',base,'m',true],[`Wait penalty (${WB[band(a)].bucket})`,pen,'m'],[`Queue: ${QN[q]}`,qv,'a'],['Expectation gap',xv,'d'],['End of day: '+(e?'spectacular':'ordinary'),ev,'m']];
+ return {score:Math.max(1,Math.min(5,base+pen+qv+xv+ev)),parts};};
+const seg=(id,key)=>$(id).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;st[key]=+b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+seg('lq','q');seg('le','e');
+const draw=()=>{const a=+$('lact').value,p=+$('lpost').value;$('lactv').textContent=a+' min';$('lpostv').textContent=p+' min';
+ const m=model(a,p,st.q,st.e);$('lscore').textContent=m.score.toFixed(2);
+ const gap=p-a;
+ $('bf1').textContent=gap>=5?`${gap} min shorter than expected`:gap<=-5?`${-gap} min longer than expected`:'About as expected';
+ $('bf2').textContent=a<30?'Under 30 minutes':'Above 30 minutes';
+ $('bf3').textContent=QL[st.q];$('bf4').textContent=st.e?'Present':'Absent';
+ const mx=.9;
+ $('lwf').innerHTML=m.parts.map(([l,v,ev,isBase])=>{if(isBase)return `<div class="wfr"><span>${l}</span><div class="tr" style="background:none"><span style="font-size:13.5px;color:var(--soft)">from reviews</span></div><span class="v">${v.toFixed(2)}</span></div>`;
+  const w=Math.min(50,Math.abs(v)/mx*50);const col=v>=0?'var(--teal)':'var(--deep)';const left=v>=0?50:50-w;
+  const sty=ev==='a'?`background:repeating-linear-gradient(45deg,${col} 0 4px,transparent 4px 8px);border:1.5px dashed ${col}`:`background:${col}`;
+  return `<div class="wfr"><span>${l}<span class="ev ${ev}">${ev==='m'?'measured':ev==='d'?'direction only':'assumption'}</span></span><div class="tr"><i style="left:${left}%;width:${w}%;${sty}"></i><span class="zero"></span></div><span class="v">${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(2)}</span></div>`;}).join('');
+ // levers
+ const L=[];
+ if(!st.e)L.push(['Add or protect a strong nighttime ending',model(a,p,st.q,1).score-m.score]);
+ if(a>=30)L.push(['Cut the actual wait below 30 minutes (capacity, virtual queue)',model(25,Math.max(5,25+gap),st.q,st.e).score-m.score]);
+ if(gap<5)L.push(['Post a wait slightly above the expected actual',model(a,a+10,st.q,st.e).score-m.score]);
+ if(st.q<2)L.push(['Upgrade the queue to interactive entertainment (untested)',model(a,p,2,st.e).score-m.score]);
+ L.sort((x,y)=>y[1]-x[1]);
+ $('llev').innerHTML=L.length?L.map(([t,g])=>`<li><span>${t}</span><b class="g">+${g.toFixed(2)}</b></li>`).join(''):'<li><span>This scenario already uses every lever in the model.</span></li>';
+ const top=L[0];
+ $('lsum').textContent=(a<30?`Under the 30-minute mark, waits barely dent ratings. `:`At ${a} minutes this wait sits past the 30-minute cliff, which costs ${Math.abs(m.parts[1][1]).toFixed(2)} stars before anything else. `)+(top&&top[1]>0.005?`The biggest lever here: ${top[0].toLowerCase().replace(' (untested)','')}.`:'');};
+$('lf').addEventListener('input',draw);$('lf').addEventListener('submit',e=>e.preventDefault());
+draw();
+}
+
+// ---------- segments ----------
+{
+const SG={"abroad_all":0.694,"any":0.582,"segs":[{"name":"Family vacationers","n":19109,"share":0.448,"avg":4.15,"avg_rest":4.28,"low":0.096,"abroad":0.74,"p":6.1e-35,"emph":{"Waits and queues":1.0,"Crowds":0.96,"Price and value":1.03,"Rides":0.95,"Shows and characters":1.04,"Food":1.05,"Staff":1.0,"Cleanliness":1.03,"Closures":0.96,"Paid or priority access":0.98},"drv":{"Waits and queues":[-0.27,2.6e-51],"Crowds":[-0.03,0.063],"Price and value":[-0.23,4.4e-41],"Rides":[-0.05,0.0035],"Shows and characters":[0.34,3.4e-95],"Food":[0.1,3.7e-08],"Staff":[-0.19,1.6e-21],"Cleanliness":[0.02,0.29],"Closures":[-0.44,2.2e-79],"Paid or priority access":[0.16,8.3e-15]},"pen":-0.44,"pen_diff":-0.05,"pen_p":0.012,"overlap":{"Family vacationers":1.0,"Theme park enthusiasts":0.14,"Budget-conscious visitors":0.14,"Once-in-a-lifetime visitors":0.12}},{"name":"Theme park enthusiasts","n":5586,"share":0.131,"avg":4.15,"avg_rest":4.23,"low":0.106,"abroad":0.603,"p":5.9e-07,"emph":{"Waits and queues":0.9,"Crowds":1.04,"Price and value":0.97,"Rides":0.88,"Shows and characters":0.86,"Food":0.95,"Staff":1.13,"Cleanliness":0.99,"Closures":1.21,"Paid or priority access":1.07},"drv":{"Waits and queues":[-0.24,1.4e-12],"Crowds":[-0.03,0.29],"Price and value":[-0.2,5.6e-10],"Rides":[-0.03,0.42],"Shows and characters":[0.32,6.3e-25],"Food":[0.11,0.00053],"Staff":[-0.34,6.7e-24],"Cleanliness":[-0.07,0.12],"Closures":[-0.49,2.1e-36],"Paid or priority access":[0.19,1.4e-07]},"pen":-0.45,"pen_diff":-0.03,"pen_p":0.26,"overlap":{"Family vacationers":0.49,"Theme park enthusiasts":1.0,"Budget-conscious visitors":0.17,"Once-in-a-lifetime visitors":0.16}},{"name":"Budget-conscious visitors","n":4413,"share":0.103,"avg":4.09,"avg_rest":4.23,"low":0.1,"abroad":0.752,"p":4e-17,"emph":{"Waits and queues":0.91,"Crowds":0.91,"Price and value":1.25,"Rides":0.79,"Shows and characters":0.86,"Food":1.27,"Staff":0.95,"Cleanliness":0.99,"Closures":1.04,"Paid or priority access":1.02},"drv":{"Waits and queues":[-0.18,2.9e-06],"Crowds":[0.0,0.94],"Price and value":[-0.11,0.0016],"Rides":[-0.04,0.38],"Shows and characters":[0.34,4.2e-21],"Food":[0.17,1.2e-06],"Staff":[-0.21,2.5e-08],"Cleanliness":[-0.04,0.4],"Closures":[-0.41,1.2e-22],"Paid or priority access":[0.2,3.1e-07]},"pen":-0.23,"pen_diff":0.2,"pen_p":3.7e-09,"overlap":{"Family vacationers":0.59,"Theme park enthusiasts":0.21,"Budget-conscious visitors":1.0,"Once-in-a-lifetime visitors":0.13}},{"name":"Once-in-a-lifetime visitors","n":4157,"share":0.097,"avg":4.3,"avg_rest":4.21,"low":0.064,"abroad":0.65,"p":3.5e-09,"emph":{"Waits and queues":0.94,"Crowds":0.97,"Price and value":0.96,"Rides":0.93,"Shows and characters":1.0,"Food":0.94,"Staff":1.1,"Cleanliness":0.96,"Closures":1.11,"Paid or priority access":1.08},"drv":{"Waits and queues":[-0.19,4.3e-08],"Crowds":[-0.05,0.17],"Price and value":[-0.17,4.5e-07],"Rides":[-0.03,0.44],"Shows and characters":[0.3,9.7e-21],"Food":[0.11,0.0023],"Staff":[-0.16,1.1e-05],"Cleanliness":[-0.04,0.33],"Closures":[-0.44,9.2e-26],"Paid or priority access":[0.04,0.27]},"pen":-0.37,"pen_diff":0.05,"pen_p":0.12,"overlap":{"Family vacationers":0.54,"Theme park enthusiasts":0.21,"Budget-conscious visitors":0.14,"Once-in-a-lifetime visitors":1.0}}],"pen_all":-0.4};
+const pct=x=>Math.round(x*100)+'%';
+const META={'Family vacationers':{hyp:'Convenience, accessibility and minimizing stress',vd:'Partly supported',
+  txt:s=>`Lean toward food, shows and characters, and cleanliness. Lines cost them a little more than other guests (${Math.abs(s.pen_diff).toFixed(2)} stars more, p = ${s.pen_p}). Accessibility can't be measured from these keywords.`,
+  mv:'Make waiting easier with kids: shade, seating, snacks and character moments near long queues.'},
+ 'Theme park enthusiasts':{hyp:'Attractions, immersion and ride quality',vd:'Partly supported, with a twist',
+  txt:s=>`They mention rides less than their average (${s.emph['Rides'].toFixed(2)}×) but closures far more (${s.emph['Closures'].toFixed(2)}×), plus staff and paid access. What matters is whether rides are running, not ride quality in general.`,
+  mv:'Announce refurbishments early and protect ride reliability; repeat visitors notice every closure.'},
+ 'Budget-conscious visitors':{hyp:'Affordability and perceived value',vd:'Supported, partly by definition',
+  txt:s=>`Price (${s.emph['Price and value'].toFixed(2)}×) and food (${s.emph['Food'].toFixed(2)}×) lead. Lines hurt them least: their line penalty is ${Math.abs(s.pen_diff).toFixed(2)} stars smaller than other guests' (p < 0.001).`,
+  mv:'Win them on value, like food prices and clear deals; shorter lines alone won\'t move their rating much.'},
+ 'Once-in-a-lifetime visitors':{hyp:'Memorable experiences and maximizing limited time',vd:'Partly supported',
+  txt:s=>`The happiest segment (${s.avg.toFixed(2)} stars vs. ${s.avg_rest.toFixed(2)}, fewest 1–2 star reviews). They emphasize closures, staff and paid access, which fits maximizing limited time. But they are not more likely to travel from abroad (${pct(s.abroad)} vs. ${pct(SG.abroad_all)} of all reviewers).`,
+  mv:'Shield first-timers from surprises: flag closures before they buy, and help them plan the must-dos.'}};
+window.SEGS=SG;
+$('sgany').textContent=`${pct(SG.any)} of reviews fit at least one segment, and the segments overlap: families make up about half of each of the other three.`;
+$('sgc').innerHTML=SG.segs.map(s=>{const m=META[s.name];return `<article class="sc"><h3>${s.name}</h3><p class="hyp"><b>Hypothesis:</b> ${m.hyp}</p><span class="vd">${m.vd}</span>
+<div class="sst"><div><b>${pct(s.share)}</b><span>of reviews (${fmt(s.n)})</span></div><div><b>${s.avg.toFixed(2)}</b><span>avg stars vs. ${s.avg_rest.toFixed(2)} for others</span></div></div>
+<p>${m.txt(s)}</p><p class="mv"><strong>Operator move:</strong> ${m.mv}</p></article>`;}).join('');
+const TP=['Waits and queues','Crowds','Price and value','Food','Rides','Shows and characters','Staff','Cleanliness','Closures','Paid or priority access'];
+const TS={'Waits and queues':'Lines','Crowds':'Crowds','Price and value':'Price','Food':'Food','Rides':'Rides','Shows and characters':'Shows','Staff':'Staff','Cleanliness':'Clean','Closures':'Closures','Paid or priority access':'Paid access'};
+const cell=v=>{const d=Math.min(1,Math.abs(v-1)/.3);const c=v>=1?'var(--teal)':'var(--deep)';return `<td style="background:color-mix(in srgb,${c} ${Math.round(d*70)}%,var(--card));color:${d>.55?'#fff':'var(--ink)'}" title="${v.toFixed(2)}×">${v.toFixed(2)}</td>`;};
+$('sghm').innerHTML=`<thead><tr><th scope="col">Segment</th>${TP.map(t=>`<th scope="col">${TS[t]}</th>`).join('')}</tr></thead><tbody>`+SG.segs.map(s=>`<tr><td class="l">${s.name.replace(' visitors','').replace(' vacationers','')}</td>${TP.map(t=>cell(s.emph[t])).join('')}</tr>`).join('')+'</tbody>';
+const rows=[...SG.segs.map(s=>({n:s.name,v:s.pen})),{n:'All reviews',v:SG.pen_all,all:1}];const mx=Math.max(...rows.map(r=>Math.abs(r.v)));
+$('sgpb').innerHTML=rows.map(r=>`<div class="pbr${r.all?' all':''}"><span>${r.n}</span><div class="tr"><i style="width:${Math.abs(r.v)/mx*100}%"></i></div><span style="text-align:right;font-weight:600">−${Math.abs(r.v).toFixed(2)}</span></div>`).join('');
+$('sgpbn').textContent='Families and enthusiasts lose the most; budget-conscious visitors lose about half as much. Raw differences, not adjusted for park or review length.';
+const cl=SG.segs.map(s=>s.drv['Closures'][0]),sh=SG.segs.map(s=>s.drv['Shows and characters'][0]);
+$('sguni').textContent=`Within every segment, the same two things move ratings most. Mentions of ride closures and breakdowns cost ${Math.abs(Math.max(...cl)).toFixed(2)} to ${Math.abs(Math.min(...cl)).toFixed(2)} stars, the biggest negative in each segment, and shows, parades and characters add ${Math.min(...sh).toFixed(2)} to ${Math.max(...sh).toFixed(2)}, the biggest positive. For an operator, ride reliability and entertainment are the levers that pay off with everyone; the segment differences are about emphasis.`;
+}
+
 // ---------- calculator ----------
 const cm=$('cmon');cm.innerHTML=MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');cm.value='7';
 const ca=$('carr');ca.innerHTML=[8,9,10,11,12,13,14,15,16].map(h=>`<option value="${h}">${hlong(h)}</option>`).join('');ca.value='10';
@@ -692,9 +1020,29 @@ const PRE=[['Multi Pass, typical',35],['Multi Pass, peak',42],['Premier Pass, lo
 const cpre=$('cpre');
 const drawPre=()=>{const v=+$('cprice').value;cpre.innerHTML=PRE.map(([l,p])=>`<button type="button" data-p="${p}" aria-pressed="${v===p}">${l} · $${p}</button>`).join('');};
 cpre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cprice').value=b.dataset.p;calc();});
-const drawRides=()=>{const p=$('cpark').value;$('crides').innerHTML=W.rides.filter(r=>r.park===p).map(r=>`<label><input type="checkbox" value="${r.key}" checked>${r.short}</label>`).join('');};
-const lookup=(k,m,h,i)=>{const g=W.grid[k];h=Math.max(8,Math.min(22,Math.floor(h)));for(let d=0;d<8;d++){for(const hh of [h-d,h+d]){const c=g[m+'-'+hh];if(c)return c[i];}}return 0;};
-const sim=(keys,m,start,i,paid,adj,s25)=>{let t=start;return keys.map(k=>{const r=W.rides.find(x=>x.key===k);const q=Q[k];const w=paid!=null?paid:lookup(k,m,t,i)*(adj?W.ratios[k].median_ratio:1)*(s25?q[1]/q[0]:1);t+=(w+r.duration+10)/60;return w;});};
+// Rides with hour-by-hour history (tracked) plus rides estimated from 2025 Queue-Times averages
+// EST: [key, name, park, ride minutes (approx.), 2025 average posted wait]
+const EST=[['tron','TRON Lightcycle / Run','MK',1,62],['big_thunder','Big Thunder Mountain','MK',4,53],['peter_pan','Peter Pan\'s Flight','MK',3,37],['tiana','Tiana\'s Bayou Adventure','MK',10,35],['space_mtn','Space Mountain','MK',2.5,28],['haunted','Haunted Mansion','MK',9,27],['pooh','Winnie the Pooh','MK',4,24],['buzz','Buzz Lightyear','MK',5,15],['carpets','Magic Carpets of Aladdin','MK',1.5,12],['astro','Astro Orbiter','MK',1.5,11],['barnstormer','The Barnstormer','MK',1,11],['small_world','it\'s a small world','MK',11,10],['speedway','Tomorrowland Speedway','MK',5,10],['mermaid','Under the Sea','MK',6,10],['dumbo','Dumbo','MK',1.5,9],['tea','Mad Tea Party','MK',1.5,8],['peoplemover','PeopleMover','MK',10,8],
+['cosmic','Guardians: Cosmic Rewind','EPCOT',3.5,59],['test_track','Test Track','EPCOT',5,59],['remy','Remy\'s Ratatouille','EPCOT',5,46],['frozen','Frozen Ever After','EPCOT',5,38],['mission_space','Mission: SPACE','EPCOT',5,17],['figment','Journey Into Imagination','EPCOT',6,10],['seas','The Seas with Nemo','EPCOT',5,10],['gran_fiesta','Gran Fiesta Tour','EPCOT',8,9],['living_land','Living with the Land','EPCOT',14,9],
+['rise','Rise of the Resistance','HS',18,52],['runaway','Runaway Railway','HS',5,34],['tower','Tower of Terror','HS',4,29],['smugglers','Smugglers Run','HS',5,26],['star_tours','Star Tours','HS',5,7],
+['kali','Kali River Rapids','AK',5,29]];
+// Park-level shape: each tracked ride's month x hour waits relative to its own average, averaged across the park's tracked rides
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const PARKS=['MK','EPCOT','HS','AK'],PSH={};
+PARKS.forEach(pk=>{const ks=W.rides.filter(r=>r.park===pk).map(r=>r.key);const prof={},cnt={};const rr=[],back=[],adj=[];
+ ks.forEach(k=>{const cells=Object.values(W.grid[k]);const mk=avg(cells.map(c=>c[1]));rr.push(mk/Q[k][0]);back.push(Q[k][0]/Q[k][1]);adj.push(W.ratios[k].median_ratio);
+  Object.entries(W.grid[k]).forEach(([id,c])=>{prof[id]=prof[id]||[0,0,0];cnt[id]=(cnt[id]||0)+1;c.forEach((v,i)=>prof[id][i]+=v/mk);});});
+ Object.keys(prof).forEach(id=>prof[id]=prof[id].map(v=>v/cnt[id]));
+ PSH[pk]={prof,r:avg(rr),back:avg(back),adj:avg(adj),n:ks.length};});
+const G={...W.grid},CR={};
+W.rides.forEach(r=>CR[r.key]={key:r.key,short:r.short,park:r.park,duration:r.duration,adj:W.ratios[r.key].median_ratio,f25:Q[r.key][1]/Q[r.key][0],f19:1,est:false});
+EST.forEach(([key,short,park,duration,a25])=>{const P=PSH[park];G[key]={};Object.entries(P.prof).forEach(([id,c])=>G[key][id]=c.map(v=>Math.round(v*a25*P.r)));
+ CR[key]={key,short,park,duration,adj:P.adj,f25:1,f19:P.back,est:true,a25};});
+const drawRides=()=>{const p=$('cpark').value;const tr=W.rides.filter(r=>r.park===p).map(r=>CR[r.key]),es=EST.filter(e=>e[2]===p).map(e=>CR[e[0]]);
+ const row=(r,on)=>`<label><input type="checkbox" value="${r.key}"${on?' checked':''}>${r.short}${r.est?' <span class="est">est.</span>':''}</label>`;
+ $('crides').innerHTML=tr.map(r=>row(r,true)).join('')+(es.length?`<p class="rsub">More rides, estimated from 2025 averages</p>`+es.map(r=>row(r,false)).join(''):'');};
+const lookup=(k,m,h,i)=>{const g=G[k];h=Math.max(8,Math.min(22,Math.floor(h)));for(let d=0;d<8;d++){for(const hh of [h-d,h+d]){const c=g[m+'-'+hh];if(c)return c[i];}}return 0;};
+const sim=(keys,m,start,i,paid,adj,s25)=>{let t=start;return keys.map(k=>{const r=CR[k];const w=paid!=null?paid:lookup(k,m,t,i)*(adj?r.adj:1)*(s25?r.f25:r.f19);t+=(w+r.duration+10)/60;return w;});};
 const money=n=>'$'+(n>=100?Math.round(n).toLocaleString('en-US'):n.toFixed(n<10?2:0));
 const hm2=min=>{min=Math.round(min);const h=Math.floor(min/60),m=min%60;return h?`${h} hr ${m} min`:`${m} min`;};
 const calc=()=>{
@@ -720,11 +1068,99 @@ const calc=()=>{
  vp+=` On a lighter day you'd save ${hm2(saved[0])}; on a busier one, ${hm2(saved[2])}.`;
  $('vh').textContent=vh;$('vp').textContent=vp;
  const mx=Math.max(...sd[1],paid,1);
- $('tl').innerHTML=keys.map((k,i)=>{const r=W.rides.find(x=>x.key===k);return `<div class="tlr"><span>${r.short}</span><div style="display:grid;gap:3px"><div class="bar"><i class="s" style="width:${sd[1][i]/mx*100}%"></i></div><div class="bar"><i class="p" style="width:${pd[i]/mx*100}%"></i></div></div><span>${Math.round(sd[1][i])} / ${Math.round(pd[i])}</span></div>`;}).join('');
+ $('tl').innerHTML=keys.map((k,i)=>{const r=CR[k];return `<div class="tlr"><span>${r.short}</span><div style="display:grid;gap:3px"><div class="bar"><i class="s" style="width:${sd[1][i]/mx*100}%"></i></div><div class="bar"><i class="p" style="width:${pd[i]/mx*100}%"></i></div></div><span>${Math.round(sd[1][i])} / ${Math.round(pd[i])}</span></div>`;}).join('');
 };
 $('cpark').addEventListener('change',()=>{drawRides();calc();});
 $('cf').addEventListener('input',e=>{if(e.target.id!=='cpark')calc();});
 $('cf').addEventListener('submit',e=>e.preventDefault());
+
+// ---------- live tracker ----------
+{
+const URL='https://raw.githubusercontent.com/ariannatucker/park-wait-tracker/main/data/summary.json';
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=iso=>{const m=Math.round((Date.now()-Date.parse(iso))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' days ago';};
+const dt=iso=>new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const RC={'Walt Disney World':'var(--plum)','Disneyland Resort':'#2f86d6','Universal Orlando':'var(--teal)','Universal Hollywood':'#7fb8a8'};
+const fail=()=>{$('tchips').innerHTML='<span>Live data loads on the published site</span>';$('tmsg').textContent='The live data could not be loaded here. On the published site, this page reads the newest summary from the tracker on GitHub every time it opens.';};
+const line=(series,cliff,xfmt,opts={})=>{ // series: [{pts:[[x,y]],col,w,op}]
+ const W2=opts.w||640,H=230,L=38,Rr=12,T=12,B=28;const xs=series.flatMap(s=>s.pts.map(p=>p[0])),ys=series.flatMap(s=>s.pts.map(p=>p[1]));
+ if(!xs.length)return '<p class="tmsg">Not enough data yet.</p>';
+ const x0=Math.min(...xs),x1=Math.max(...xs,x0+1),ymax=Math.max(cliff*1.4,...ys)*1.08;
+ const X=x=>L+(x-x0)/(x1-x0)*(W2-L-Rr),Y=y=>T+(1-y/ymax)*(H-T-B);
+ const ticks=[];const st=ymax>90?30:ymax>45?15:10;for(let v=0;v<=ymax;v+=st)ticks.push(v);
+ const xt=opts.xticks||[...new Set(xs)];
+ return `<svg class="svgc" viewBox="0 0 ${W2} ${H}" role="img" aria-label="${esc(opts.label||'Line chart')}">`+
+  ticks.map(v=>`<line x1="${L}" x2="${W2-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--soft)">${v}</text>`).join('')+
+  `<line x1="${L}" x2="${W2-Rr}" y1="${Y(cliff)}" y2="${Y(cliff)}" stroke="var(--deep)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W2-Rr}" y="${Y(cliff)-5}" text-anchor="end" font-size="11" fill="var(--deep)" font-weight="600">30-min cliff</text>`+
+  xt.map(x=>`<text x="${X(x)}" y="${H-8}" text-anchor="${x===x1?'end':x===x0?'start':'middle'}" font-size="11" fill="var(--soft)">${xfmt(x)}</text>`).join('')+
+  series.map(s=>s.pts.length>1?`<polyline points="${s.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${s.col}" stroke-width="${s.w||2}" stroke-opacity="${s.op||1}" stroke-linejoin="round"/>`:s.pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${s.col}"/>`).join('')).join('')+
+  (opts.dots?series.filter(s=>(s.w||2)>2).flatMap(s=>s.pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="9" fill="transparent" data-t="${esc(opts.tip(p))}"/>`)).join(''):'')+`</svg>`;};
+const hl=h=>{h=+h;return h===0?'12a':h<12?h+'a':h===12?'12p':(h-12)+'p';};
+const render=S=>{
+ const P=S.parks.filter(p=>p.avg_wait!=null);
+ $('tchips').innerHTML=`<span>Collecting since <b>${S.first_utc?dt(S.first_utc):'–'}</b></span><span><b>${fmt(S.snapshots)}</b> snapshots</span><span><b>${S.days}</b> day${S.days===1?'':'s'} of data</span><span>Updated <b>${ago(S.updated_utc)}</b></span>`;
+ if(!P.length){$('tmsg').textContent='The tracker is running, but no park has been open during a snapshot yet. Check back after the parks open.';return;}
+ const early=S.days<14?`<p class="tmsg" style="margin-bottom:16px"><b>Early data:</b> only ${S.days} day${S.days===1?'':'s'} so far, during the holiday season. Treat these numbers as a first look; patterns will settle after a few weeks.</p>`:'';
+ const byW=[...P].sort((a,b)=>b.avg_wait-a.avg_wait),mx=Math.max(...P.map(p=>p.avg_wait));
+ const def=(P.find(p=>p.id===334)||byW[0]).id;
+ $('tbody').innerHTML=early+`<div class="tg">
+<div class="tkc wide"><h3>Which parks have the longest lines?</h3><p class="src">Average posted wait across queue rides while open, and the share of that time spent past the 30-minute cliff.</p>
+<div class="pbar h"><span>Park</span><span></span><span style="text-align:right">Avg wait</span><span style="text-align:right">Past 30</span></div>
+${byW.map(p=>`<div class="pbar"><span>${esc(p.park)}</span><div class="tr"><i style="width:${p.avg_wait/mx*100}%;background:${RC[p.resort]}"></i></div><span class="v">${Math.round(p.avg_wait)} min</span><span class="v">${Math.round(p.past_cliff*100)}%</span></div>`).join('')}
+<div class="lg">${Object.entries(RC).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}</div></div>
+<div class="tkc wide"><div class="tsel"><h3 style="margin:0">Pick a park:</h3><select id="tpark" aria-label="Park">${byW.map(p=>`<option value="${p.id}"${p.id===def?' selected':''}>${esc(p.park)}</option>`).join('')}</select></div>
+<div class="tg" style="margin-top:0">
+<div><h3>Through the day</h3><p class="src">Average posted wait by local hour. Faint lines are the other parks.</p><div id="thour"></div></div>
+<div><h3>Right now</h3><p class="src" id="tnowt"></p><ul class="nowl" id="tnow"></ul></div>
+<div class="wide" style="grid-column:1/-1"><h3>Ride by ride</h3><p class="src">Longest average posted waits. Uptime: share of park operating time the ride was running.</p><div style="overflow-x:auto"><table class="rtab" id="trides"></table></div></div>
+<div class="wide" style="grid-column:1/-1"><h3>Day by day</h3><p class="src">Average posted wait per day; the line fills in as days are added.</p><div id="tday"></div></div>
+</div></div></div>`;
+ const draw=()=>{const id=+$('tpark').value,p=P.find(x=>x.id===id);
+  const ser=P.filter(x=>x.id!==id).map(x=>({pts:Object.entries(x.by_hour).filter(e=>e[1]!=null).map(([h,v])=>[+h,v]),col:'var(--soft)',w:1.2,op:.35}));
+  ser.push({pts:Object.entries(p.by_hour).filter(e=>e[1]!=null).map(([h,v])=>[+h,v]),col:RC[p.resort],w:3});
+  $('thour').innerHTML=line(ser,S.cliff,hl,{label:'Average wait by hour at '+p.park,xticks:[8,10,12,14,16,18,20,22],dots:true,tip:q=>`${hl(q[0])}: ${Math.round(q[1])} min`});
+  $('tnowt').textContent=p.now?`Longest posted waits at ${p.park}, ${ago(p.now.utc)}.`:'';
+  $('tnow').innerHTML=p.now&&p.now.top.length?p.now.top.map(r=>`<li><span>${esc(r.ride)}</span><b>${r.wait} min</b></li>`).join(''):'<li><span>Park closed at the last snapshot</span></li>';
+  $('trides').innerHTML='<thead><tr><th scope="col">Ride</th><th scope="col">Avg</th><th scope="col">Peak</th><th scope="col">Past 30</th><th scope="col">Uptime</th></tr></thead><tbody>'+p.rides.slice(0,12).map(r=>`<tr><td>${esc(r.ride)}</td><td>${Math.round(r.avg)} min</td><td>${r.max} min</td><td>${Math.round(r.past_cliff*100)}%</td><td>${Math.round(r.uptime*100)}%</td></tr>`).join('')+'</tbody>';
+  const dd=Object.entries(p.by_day).filter(e=>e[1]!=null);
+  $('tday').innerHTML=dd.length<2?'<p class="tmsg">Needs at least two days of data.</p>':line([{pts:dd.map(([d,v],i)=>[i,v]),col:RC[p.resort],w:3}],S.cliff,i=>{const d=dd[i];return d?new Date(d[0]+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';},{w:1100,label:'Average wait by day at '+p.park,xticks:dd.map((_,i)=>i).filter((i,_,a)=>a.length<9||i%Math.ceil(a.length/8)===0),dots:true,tip:q=>`${dd[q[0]][0]}: ${Math.round(q[1])} min`});};
+ $('tpark').addEventListener('change',draw);draw();
+ bindTips($('tbody'),'[data-t]',t=>t.dataset.t);
+};
+fetch(URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(render).catch(fail);
+}
+
+// ---------- connecting the dots ----------
+{
+const SG=window.SEGS,byN=n=>SG.segs.find(s=>s.name===n),dv=t=>R.drivers.find(d=>d.theme===t);
+const q19=Object.values(Q).filter(v=>v[0]>30).length,q25=Object.values(Q).filter(v=>v[1]>30).length,nQ=Object.keys(Q).length;
+const all25=q25+EST.filter(e=>e[4]>30).length,nAll=nQ+EST.length;
+const fam=byN('Family vacationers'),ent=byN('Theme park enthusiasts'),bud=byN('Budget-conscious visitors'),once=byN('Once-in-a-lifetime visitors');
+const cl=SG.segs.map(s=>s.drv['Closures'][0]),sh=SG.segs.map(s=>s.drv['Shows and characters'][0]);
+const f2=x=>Math.abs(x).toFixed(2);
+const pages={findings:'Key findings',segments:'Guest segments',drivers:'What drives ratings',lab:'Experience Lab',methods:'2025 check',next:'Experiment',fun:'Calculator'};
+const ev=ks=>`<div class="evd">Evidence:${ks.map(k=>`<a href="#${k==='methods'?'now':k==='next'?'phase3':k}">${pages[k]}</a>`).join('')}</div>`;
+const C=[
+ [`${q19} → ${q25}`,'The cliff moved, but didn\'t disappear',
+  `Ratings drop once a wait passes 30 minutes. In 2019, ${q19} of the ${nQ} tracked rides averaged a posted wait above that line; by 2025, ${q25} did. Across all ${nAll} major rides in 2025, ${all25} still average above 30 minutes, almost all of them headliners.`,
+  'The line penalty is now concentrated on a short list of rides. That is where queue design, virtual queues and paid access matter most.',['findings','methods','fun']],
+ [`−${f2(fam.pen)} vs −${f2(bud.pen)}`,'Sell line-skipping to the guests lines hurt most',
+  `Families and enthusiasts lose about ${f2((fam.pen+ent.pen)/2)} stars when a review mentions lines; budget-conscious visitors lose ${f2(bud.pen)}, and they focus on price ${bud.emph['Price and value'].toFixed(2)}× more than their average.`,
+  'Paid access solves the biggest problem for families and enthusiasts. Pitching it to budget visitors offers relief they feel least, at the price they care about most.',['segments','drivers']],
+ [`−${f2(PSY.peak.pen_no)} → −${f2(PSY.peak.pen_yes)}`,'The ending is the cheapest fix',
+  `A strong ending shrinks the line penalty from ${f2(PSY.peak.pen_no)} to ${f2(PSY.peak.pen_yes)} stars, and shows, parades and characters are the top positive driver in every segment (+${Math.min(...sh).toFixed(2)} to +${Math.max(...sh).toFixed(2)}).`,
+  'One reliable nighttime show reaches every guest at once, while shorter waits have to be won ride by ride.',['drivers','segments','lab']],
+ [`−${f2(dv('Waits and queues').effect)} vs −${f2(dv('Crowds').effect)}`,'It\'s the line, not the crowd',
+  `Mentioning lines costs ${f2(dv('Waits and queues').effect)} stars with other topics held equal; mentioning crowds costs only ${f2(dv('Crowds').effect)}. Month to month, Disneyland's crowd level barely tracks how often reviews complain about lines (r = ${R.crowd.r_wait.toFixed(2)}).`,
+  'Guests judge the queue they stand in, not the attendance count. Managing how waiting feels beats managing how many people come.',['drivers','findings']],
+ [document.getElementById('k3').textContent+' shorter','High posted waits may buy goodwill',
+  `${document.getElementById('k3').textContent} of guest-timed waits came in under the posted time, and reviews saying a wait was shorter than expected rated higher (${PSY.expect.better.avg} vs ${PSY.expect.worse.avg}, not yet significant).`,
+  'Posting high may protect satisfaction, but it could also push guests away from rides or toward paid access. The phase 3 experiment tests the first half.',['findings','drivers','next']],
+ [`−${f2(Math.max(...cl))} to −${f2(Math.min(...cl))}`,'Reliability is everyone\'s pain point',
+  `Ride closures are the most negative driver in every segment. Enthusiasts mention them ${ent.emph['Closures'].toFixed(2)}× their average and first-timers ${once.emph['Closures'].toFixed(2)}×: repeat visitors notice every outage, and first-timers may never get another chance.`,
+  'Uptime is a guest-experience metric, not just a maintenance one. Flag closures before guests buy, especially for once-in-a-lifetime trips.',['segments','drivers']]];
+$('dg').innerHTML=C.map(([b,h,t,i,e])=>`<article class="dc"><div class="big">${b}</div><h3>${h}</h3><p>${t}</p><p class="imp"><b>For operators:</b> ${i}</p>${ev(e)}</article>`).join('');
+}
 
 // ---------- drivers ----------
 const D=[...R.drivers].sort((a,b)=>a.effect-b.effect);
@@ -780,7 +1216,7 @@ cp.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(txt);cp.textContent='Copied'}catch(e){cp.textContent='Copy not allowed here'}
  setTimeout(()=>cp.textContent='Copy interview guide and survey',2000);
 });
-$('skills').innerHTML=['Consumer insights','Key driver analysis','Regression','Hypothesis testing','Text coding','Survey design','Interview design','Data visualization','Python (pandas)','R','Journey and time modeling'].map(s=>`<span>${s}</span>`).join('');
+$('skills').innerHTML=['Consumer insights','Key driver analysis','Regression','Hypothesis testing','Text coding','Survey design','Interview design','Data visualization','Python (pandas)','R','Journey and time modeling','Data pipelines (GitHub Actions)'].map(s=>`<span>${s}</span>`).join('');
 
 // ---------- psychology ----------
 const TH=[
@@ -790,7 +1226,7 @@ const TH=[
 ];
 $('th').innerHTML=TH.map(([c,v,h,d,r,ref])=>`<div class="tc"><span class="chip ${c}">${v}</span><h3 style="font-size:19px;margin:0">${h}</h3><p><i>${d}</i></p><p>${r}</p><span class="ref">${ref}</span></div>`).join('');
 const C=PSY.peak.cells,pm=16;
-const grp=(t,a,b)=>`<div><h4>${t}</h4><div class="gr">${[[a,'#0f7f8f','No lines'],[b,'#2b1838','Lines']].map(([v,col,l])=>`<div data-t="${t}, ${l.toLowerCase()}: ${v[1]}% rated 1–2 stars<br>Average ${v[0]} stars · ${fmt(v[2])} reviews"><em>${v[1]}%</em><i style="height:${v[1]/pm*100}%;background:${col}"></i></div>`).join('')}</div><div class="lb"><span>No lines</span><span>Lines</span></div></div>`;
+const grp=(t,a,b)=>`<div><h4>${t}</h4><div class="gr">${[[a,'#0f7f8f','No lines'],[b,'#14294a','Lines']].map(([v,col,l])=>`<div data-t="${t}, ${l.toLowerCase()}: ${v[1]}% rated 1–2 stars<br>Average ${v[0]} stars · ${fmt(v[2])} reviews"><em>${v[1]}%</em><i style="height:${v[1]/pm*100}%;background:${col}"></i></div>`).join('')}</div><div class="lb"><span>No lines</span><span>Lines</span></div></div>`;
 $('pg').innerHTML=grp('No strong ending',C.nn,C.ln)+grp('Strong ending',C.ne,C.le);
 bindTips($('pg'),'[data-t]',t=>t.dataset.t);
 $('peul').innerHTML=[
@@ -816,6 +1252,24 @@ const mq=matchMedia('(prefers-color-scheme: dark)');
 const redraw=()=>{drawX();};
 mq.addEventListener?.('change',redraw);
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+
+// ---------- pages ----------
+{
+const PAGES=[['findings','Key findings'],['tracker','Live wait tracker'],['segments','Guest segments'],['drivers','What drives ratings'],['lab','Experience Lab'],['access','Access policy'],['methods','Data & methods'],['next','Research plan'],['fun','Fun stuff']];
+const keys=['home',...PAGES.map(p=>p[0])];
+const hmP=document.getElementById('h-posted'),hmR=document.getElementById('h-rev');
+const go=()=>{let h=decodeURIComponent(location.hash.slice(1))||'home';let target=null;
+ if(!keys.includes(h)){const el=document.getElementById(h);const pg=el&&el.closest('[data-page]');if(pg){target=el;h=pg.dataset.page;}else h='home';}
+ document.querySelectorAll('[data-page]').forEach(e=>e.classList.toggle('on',e.dataset.page===h));
+ document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const i=PAGES.findIndex(p=>p[0]===h),pager=document.getElementById('pager');
+ if(i<0){pager.classList.remove('on');}else{const nx=PAGES[i+1];pager.innerHTML=`<a href="#home">← Directory</a>`+(nx?`<a class="nx" href="#${nx[0]}">Next: ${nx[1]} →</a>`:`<a class="nx" href="#home">Back to the directory</a>`);pager.classList.add('on');}
+ document.title=(i<0?'':PAGES[i][1]+' · ')+'Worth the Wait?';
+ if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);};
+window.addEventListener('hashchange',go);
+document.getElementById('hm-posted').textContent=hmP?hmP.textContent:'';document.getElementById('hm-rev').textContent=hmR?hmR.textContent:'';
+go();
 }
 </script>
 </body>
