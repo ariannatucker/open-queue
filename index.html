@@ -91,7 +91,7 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 <h1>Plan your trip like a pro, for free.</h1>
 <p class="h2tag">Your first Disney or Universal vacation, made simpler through data and psychology.</p>
 <div class="h2btns">
-<a class="h2b" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l1.6 4.4L15 9l-4.4 1.6L9 15l-1.6-4.4L3 9l4.4-1.6z"/><path d="M17.5 13l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>Start planning my trip</a>
+<a class="h2b" href="#t-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l1.6 4.4L15 9l-4.4 1.6L9 15l-1.6-4.4L3 9l4.4-1.6z"/><path d="M17.5 13l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>Start planning my trip</a>
 <a class="h2b" href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>See the research behind it</a>
 </div>
 </div>
@@ -113,11 +113,11 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 <section class="band hmpsy"><div class="w">
 <p class="hmeye" style="justify-content:center;color:#3f7376">The Open Queue approach</p>
 <h2 class="hmpt">Plan for how you'll feel, not just what you'll ride</h2>
-<p class="hmps">Most planners count minutes and dollars. Open Queue also plans for the three moments that psychology research shows shape how a trip is remembered, using what real visitors told us.</p>
+<p class="hmps"><b>A better theme park day isn't necessarily a busier one.</b> Most planners count minutes and dollars. Open Queue also plans for how the trip will feel, using psychology research and what real visitors told us.</p>
 <div class="pil">
 <a class="pl a" href="#t-day"><span class="plk">Before: expectations</span><b>Know what a real day looks like</b><span class="pld">People judge a day against what they expected (Oliver, 1980). See how many rides your family can realistically expect, so a good day feels like a good day.</span><em>What will the day really be like? →</em></a>
 <a class="pl b" href="#t-regret"><span class="plk">Before: regret</span><b>Prevent the regrets visitors write about most</b><span class="pld">Imagining a plan has already failed helps you spot why (the pre-mortem). Start from the regrets in 682 real reviews, and fix each one before you go.</span><em>What would you regret? →</em></a>
-<a class="pl c" href="#t-plan"><span class="plk">After: memory</span><b>End the day on a high</b><span class="pld">People remember a day by its best moment and its ending (the peak-end rule). In our reviews, a great finale softened the sting of long lines.</span><em>Plan my perfect day →</em></a>
+<a class="pl c" href="#t-plan"><span class="plk">The day itself: enjoyment</span><b>Plan a day that feels good</b><span class="pld">Choose "Make it feel special" for a real break, a mix of rides, some open time, and a strong finale. People remember a day by its best moment and its ending (the peak-end rule).</span><em>Plan my perfect day →</em></a>
 </div>
 </div></section>
 
@@ -295,6 +295,7 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 <div class="panel"><h3 style="margin-top:0">Where the money goes</h3><div class="stackbar" id="tt-bar"></div><div class="leg2" id="tt-leg" style="margin:10px 0 6px"></div>
 <table class="tbl" id="tt-tbl"></table></div>
 <div class="callout" id="tt-tip"></div>
+<div class="callout psy"><p class="psyk">The psychology behind it</p><b>You don't have to do everything to get your money's worth.</b> After paying this much, it's natural to feel you have to ride everything and stay until close. Psychologists call this the sunk cost effect: in one study, people who paid full price for theater season tickets went to more plays than people who got a discount (Arkes and Blumer, 1985). The money is spent either way. A trip is worth it if it feels good, not if you see it all.</div>
 <p class="note">Prices are before taxes and fees, and change often. Hotel rates outside Disney World and some Universal prices are estimates, marked <span class="est">est.</span> Replace them with real quotes when you have them. Sources are listed in the <a href="#guide-sources">guide</a>.</p>
 </div>
 </div></section>
@@ -399,16 +400,23 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 <header class="ph phx phx-s" data-page="t-plan"><canvas class="phcv" data-anim="sky" aria-hidden="true"></canvas><div class="w">
 <p class="crumb"><a href="#tools">Planning tools</a> · Before your park day</p>
 <h1>What order should we ride in?</h1>
-<p>Choose your must-do rides. The planner tests every possible order and picks the one with the least time in line, using how each ride's wait changes through the day. You can also save a favorite for the end, because how a day ends shapes how you remember it.</p>
+<p>Choose your must-do rides and what a good day means to you. Pick the fastest order, or a day built for enjoyment, with a break, some open time, and a strong finish. A better theme park day isn't necessarily a busier one.</p>
 </div></header>
 <section class="band" data-page="t-plan"><div class="w tool">
 <form class="fx" id="tp" onsubmit="return false">
+<fieldset class="fs"><legend>What makes a good day for you?</legend>
+<div class="seg2" id="tp-mode" role="group" aria-label="Planning style"><button type="button" data-v="0" aria-pressed="true">Ride as much as we can</button><button type="button" data-v="1">Make it feel special</button></div>
+<small id="tp-mhelp" style="display:block;margin-top:8px">The fastest order: the least time in line, nothing else.</small>
+</fieldset>
 <fieldset class="fs"><legend>Your day</legend>
 <div class="g2"><label>Park<select id="tp-park"><option value="MK">Magic Kingdom</option><option value="EPCOT">EPCOT</option><option value="HS">Hollywood Studios</option><option value="AK">Animal Kingdom</option></select></label><label>Month<select id="tp-mon"></select></label></div>
 <div class="g2"><label>Arrive<select id="tp-arr"></select></label><label>Leave<select id="tp-lv"></select></label></div>
 <div class="lab">How busy a day?<div class="seg2" id="tp-busy" role="group" aria-label="How busy"><button type="button" data-v="0">Quieter</button><button type="button" data-v="1" aria-pressed="true">Typical</button><button type="button" data-v="2">Busier</button></div></div>
 </fieldset>
-<fieldset class="fs"><legend>Must-do rides <small style="font-weight:400">(up to 8 for the best order)</small></legend><div id="tp-rides" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:14.5px"></div></fieldset>
+<fieldset class="fs"><legend>Your top must-dos <small style="font-weight:400">(up to 8 for the best order)</small></legend><p class="note" style="margin:0 0 10px">Pick the few you'd be sad to miss, not everything. People who chase the best possible outcome tend to feel more regret than people who aim for "good enough" (Schwartz and colleagues, 2002).</p><div id="tp-rides" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:14.5px"></div></fieldset>
+<fieldset class="fs" id="tp-favfs" hidden><legend>Something to look forward to</legend>
+<label>The ride you're most excited about<select id="tp-fav"></select><small>We'll put it later in the day, so you have something to look forward to.</small></label>
+</fieldset>
 <fieldset class="fs"><legend>End on a high</legend>
 <label>Save for last<select id="tp-last"></select><small>People remember a day mostly by its best moment and how it ends. Pick the thing you want to finish with.</small></label>
 </fieldset>
@@ -417,7 +425,7 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 </fieldset>
 </form>
 <div class="result">
-<div class="panel"><p class="note" style="margin:0 0 4px">Best order: time in line</p><div class="big" id="tp-big"></div><p class="note" id="tp-sub" style="margin:8px 0 0"></p></div>
+<div class="panel"><p class="note" style="margin:0 0 4px" id="tp-biglab">Best order: time in line</p><div class="big" id="tp-big"></div><p class="note" id="tp-sub" style="margin:8px 0 0"></p></div>
 <div class="kpis"><div><b id="tp-k1"></b><span>rides that fit before you leave</span></div><div><b id="tp-k2"></b><span>ticket cost per ride, per person</span></div><div><b id="tp-k3"></b><span>of your day spent in line</span></div></div>
 <div class="panel"><h3 style="margin-top:0">Your plan</h3><table class="tbl" id="tp-tbl"></table><p class="note" style="margin:8px 0 0">The posted wait is roughly what the park app will show. The likely real wait is how long guests usually end up waiting, since about 4 in 5 timed waits were shorter than posted. Times in the plan use the real wait.</p></div>
 <div class="callout" id="tp-tip"></div>
@@ -546,7 +554,7 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 <li>You're going during the holidays or school breaks.</li>
 <li>Your kids won't manage long waits, or someone in your group can't stand for long.</li>
 </ul>
-<p>It's less likely to be worth it if you're going in a quiet month, can arrive at opening, and are fine with a few smaller rides. The <a href="#t-skip">line-skip calculator</a> works out minutes saved and cost per hour saved for your own day. Guests with disabilities can also ask about Disney's Disability Access Service; see the <a href="#access">access policy research</a> for how it works.</p>
+<p>It's less likely to be worth it if you're going in a quiet month, can arrive at opening, and are fine with a few smaller rides. The <a href="#t-skip">line-skip calculator</a> works out minutes saved and cost per hour saved for your own day. Guests with disabilities can also ask Disney about its Disability Access Service.</p>
 
 <h2 id="guide-sources">Sources</h2>
 <p class="note">Prices and rules change often. Always confirm with Disney or Universal before you buy.</p>
@@ -567,63 +575,129 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 </div></section>
 
 <!-- ================= RESEARCH HUB ================= -->
-<div class="rnav" data-page="research gap findings segments drivers lab access methods next about"><div class="w">
-<a href="#research" data-rn="research">Overview</a><a href="#gap" data-rn="gap">The planning gap</a><a href="#findings" data-rn="findings">Waiting study</a><a href="#segments" data-rn="segments">Guest segments</a><a href="#drivers" data-rn="drivers">What drives ratings</a><a href="#lab" data-rn="lab">Experience Lab</a><a href="#access" data-rn="access">Access policy</a><a href="#methods" data-rn="methods">Data and methods</a><a href="#next" data-rn="next">Research plan</a><a href="#about" data-rn="about">About me</a>
+<div class="rnav" data-page="research psych findings methods next about"><div class="w">
+<a href="#research" data-rn="research">Overview</a><a href="#psych" data-rn="psych">The psychology</a><a href="#findings" data-rn="findings">What the reviews show</a><a href="#next" data-rn="next">Research plan</a><a href="#methods" data-rn="methods">Data and methods</a><a href="#about" data-rn="about">About me</a>
 </div></div>
 <header class="ph" data-page="research"><div class="w">
 <p class="crumb">Research</p>
-<h1>Is theme park planning accessible?</h1>
-<p>A Disney or Universal trip is already one of the most expensive things a family will save for. Getting the most out of it now takes knowing booking windows, paid line-skipping and which days to avoid, knowledge that experienced visitors have and first-timers often have to pay for. This research asks how big that gap is, who it costs, and whether free tools can close it. Every tool and tip on this site is built on it: quantitative analysis of millions of wait times and tens of thousands of guest reviews, qualitative study of what guests say in their own words, and tested ideas from consumer psychology.</p>
+<h1>What makes a theme park day feel good?</h1>
+<p>Most planning advice treats a park day as an efficiency problem: more rides, less time in line. But people don't remember a day by counting rides. This research asks what actually makes a day feel good, for whom, and how planning can protect it. Every tool on this site is built on what it finds.</p>
 </div></header>
 <section class="band" data-page="research"><div class="w">
-<h2 style="margin-top:0">Five questions</h2>
+<p class="bigidea">A better theme park day isn't necessarily a busier one.</p>
+<h2>Two ways to plan a day</h2>
+<div class="modes">
+<div class="mode ef"><span class="mk">Efficiency-oriented</span><h3>Fit in as much as we can</h3><p><b>The goal:</b> the most rides with the least waiting.</p><p><b>Success looks like:</b> rides completed, minutes saved.</p><p><b>The risk:</b> rushing, exhaustion, and pressure to get your money's worth.</p></div>
+<div class="mode en"><span class="mk">Enjoyment-oriented</span><h3>Make it feel special</h3><p><b>The goal:</b> a day that feels good while it happens and is remembered well.</p><p><b>Success looks like:</b> satisfaction, standout moments, low stress, few regrets.</p><p><b>Built from:</b> a strong ending, breaks, variety, room to choose, and something to look forward to.</p></div>
+</div>
+<p class="note" style="max-width:72ch;margin-top:12px">Neither is wrong. A thrill-seeker who loves a packed day may be happiest with the first. The open question is which families choose which, and which one actually leaves them happier. The <a href="#t-plan">day planner</a> now offers both.</p>
+<h2 style="margin-top:40px">Five questions</h2>
 <div class="rqs">
-<div class="rq"><span class="rqs-st go">First results</span><h3>Do experienced visitors have better vacations because they know how to navigate the system?</h3><p>Compared first-time and experienced reviewers in 18,202 Disneyland reviews. <a href="#gap">See the planning gap →</a></p></div>
-<div class="rq"><span class="rqs-st go">First results</span><h3>Are first-time visitors more likely to overspend because they know less?</h3><p>Reviews show first-timers complain about price no more often than experienced visitors. Next: a survey comparing planned budgets with actual spending, and a tracker of how fast Lightning Lane sells out.</p></div>
-<div class="rq"><span class="rqs-st plan">Planned</span><h3>Does planning knowledge shape how much value guests feel they got for their money?</h3><p>Survey pairing a short quiz on how the systems actually work with a value-for-money scale, so knowing and feeling prepared can be measured separately.</p></div>
-<div class="rq"><span class="rqs-st plan">Planned</span><h3>Does access to free planning resources reduce planning anxiety?</h3><p>Experiment: first-time planners get no resources, Disney's official information, or this site's tools, then plan a trip. Anxiety is measured before and after.</p></div>
-<div class="rq"><span class="rqs-st plan">Planned</span><h3>Can personalized decision-support tools close the gap between experienced and first-time guests?</h3><p>Same experiment: are plans made with these tools as good as an experienced visitor's, measured by expected time in line and money spent on add-ons they didn't need?</p></div>
+<div class="rq"><span class="rqs-st go">Starting now</span><h3>What do guests describe when a day goes well?</h3><p>Hand-coding a few hundred reviews for moments like shared joy, savoring, spontaneity, rest and a strong finish. <a href="#next">Study 1 →</a></p></div>
+<div class="rq"><span class="rqs-st go">First results</span><h3>Which experiences go with a better-rated day?</h3><p>Early review results: long lines hurt after 30 minutes, and a strong ending softens a long-line day. <a href="#findings">See the results →</a></p></div>
+<div class="rq"><span class="rqs-st plan">Planned</span><h3>How do families decide what a good day is?</h3><p>Interviews on where planning pressure comes from, and when a plan starts to feel like a list of orders. <a href="#next">Study 3 →</a></p></div>
+<div class="rq"><span class="rqs-st plan">Planned</span><h3>Does planning for enjoyment beat planning for efficiency?</h3><p>An experiment comparing the two kinds of plans on expected enjoyment, stress and regret. <a href="#next">Study 4 →</a></p></div>
+<div class="rq"><span class="rqs-st plan">Planned</span><h3>How do feelings change before, during and after a trip?</h3><p>A diary study following real families: what they expected, what they felt, and what they remember. <a href="#next">Study 5 →</a></p></div>
 </div>
 <h2 style="margin-top:40px">From research to advice</h2>
-<p class="note" style="max-width:70ch">Nothing on this site is a hunch. Each tip comes from a specific analysis, and each is labeled by the kind of evidence behind it and how strong it is so far.</p>
-<div class="evl"><div class="evr"><div class="eva"><span class="evk">The advice</span><b>Don't panic at the posted wait. Real waits are usually shorter.</b></div><div class="evb"><span class="evk">The evidence</span><p>36,030 posted waits matched to the wait guests actually timed: about 4 in 5 were shorter than posted.</p><div class="evt"><span class="tq">Quantitative</span><span class="evs">Strong</span><a href="#t-posted">See it →</a></div></div></div><div class="evr"><div class="eva"><span class="evk">The advice</span><b>Ride your biggest must-dos early or late, and pick quieter dates.</b></div><div class="evb"><span class="evk">The evidence</span><p>2.1 million posted wait times by hour, weekday, date and month (2015–2020), checked against 2025 levels.</p><div class="evt"><span class="tq">Quantitative</span><span class="evs">Strong</span><a href="#t-best">See it →</a></div></div></div><div class="evr"><div class="eva"><span class="evk">The advice</span><b>Use paid line-skipping where it saves the most, and check whether it's worth it for your day.</b></div><div class="evb"><span class="evk">The evidence</span><p>Ride-by-ride model of standby vs. paid-lane waits for your date and start time, priced per hour saved.</p><div class="evt"><span class="tq">Quantitative</span><span class="evs">Strong</span><a href="#t-skip">See it →</a></div></div></div><div class="evr"><div class="eva"><span class="evk">The advice</span><b>Lines past about 30 minutes are the ones that hurt a day most.</b></div><div class="evb"><span class="evk">The evidence</span><p>Key driver regression on 42,656 reviews coded into 12 themes: low ratings jump once a reported wait passes 30 minutes.</p><div class="evt"><span class="tq">Quantitative</span><span class="tl">Qualitative</span><span class="evs">Strong</span><a href="#findings">See it →</a></div></div></div><div class="evr"><div class="eva"><span class="evk">The advice</span><b>End the day with fireworks or a night show.</b></div><div class="evb"><span class="evk">The evidence</span><p>Peak-end rule (Kahneman et al., 1993): reviews that mention a strong ending lose less to long lines.</p><div class="evt"><span class="tp">Psychology theory</span><span class="tq">Quantitative</span><span class="evs">Supported in reviews</span><a href="#drivers">See it →</a></div></div></div><div class="evr"><div class="eva"><span class="evk">The advice</span><b>Plan ahead: booking windows, the checklist and the guide.</b></div><div class="evb"><span class="evk">The evidence</span><p>The planning gap: first-timers were 2.4× as likely to write "we didn't know" and 3× as likely to run out of time.</p><div class="evt"><span class="tl">Qualitative</span><span class="tq">Quantitative</span><span class="evs">First results</span><a href="#gap">See it →</a></div></div></div><div class="evr"><div class="eva"><span class="evk">The advice</span><b>Know what to expect before you go.</b></div><div class="evb"><span class="evk">The evidence</span><p>Expectation disconfirmation (Oliver, 1980): satisfaction depends on the gap between what you expected and what happened.</p><div class="evt"><span class="tp">Psychology theory</span><span class="evs">Being tested</span><a href="#drivers">See it →</a></div></div></div></div>
+<p class="note" style="max-width:70ch">Each tip on this site comes from a specific source, labeled by the kind of evidence behind it and how strong it is so far.</p>
+<div class="evl">
+<div class="evr"><div class="eva"><span class="evk">The advice</span><b>End the day on a high: fireworks, a night show or your favorite ride.</b></div><div class="evb"><span class="evk">The evidence</span><p>Peak-end rule (Kahneman and colleagues, 1993). In reviews that mention long lines, a strong ending went with far fewer 1–2 star ratings (6.3% vs. 14.0%).</p><div class="evt"><span class="tp">Psychology theory</span><span class="tq">Quantitative</span><span class="evs">Supported in reviews</span><a href="#t-plan">Use it →</a></div></div></div>
+<div class="evr"><div class="eva"><span class="evk">The advice</span><b>Build in a real break, mix up the kinds of rides, and leave some time unplanned.</b></div><div class="evb"><span class="evk">The evidence</span><p>Breaks can renew enjoyment (Nelson and Meyvis, 2008), rest restores attention (Kaplan, 1995), and rigid plans can backfire (reactance, Brehm, 1966).</p><div class="evt"><span class="tp">Psychology theory</span><span class="evs">Not yet tested in parks</span><a href="#t-plan">Use it →</a></div></div></div>
+<div class="evr"><div class="eva"><span class="evk">The advice</span><b>Picture what could go wrong before you book.</b></div><div class="evb"><span class="evk">The evidence</span><p>Imagining a failure in advance helps people spot more reasons for it (Mitchell, Russo and Pennington, 1989). The regrets come from 682 coded reviews.</p><div class="evt"><span class="tp">Psychology theory</span><span class="tl">Qualitative</span><span class="evs">First results</span><a href="#t-regret">Use it →</a></div></div></div>
+<div class="evr"><div class="eva"><span class="evk">The advice</span><b>Know what to expect before you go.</b></div><div class="evb"><span class="evk">The evidence</span><p>Expectation disconfirmation (Oliver, 1980). In reviews, "shorter than expected" waits rated a little higher, but not significantly (4.25 vs. 4.02).</p><div class="evt"><span class="tp">Psychology theory</span><span class="evs">Being tested</span><a href="#t-day">Use it →</a></div></div></div>
+<div class="evr"><div class="eva"><span class="evk">The advice</span><b>Don't panic at the posted wait. Real waits are usually shorter.</b></div><div class="evb"><span class="evk">The evidence</span><p>36,030 posted waits matched to the wait guests actually timed: about 4 in 5 were shorter than posted.</p><div class="evt"><span class="tq">Quantitative</span><span class="evs">Strong</span><a href="#t-posted">See it →</a></div></div></div>
+<div class="evr"><div class="eva"><span class="evk">The advice</span><b>Plan ahead: booking windows, the checklist and the guide.</b></div><div class="evb"><span class="evk">The evidence</span><p>First-timers were 2.4× as likely to write "we didn't know" and 3× as likely to run out of time, though they enjoyed the trip just as much.</p><div class="evt"><span class="tl">Qualitative</span><span class="tq">Quantitative</span><span class="evs">First results</span><a href="#gap">See it →</a></div></div></div>
+</div>
 <div class="evk3">
-<div class="evc q"><h3>Quantitative</h3><p>2.1 million historical wait times, 36,030 guest-timed waits, a live tracker of 10 parks every 15 minutes, and 42,656 reviews analyzed with regression and significance tests. Results are checked against 2025 data before they shape advice.</p></div>
-<div class="evc l"><h3>Qualitative</h3><p>Guests' own words: reviews coded into themes like lines, closures, value and "we didn't know," with samples read by hand to check the coding. Next, 16 guest interviews starting January 2027 to explain the numbers.</p></div>
-<div class="evc p"><h3>Consumer psychology</h3><p>Established theories of how people experience waiting and value (the peak-end rule, expectation disconfirmation, occupied time) are tested against the data, and only kept in the advice when the data supports them.</p></div>
+<div class="evc q"><h3>Quantitative</h3><p>2.1 million historical wait times, 36,030 guest-timed waits, a live tracker of 10 parks every 15 minutes, and 42,656 reviews analyzed with regression and significance tests.</p></div>
+<div class="evc l"><h3>Qualitative</h3><p>Guests' own words, coded by hand: what made a day good, what they regret, and what they wish they'd known. Interviews and trip diaries come next.</p></div>
+<div class="evc p"><h3>Psychology</h3><p>Established findings on memory, enjoyment, choice and regret, turned into planning tools. Each one is labeled by whether it has been tested with park data yet.</p></div>
 </div>
 <div class="g2" style="gap:clamp(20px,3vw,40px);margin-top:40px">
 <div>
 <h2 style="margin-top:0">Why it matters</h2>
-<p>Paid line-skipping now shapes the whole theme park day. Guests who already know the system book the minute their window opens. Families who don't, often the ones who saved for years for one trip, can spend much of their day in standby lines. Many end up buying planning services, guidebooks or extra passes just to understand a vacation they've already paid for.</p>
-<p>Every tool on this site is free and written for first-timers. The research tests whether that's enough.</p>
+<p>A Disney or Universal trip is one of the most expensive things many families save for, and the pressure to make it perfect can crowd out the fun. Most planning help pushes families toward doing more. If the research shows that a calmer, better-shaped day is remembered more fondly, that changes what good planning advice looks like.</p>
+<p>Every tool on this site is free and written for first-timers. The research tests whether the advice holds up.</p>
 </div>
 <div class="panel tint">
 <h3 style="margin-top:0">Data so far</h3>
-<table class="tbl"><tr><td>Guest reviews coded and analyzed</td><td class="r">42,656</td></tr><tr><td>Reviewers identified as first-time or experienced</td><td class="r">3,657</td></tr><tr><td>Historical posted wait times</td><td class="r">2.1 million</td></tr><tr><td>Guest-timed waits matched to posted</td><td class="r">36,030</td></tr><tr><td>Parks in the live tracker</td><td class="r">10, every 15 min</td></tr></table>
+<table class="tbl"><tr><td>Guest reviews coded and analyzed</td><td class="r">42,656</td></tr><tr><td>Regret reviews coded by theme</td><td class="r">682</td></tr><tr><td>Reviewers identified as first-time or experienced</td><td class="r">3,657</td></tr><tr><td>Historical posted wait times</td><td class="r">2.1 million</td></tr><tr><td>Guest-timed waits matched to posted</td><td class="r">36,030</td></tr><tr><td>Parks in the live tracker</td><td class="r">10, every 15 min</td></tr></table>
 </div>
 </div>
 <p class="grp">Inside the study</p>
 <div class="tlist">
-<a href="#gap"><b>The planning gap</b><span>First-time vs. experienced visitors: who says "we didn't know," who runs out of time, and who feels overcharged.</span><em>Read →</em></a>
-<a href="#findings"><b>How waiting shapes the experience</b><span>The earlier study behind the tools: when waits start to hurt and who feels them most.</span><em>Read →</em></a>
-<a href="#segments"><b>Guest segments</b><span>Families, enthusiasts, budget and once-in-a-lifetime visitors: who feels lines most.</span><em>Read →</em></a>
-<a href="#drivers"><b>What drives ratings</b><span>Key driver analysis and three psychology theories, tested.</span><em>Read →</em></a>
-<a href="#lab"><b>Guest Experience Lab</b><span>An operator's model of how queue design, expectations and endings change ratings.</span><em>Open →</em></a>
-<a href="#access"><b>Access policy</b><span>How disability access works, who qualifies, and the legal debate.</span><em>Read →</em></a>
+<a href="#psych"><b>The psychology behind each tool</b><span>Ten findings from psychology, what each one means for a park day, and where it shows up on this site.</span><em>Read →</em></a>
+<a href="#findings"><b>What the reviews show so far</b><span>When lines start to hurt, why endings matter, the planning gap, and what visitors regret.</span><em>Read →</em></a>
+<a href="#next"><b>Research plan</b><span>Five studies, from hand-coding reviews to following real families through a trip.</span><em>Read →</em></a>
 <a href="#methods"><b>Data and methods</b><span>Every dataset and test, and a 2025 check on whether the patterns still hold.</span><em>Read →</em></a>
-<a href="#next"><b>Research plan</b><span>The survey, the planning experiment and guest interviews, and what comes next.</span><em>Read →</em></a>
 <a href="#about"><b>About me</b><span>Who built this, and why.</span><em>Read →</em></a>
 </div>
 </div></section>
-
-<!-- ================= PLANNING GAP ================= -->
-<header class="ph" data-page="gap"><div class="w">
-<p class="crumb"><a href="#research">Research</a> · First results</p>
-<h1>The planning gap</h1>
-<p>Do first-time visitors have a worse trip than people who know the system? In 18,202 Disneyland reviews, first-timers were just as happy, but they were more than twice as likely to say they didn't know something or ran out of time.</p>
+<header class="ph" data-page="psych"><div class="w">
+<p class="crumb"><a href="#research">Research</a> · The psychology behind each tool</p>
+<h1>The psychology behind each tool</h1>
+<p>Each tool on this site is built on a finding from psychology about how people remember, enjoy, choose and regret. Here's what each one says, where it shows up, and whether it has been tested with theme park data yet.</p>
 </div></header>
-<section class="band" data-page="gap"><div class="w">
+<section class="band" data-page="psych"><div class="w">
+<div class="thg"><div class="thc"><span class="thk">Memory</span><h3>Peak-end rule</h3><p>People judge an experience mostly by its most intense moment and how it ends, not by the sum of every minute.</p><p class="ths">Kahneman, Fredrickson, Schreiber and Redelmeier, 1993</p><div class="thf"><a href="#t-plan">The day planner's "End on a high" →</a><span class="thv ok">Supported in our reviews</span></div></div><div class="thc"><span class="thk">Enjoyment</span><h3>Hedonic adaptation</h3><p>Good things feel less exciting the longer they go on. A pause can make an enjoyable experience feel fresh again afterward.</p><p class="ths">Nelson and Meyvis, 2008</p><div class="thf"><a href="#t-plan">Enjoyment mode: variety and a midday break →</a><span class="thv no">Not yet tested in parks</span></div></div><div class="thc"><span class="thk">Energy</span><h3>Restoration</h3><p>Rest and quiet places help people recover from mental fatigue and overstimulation.</p><p class="ths">Kaplan, 1995</p><div class="thf"><a href="#t-plan">Enjoyment mode: the midday break →</a><span class="thv no">Not yet tested in parks</span></div></div><div class="thc"><span class="thk">Choice</span><h3>Reactance</h3><p>When people feel their freedom is being limited, they tend to push back. A plan with no room to choose can feel like a list of orders.</p><p class="ths">Brehm, 1966</p><div class="thf"><a href="#t-plan">Enjoyment mode: open time, and advice written as suggestions →</a><span class="thv no">Not yet tested in parks</span></div></div><div class="thc"><span class="thk">Looking forward</span><h3>Anticipation</h3><p>Looking forward to something is a pleasure of its own. People with a trip coming up report being happier than people without one.</p><p class="ths">Nawijn, Marchand, Veenhoven and Vingerhoets, 2010</p><div class="thf"><a href="#t-plan">Enjoyment mode: a favorite saved for later →</a><span class="thv no">Not yet tested in parks</span></div></div><div class="thc"><span class="thk">Choice</span><h3>Maximizing vs. satisficing</h3><p>People who chase the best possible option report more regret and less satisfaction than people who settle for "good enough."</p><p class="ths">Schwartz and colleagues, 2002</p><div class="thf"><a href="#t-plan">Picking a top few must-dos, not everything →</a><span class="thv no">Not yet tested in parks</span></div></div><div class="thc"><span class="thk">Money</span><h3>Sunk cost</h3><p>Having already paid makes people push on with something even when it no longer makes them happy.</p><p class="ths">Arkes and Blumer, 1985</p><div class="thf"><a href="#t-trip">Build my budget: you don't have to do everything to get your money's worth →</a><span class="thv no">Not yet tested in parks</span></div></div><div class="thc"><span class="thk">Expectations</span><h3>Expectation disconfirmation</h3><p>Satisfaction depends on how an experience compares with what you expected, not only on what happened.</p><p class="ths">Oliver, 1980</p><div class="thf"><a href="#t-day">What will the day really be like? →</a><span class="thv mix">Tested in our reviews: not significant</span></div></div><div class="thc"><span class="thk">Regret</span><h3>Prospective hindsight (pre-mortem)</h3><p>Imagining that something has already gone wrong helps people think of more reasons it could.</p><p class="ths">Mitchell, Russo and Pennington, 1989</p><div class="thf"><a href="#t-regret">What would you regret? →</a><span class="thv ok">Regret themes coded from 682 reviews</span></div></div><div class="thc"><span class="thk">Prediction</span><h3>Affective forecasting</h3><p>People are often wrong about how much, and how long, something will make them happy.</p><p class="ths">Wilson and Gilbert, 2005</p><div class="thf"><a href="#next">Study 5: comparing what families expect with what they feel →</a><span class="thv no">Planned study</span></div></div></div>
+<div class="panel tint" style="margin-top:28px;max-width:860px"><h3 style="margin-top:0">An honest note</h3><p class="note" style="margin:0">Most of these findings come from lab and field studies outside theme parks, like watching TV with and without breaks or buying theater tickets. Applying them to a park day is a reasonable guess, not a proven fact. Each card says whether it has been tested with park data, and testing the rest is what the <a href="#next">research plan</a> is for.</p></div>
+</div></section>
+<header class="band hero" data-page="findings"><div class="w">
+<div>
+<p class="proj">Open Queue research · Arianna Tucker · What the reviews show</p>
+<h1>What the reviews show so far</h1>
+<p>Before running any new studies, I looked at what guests already say. This page draws on <b id="h-rev"></b> Disneyland guest reviews and <b id="h-posted"></b> posted wait times at Walt Disney World. Four early results: long lines start to hurt at about 30 minutes, a strong ending softens a long-line day, first-timers enjoy their trip just as much but miss more of it, and most regrets come from planning. Reviews show what goes together, not what causes what, so each result is a lead for the studies in the <a href="#next" style="color:inherit;text-decoration:underline">research plan</a>.</p>
+<div class="kf">
+<div><b id="k1"></b><span>stars lost when a review mentions lines, other topics held equal</span></div>
+<div><b id="k2"></b><span>share of 1–2 star reviews once a reported wait passes 30 minutes, up from <span id="k2b" style="display:inline"></span></span></div>
+<div><b id="k3"></b><span>of guest-timed waits were shorter than the posted time</span></div>
+</div>
+</div>
+<figure class="chartcard" style="margin:0">
+<h3>Share of 1–2 star reviews, by the longest wait the reviewer mentions</h3>
+<p class="sub">Reviews that state a wait length in minutes or hours. Average star rating under each bar.</p>
+<div class="cliff" id="cliff"></div>
+<div class="cliffx" id="cliffx"></div>
+<p class="src" style="margin:10px 0 0;color:#6a6a6a" id="cliffn"></p>
+</figure>
+</div></header>
+<section class="band dr" id="drivers" data-page="findings"><div class="w">
+<h2>What raises and lowers a guest's rating</h2>
+<p class="lede">A key driver regression on all reviews: star rating against twelve coded themes, controlling for park and review length. Each bar is the change in average stars when a review mentions that theme. Lines show the 95% confidence interval.</p>
+<div class="dv" id="dv" style="max-width:980px"></div>
+<div class="dvx" style="max-width:980px"><span></span><div id="dvx"></div><span></span></div>
+<p class="src" id="dvn"></p>
+<div class="drg" style="margin-top:28px">
+<div><h3>Lines matter most where they come up most</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Park</th><th>Reviews</th><th>Mention lines</th><th>Rating gap</th></tr></thead><tbody id="bt"></tbody></table></div>
+<p class="src">Rating gap: average stars of reviews without line mentions minus those with them.</p></div>
+<div class="sc"><h3>Busier months rate a little lower</h3>
+<svg id="sc" viewBox="0 0 400 240" role="img" aria-label="Scatter of monthly crowd level against average rating at Disneyland California"></svg>
+<p class="src" id="scn"></p></div>
+</div>
+</div></section>
+<section class="band ps" id="psychology" data-page="findings"><div class="w">
+<h2>Testing the psychology of waiting</h2>
+<p class="lede">Three theories from social and cognitive psychology, each turned into a prediction the reviews could confirm or reject. All three tests were run in R and reported whatever the result.</p>
+<div class="th" id="th"></div>
+<div class="pe">
+<div class="pec">
+<h3>A strong ending cuts the damage from long lines</h3>
+<p style="margin:0;font-size:14.5px;color:#6a6a6a">Share of 1–2 star reviews, by whether the review mentions lines and whether it mentions a strong ending (fireworks, a night show, an evening parade).</p>
+<div class="pg" id="pg"></div>
+<div class="pk"><span><i style="background:#4f7f82"></i>No line mentions</span><span><i style="background:#2C3B64"></i>Mentions lines</span></div>
+</div>
+<div>
+<h3>What the peak-end result means</h3>
+<ul id="peul"></ul>
+<p class="src" style="color:#a6b6ca">Regression controls for the other themes, park and review length. Associations, not causes: guests who stay for the fireworks may also be having a better day overall. A controlled study can separate the two (see the research plan).</p>
+</div>
+</div>
+</div></section>
+<section class="band" data-page="findings" id="gap"><div class="w">
+<h2 style="margin-top:0">The planning gap: first-timers enjoy it just as much, but miss more</h2>
+<p style="max-width:72ch">Do first-time visitors have a worse trip than people who know the system? In 18,202 Disneyland reviews, first-timers were just as happy, but they were more than twice as likely to say they didn't know something or ran out of time.</p>
 <div class="kpis gk"><div><b>4.46 vs 4.48</b><span>average rating out of 5, first-timers vs experienced. No real difference.</span></div><div><b>2.4×</b><span>as likely to say "we didn't know" or "should have planned" (3.3% vs 1.4%)</span></div><div><b>3×</b><span>as likely to say they ran out of time or missed rides (1.7% vs 0.5%)</span></div></div>
 <h2>How first-timers and experienced visitors write about their trip</h2>
 <p class="note">Disneyland Resort, California. Share of reviews that mention each thing. 821 first-time and 1,095 experienced reviewers, 2010–2019.</p>
@@ -647,14 +721,31 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 <p class="note">Share of planning-regret reviews that mention each theme (335 reviews; a review can mention more than one).</p>
 <div class="gbars"><div class="gb"><p>We picked a really busy date</p><div class="gbr"><i class="gf" style="width:80.0%;background:#d23a5c"></i><b>26%</b></div></div><div class="gb"><p>We didn't give ourselves enough time</p><div class="gbr"><i class="gf" style="width:63.2%;background:#d23a5c"></i><b>20%</b></div></div><div class="gb"><p>We bought the wrong tickets or spent more than we needed</p><div class="gbr"><i class="gf" style="width:61.3%;background:#d23a5c"></i><b>20%</b></div></div><div class="gb"><p>We missed the shows and fireworks</p><div class="gbr"><i class="gf" style="width:53.9%;background:#d23a5c"></i><b>17%</b></div></div><div class="gb"><p>We didn't understand the line-skipping system</p><div class="gbr"><i class="gf" style="width:52.9%;background:#d23a5c"></i><b>17%</b></div></div><div class="gb"><p>We didn't plan our meals</p><div class="gbr"><i class="gf" style="width:44.5%;background:#d23a5c"></i><b>14%</b></div></div><div class="gb"><p>We wore ourselves out</p><div class="gbr"><i class="gf" style="width:36.1%;background:#d23a5c"></i><b>12%</b></div></div><div class="gb"><p>We didn't check what was closed</p><div class="gbr"><i class="gf" style="width:31.4%;background:#d23a5c"></i><b>10%</b></div></div><div class="gb"><p>We got there too late</p><div class="gbr"><i class="gf" style="width:11.2%;background:#d23a5c"></i><b>4%</b></div></div></div>
 <p class="note" style="max-width:75ch;margin-top:14px"><b>Method and limits.</b> This is a first pass at qualitative coding: the sentence containing each regret (and the one after it) was coded with keyword rules for each theme, then 10 to 12 reviews per theme were read by hand. Most matched their theme; "didn't plan meals" and "wore ourselves out" were the least precise, so treat those as rough. Only 33 first-time and 19 experienced reviewers could be identified among them, too few to compare reliably. The next step is a second coder reading a sample independently, to check agreement. These themes power the <a href="#t-regret">What would you regret?</a> tool.</p>
-<h2 style="margin-top:34px">What's next</h2>
-<div class="tlist gnext">
-<div><b>Lightning Lane tracker</b><span>Record how fast Lightning Lane return times push later and sell out each morning, to measure what not knowing the 7 a.m. booking window costs in hours.</span><em class="st0">Next</em></div>
-<div><b>Visitor survey</b><span>A planning-knowledge quiz, planning anxiety, budget vs. actual spending, value for money and satisfaction, for first-time and experienced visitors.</span><em class="st1">Planned</em></div>
-<div><b>Planning experiment</b><span>First-time planners randomly get no resources, Disney's official information, or this site's tools. Pre-registered before data collection.</span><em class="st1">Planned</em></div>
-<div><b>Ethics review</b><span>The survey and experiment involve people, so they go through UC Berkeley's Committee for Protection of Human Subjects before anything is collected.</span><em class="st1">Before collecting</em></div>
+</div></section>
+<section class="band" id="findings" data-page="findings"><div class="w">
+<h2>Six early findings, in short</h2>
+<p class="lede"><b>Preliminary:</b> these come from the review strand alone, which ends in 2019. Each will be re-tested against my live wait data and the other factors before it counts as a final result. The "Park could test" lines are recommendations to try, not proven fixes, since review data shows what goes together, not what causes what.</p>
+<div class="fl" id="fl"></div>
+</div></section>
+<header class="ph" data-page="next"><div class="w">
+<p class="crumb"><a href="#research">Research</a> · Research plan</p>
+<h1>Beyond the Queue: a five-study plan</h1>
+<p>The studies build on each other: first find out what makes a day good in guests' own words, then test how much each part matters, then ask families directly, then test the planning advice, and finally follow real trips from start to finish.</p>
+</div></header>
+<section class="band" data-page="next"><div class="w">
+<div class="stys"><div class="sty"><div class="styn">1</div><div><div class="styh"><h3>Coding what makes a day good</h3><span class="rqs-st go">Starting now</span></div><p><b>The question:</b> What do guests describe when a park day goes well, not just when it goes wrong?</p><p><b>How:</b> Hand-code about 300 reviews, sampled across star ratings and parks, for experiences like shared joy, a standout moment, savoring, spontaneity, rest, anticipation, pressure to do it all, and a strong ending. A codebook defines each code with examples, and a second coder checks agreement (Cohen's kappa).</p><p class="note" style="margin:0">Public reviews, so no participants</p></div></div><div class="sty"><div class="styn">2</div><div><div class="styh"><h3>Content analysis at scale</h3><span class="rqs-st plan">Winter 2027</span></div><p><b>The question:</b> Which of those experiences go with higher ratings, and do they soften the damage from long lines?</p><p><b>How:</b> Apply the codebook to all 42,656 reviews with rules checked against the hand codes, then a regression of star rating on each code, controlling for park, year and review length.</p><p class="note" style="margin:0">Public reviews, so no participants</p></div></div><div class="sty"><div class="styn">3</div><div><div class="styh"><h3>Interviews with recent visitors</h3><span class="rqs-st plan">Spring 2027</span></div><p><b>The question:</b> How do families decide what a good day is, and where does the pressure to do everything come from?</p><p><b>How:</b> About 16 semi-structured interviews with recent Disney and Universal visitors, first-timers and experienced. Topics: planning, the day itself, high and low points, and what they remember now.</p><p class="note" style="margin:0">After UC Berkeley ethics approval (CPHS)</p></div></div><div class="sty"><div class="styn">4</div><div><div class="styh"><h3>A planning experiment</h3><span class="rqs-st plan">Spring 2027</span></div><p><b>The question:</b> Does planning for enjoyment beat planning for efficiency?</p><p><b>How:</b> Participants plan the same hypothetical park day with either the fastest-order planner or the enjoyment planner, assigned at random. Measures: expected enjoyment, planning stress, expected regret, and which plan they would rather follow. Hypotheses written down before data collection.</p><p class="note" style="margin:0">After UC Berkeley ethics approval (CPHS)</p></div></div><div class="sty"><div class="styn">5</div><div><div class="styh"><h3>A trip diary study</h3><span class="rqs-st plan">Summer 2027</span></div><p><b>The question:</b> How do feelings change before, during and after a real trip?</p><p><b>How:</b> Families planning a real trip answer short check-ins: before (what they expect to love), each park day (mood, stress, best moment), and one week and one month after (what they remember). This tests the peak-end rule and affective forecasting on real trips.</p><p class="note" style="margin:0">After UC Berkeley ethics approval (CPHS)</p></div></div></div>
+<div class="g2" style="gap:clamp(20px,3vw,40px);margin-top:36px">
+<div class="panel tint"><h3 style="margin-top:0">Supporting data</h3><p class="note" style="margin:0">My own tracker has recorded every ride at 10 US Disney and Universal parks every 15 minutes since December 13, 2026. It lets later studies check what guests say against how busy the parks really were that day. <a href="#live">See the live tracker →</a></p></div>
+<div class="panel tint"><h3 style="margin-top:0">Ethics and honesty</h3><p class="note" style="margin:0">Studies 3 to 5 involve people, so they go through UC Berkeley's Committee for Protection of Human Subjects before anything is collected. Hypotheses are written down before results come in, and results get reported whether or not they support the advice on this site.</p></div>
 </div>
 </div></section>
+
+
+
+
+<!-- ================= PLANNING GAP ================= -->
+
+
 
 <!-- ================= ABOUT (header) ================= -->
 <header class="ph" data-page="about"><div class="w">
@@ -712,25 +803,7 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 @media(max-width:900px){.hero .w{grid-template-columns:1fr}}
 @media(max-width:480px){.kf{grid-template-columns:1fr}.cliffx{font-size:12.5px}}
 </style>
-<header class="band hero" data-page="findings"><div class="w">
-<div>
-<p class="proj">Open Queue research · Arianna Tucker · Waiting study</p>
-<h1>Lines cost theme parks guest goodwill, and the damage starts at 30 minutes</h1>
-<p>An analysis of <b id="h-posted"></b> posted wait times at Walt Disney World and <b id="h-rev"></b> Disneyland guest reviews, built for park operators: where lines cost guest goodwill, which guests feel it most, and which changes win it back. It also has a calculator for guests deciding whether paying to skip the line is worth it.</p>
-<div class="kf">
-<div><b id="k1"></b><span>stars lost when a review mentions lines, other topics held equal</span></div>
-<div><b id="k2"></b><span>share of 1–2 star reviews once a reported wait passes 30 minutes, up from <span id="k2b" style="display:inline"></span></span></div>
-<div><b id="k3"></b><span>of guest-timed waits were shorter than the posted time</span></div>
-</div>
-</div>
-<figure class="chartcard" style="margin:0">
-<h3>Share of 1–2 star reviews, by the longest wait the reviewer mentions</h3>
-<p class="sub">Reviews that state a wait length in minutes or hours. Average star rating under each bar.</p>
-<div class="cliff" id="cliff"></div>
-<div class="cliffx" id="cliffx"></div>
-<p class="src" style="margin:10px 0 0;color:#6a6a6a" id="cliffn"></p>
-</figure>
-</div></header>
+
 
 <style>
 .sum{background:var(--panel)}
@@ -749,16 +822,7 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 .lnk{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;font-size:14px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600}
 @media(max-width:760px){.sgrid{grid-template-columns:1fr}}
 </style>
-<section class="band sum" data-page="findings" style="padding-block:clamp(28px,4vw,44px)"><div class="w">
-<h2 style="font-size:clamp(24px,3vw,30px)">Where the study stands</h2>
-<p class="lede" style="margin-top:4px">This is a study in progress. The question: <b>what do lines, crowds and paid access do to how guests rate their day, which guests feel it most, and what can parks do about it?</b> It has three strands of data. Once all three are in, I'll test how they fit together and keep only the effects that hold up statistically.</p>
-<div class="stg">
-<div class="stc done"><span class="sts">First pass done</span><h3>1. Guest reviews</h3><p>42,656 Disneyland reviews coded into 12 themes, with a key driver regression, psychology tests and four guest segments. The early findings on this page come from here.</p></div>
-<div class="stc now"><span class="sts">Collecting now</span><h3>2. Real wait times</h3><p>My own tracker records every ride at 10 US Disney and Universal parks every 15 minutes, since December 13, 2026. First analysis after about a month of data.</p><a href="#tracker">See the live tracker →</a></div>
-<div class="stc next"><span class="sts">Next</span><h3>3. Other factors</h3><p>Crowd calendars, weather, park hours and events, ticket and Lightning Lane prices, plus my own guest survey and a controlled experiment at Berkeley in spring 2027.</p><a href="#next">See the research plan →</a></div>
-<div class="stc all"><span class="sts">Final step</span><h3>4. Putting it together</h3><p>One model that tests how waits, crowds, weather, price and guest type combine to shape satisfaction, with confidence intervals and significance tests, and a plan written down before the results come in.</p></div>
-</div>
-</div></section>
+
 
 <style>
 .fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
@@ -786,18 +850,9 @@ footer{background:var(--plum);color:#d0d0d0;font-size:14px;padding:22px max(5vw,
 @media(max-width:1000px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.dg{grid-template-columns:1fr}}
 </style>
-<section class="band dots" id="connections" data-page="findings"><div class="w">
-<h2>Connecting the dots</h2>
-<p class="lede">Each analysis on this site answers one question. Put side by side, they say more. These six early connections combine results across pages, and each links to its evidence. They are leads to test with the new data, not conclusions.</p>
-<div class="dg" id="dg"></div>
-<p class="src" style="margin-top:16px">Connections combine associations from different datasets (Disneyland reviews, Disney World wait times, Queue-Times averages), so they are hypotheses with support, not proven causes. Several are exactly what the phase 3 experiment and the new wait-time tracker are built to test.</p>
-</div></section>
 
-<section class="band" id="findings" data-page="findings"><div class="w">
-<h2>Six early findings from the reviews</h2>
-<p class="lede"><b>Preliminary:</b> these come from the review strand alone, which ends in 2019. Each will be re-tested against my live wait data and the other factors before it counts as a final result. The "Park could test" lines are recommendations to try, not proven fixes, since review data shows what goes together, not what causes what.</p>
-<div class="fl" id="fl"></div>
-</div></section>
+
+
 
 <style>
 .ex{background:var(--plum);color:#eef0f6}
@@ -934,21 +989,7 @@ td.n{font-variant-numeric:tabular-nums}
 @media(max-width:900px){.drg{grid-template-columns:1fr}}
 @media(max-width:520px){.dv .r,.dvx{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:13.5px}}
 </style>
-<section class="band dr" id="drivers" data-page="drivers"><div class="w">
-<h2>What raises and lowers a guest's rating</h2>
-<p class="lede">A key driver regression on all reviews: star rating against twelve coded themes, controlling for park and review length. Each bar is the change in average stars when a review mentions that theme. Lines show the 95% confidence interval.</p>
-<div class="dv" id="dv" style="max-width:980px"></div>
-<div class="dvx" style="max-width:980px"><span></span><div id="dvx"></div><span></span></div>
-<p class="src" id="dvn"></p>
-<div class="drg" style="margin-top:28px">
-<div><h3>Lines matter most where they come up most</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Park</th><th>Reviews</th><th>Mention lines</th><th>Rating gap</th></tr></thead><tbody id="bt"></tbody></table></div>
-<p class="src">Rating gap: average stars of reviews without line mentions minus those with them.</p></div>
-<div class="sc"><h3>Busier months rate a little lower</h3>
-<svg id="sc" viewBox="0 0 400 240" role="img" aria-label="Scatter of monthly crowd level against average rating at Disneyland California"></svg>
-<p class="src" id="scn"></p></div>
-</div>
-</div></section>
+
 
 <style>
 .ps{background:var(--plum);color:#eef0f6}
@@ -974,24 +1015,7 @@ td.n{font-variant-numeric:tabular-nums}
 .ps ul{padding-left:1.1em;color:#ebebeb}.ps li{margin-bottom:8px}
 @media(max-width:900px){.th,.pe{grid-template-columns:1fr}}
 </style>
-<section class="band ps" id="psychology" data-page="drivers"><div class="w">
-<h2>Testing the psychology of waiting</h2>
-<p class="lede">Three theories from social and cognitive psychology, each turned into a prediction the reviews could confirm or reject. All three tests were run in R and reported whatever the result.</p>
-<div class="th" id="th"></div>
-<div class="pe">
-<div class="pec">
-<h3>A strong ending cuts the damage from long lines</h3>
-<p style="margin:0;font-size:14.5px;color:#6a6a6a">Share of 1–2 star reviews, by whether the review mentions lines and whether it mentions a strong ending (fireworks, a night show, an evening parade).</p>
-<div class="pg" id="pg"></div>
-<div class="pk"><span><i style="background:#0f7f8f"></i>No line mentions</span><span><i style="background:#222222"></i>Mentions lines</span></div>
-</div>
-<div>
-<h3>What the peak-end result means</h3>
-<ul id="peul"></ul>
-<p class="src" style="color:#a6b6ca">Regression controls for the other themes, park and review length. Associations, not causes: guests who stay for the fireworks may also be having a better day overall. A controlled experiment (phase 3) can separate the two.</p>
-</div>
-</div>
-</div></section>
+
 
 <style>
 .nw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
@@ -1039,33 +1063,7 @@ td.n{font-variant-numeric:tabular-nums}
 .lev li b.g{color:var(--teal);font-variant-numeric:tabular-nums}
 @media(max-width:520px){.bf{grid-template-columns:1fr}.wfr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.2em;font-size:13.5px}}
 </style>
-<section class="band lab" id="lab" data-page="lab"><div class="w">
-<div class="head"><h2>Guest Experience Lab</h2><span class="tagp">Illustrative prototype, not a validated prediction model</span></div>
-<p class="lede">The planning tools take the guest's side. This tool takes the park's: if you run the ride, which changes would most improve how guests rate the day? Set a scenario and the model combines the effects found in 42,656 reviews, marking how strong the evidence is for each one.</p>
-<div class="calc">
-<form class="form" id="lf">
-<div class="rng"><div class="top"><label for="lact">Actual wait</label><b id="lactv"></b></div><input type="range" id="lact" min="5" max="120" step="5" value="45"></div>
-<div class="rng"><div class="top"><label for="lpost">Posted wait</label><b id="lpostv"></b></div><input type="range" id="lpost" min="5" max="150" step="5" value="60"></div>
-<div class="seg"><span style="font-weight:600;font-size:14.5px">Queue environment</span><div class="opts" id="lq" role="group" aria-label="Queue environment"><button type="button" data-v="0" aria-pressed="true">Standard queue</button><button type="button" data-v="1" aria-pressed="false">Immersive themed queue</button><button type="button" data-v="2" aria-pressed="false">Interactive entertainment</button></div></div>
-<div class="seg"><span style="font-weight:600;font-size:14.5px">End-of-day experience</span><div class="opts" id="le" role="group" aria-label="End-of-day experience"><button type="button" data-v="0" aria-pressed="true">Ordinary departure</button><button type="button" data-v="1" aria-pressed="false">Memorable nighttime spectacular</button></div></div>
-<div><h3 style="font-size:16px;margin:4px 0 8px">Behavioral factors to investigate</h3>
-<div class="bf">
-<div><span>Wait expectations</span><b id="bf1"></b></div>
-<div><span>Reported wait threshold</span><b id="bf2"></b></div>
-<div><span>Queue engagement</span><b id="bf3"></b></div>
-<div><span>Peak-end intervention</span><b id="bf4"></b></div>
-</div></div>
-</form>
-<div class="out">
-<div class="verdict"><div class="score"><b id="lscore"></b><span style="color:#ebebeb">illustrative star rating, out of 5</span></div><p id="lsum" style="margin-top:8px"></p></div>
-<div class="tlw"><h3 style="font-size:16px;margin-bottom:6px">How the rating is built</h3><div class="wf" id="lwf"></div>
-<p class="src" style="margin:10px 0 0"><span class="ev m">measured</span> effect found in the reviews · <span class="ev d">direction only</span> right direction, not statistically significant · <span class="ev a">assumption</span> not supported by the reviews yet; a placeholder to test</p></div>
-<div><h3 style="font-size:16px;margin-bottom:8px">Biggest levers for this scenario</h3><ul class="lev" id="llev"></ul></div>
-</div>
-</div>
-<p class="src" style="margin-top:18px"><b>How it works.</b> The starting point is the average rating of Disneyland reviews that report a wait under 30 minutes (<span id="lmn"></span>). The wait penalty steps down by reported-wait band, matching the 30-minute cliff. A strong ending keeps only <span id="lmk"></span> of the line penalty and adds the bonus that fireworks or a night show give reviews without long lines, both from the peak-end test. The expectation effect is half the gap between "shorter than expected" and "longer than expected" reviews. Reviews that mention engaging queues scored no differently (n = 347, p = 0.81), so the queue effects are placeholders: an immersive queue is set to cancel 10% of the wait penalty and interactive entertainment 20%, the kind of effect the occupied-time research of Maister (1985) would predict. All of these are associations from reviews, not causal effects.</p>
-<p class="src" style="margin:6px 0 0"><b>Next step.</b> Future experimental results could quantify the effects of these interventions on satisfaction and perceived fairness. Once the phase 3 experiment collects original data, its estimated effects can replace the placeholders, and the Lab can model satisfaction under different conditions with real confidence ranges.</p>
-</div></section>
+
 
 <style>
 .sgc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
@@ -1179,22 +1177,7 @@ td.n{font-variant-numeric:tabular-nums}
 <div class="howw"><p class="howk">How it works</p><p>Every 15 minutes, an automated script on GitHub saves the posted wait for every ride from Queue-Times. It skips a park when no rides are open, and GitHub sometimes runs late, so small gaps are normal. Averages only count rides whose posted wait has reached 10 minutes, so shows and walk-throughs don't pull them down. Uptime is the share of the park's open hours a ride was running, so a ride closed for refurbishment shows near 0%. Times are each park's local time. These are posted waits, which usually run longer than what guests actually wait.</p></div>
 </div></section>
 
-<section class="band" id="segments" data-page="segments"><div class="w">
-<div class="head" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px"><h2>Who are the guests? A segmentation study</h2><span class="tagp">Hypothesized segments, tested in reviews</span></div>
-<p class="lede">Parks don't serve one average guest. I tested four hypothesized segments by flagging reviews where guests describe themselves: bringing kids, holding an annual pass or visiting "many times", watching the budget, or making a first or once-in-a-lifetime trip. <span id="sgany"></span> These are hypotheses to investigate, not established guest types.</p>
-<div class="sgc" id="sgc"></div>
-<div class="sg2">
-<div><h3 style="font-size:18px;margin-bottom:2px">What each segment talks about more, or less, than its own average</h3>
-<p class="src" style="margin:0 0 8px">1.00 = the segment's typical rate across these ten topics. Teal: emphasized more; coral: less.</p>
-<div class="hmw"><table class="hmt" id="sghm"></table></div></div>
-<div><h3 style="font-size:18px;margin-bottom:2px">Who loses the most stars to lines?</h3>
-<p class="src" style="margin:0 0 10px">Average rating of reviews that mention lines minus those that don't.</p>
-<div class="pb" id="sgpb"></div>
-<p class="src" style="margin:10px 0 0" id="sgpbn"></p></div>
-</div>
-<div class="uni"><h3>What holds for every segment</h3><p id="sguni"></p></div>
-<p class="src" style="margin-top:16px"><b>How to read this.</b> Segments come from keyword cues in each review (for example "our kids", "annual pass", "on a budget", "first time"), so a review can fit several segments or none. The comparisons are associations, not causes. Flagged reviews run longer and mention every topic more often, so the topic chart compares each segment with its own average rather than with all reviews. The budget cue includes bringing your own food, which partly explains that segment's focus on food. Significance: Welch t-tests for ratings, chi-square tests for topic mentions, and a regression with a lines × segment interaction for the line penalty. Code: script 08 in the R project. The next step is to check these segments in the phase 2 interviews, with a screening question that asks guests which type fits them.</p>
-</div></section>
+
 
 <section class="band" id="now" data-page="methods"><div class="w">
 <h2>The 2025 check: standby waits are about half what they were in 2019</h2>
@@ -1258,84 +1241,7 @@ td.n{font-variant-numeric:tabular-nums}
 @media(max-width:900px){.lanes,.acg{grid-template-columns:1fr}}
 @media(max-width:560px){.sides{grid-template-columns:1fr}}
 </style>
-<section class="band ac" id="access" data-page="access"><div class="w">
-<h2>The policy side: when skipping the line is an accommodation</h2>
-<p class="lede">Paid lanes are not the only way past the standby line. Disney's Disability Access Service (DAS) lets eligible guests with disabilities skip it too, and changes to who qualifies have become a legal and governance question. Everyone shares the same ride capacity, so fairness, access and wait times are all part of one system.</p>
-<p class="why"><b>Why this matters to me:</b> invisible disabilities are real but hard to prove, and accommodations can also be claimed by people who don't need them. I want systems that are fair to guests who truly need help without asking them to prove too much, and that don't leave guests who can't pay for a faster line with a worse day.</p>
-<div class="lanes">
-<div class="ln"><h3>Standby</h3><p class="k">The default line</p><dl><dt>Who</dt><dd>Every guest with a ticket</dd><dt>Cost</dt><dd>Included</dd><dt>Wait</dt><dd>The posted wait; the subject of the rest of this page</dd></dl></div>
-<div class="ln p"><h3>Paid access</h3><p class="k">Lightning Lane Multi, Single and Premier Pass</p><dl><dt>Who</dt><dd>Anyone who buys it</dd><dt>Cost</dt><dd>About $15 to $429 per person, varying by tier and date</dd><dt>Wait</dt><dd>A return time, then a short line</dd></dl></div>
-<div class="ln a"><h3>Accommodation</h3><p class="k">Disability Access Service (DAS)</p><dl><dt>Who</dt><dd>Mostly guests with a developmental disability, such as autism, who have difficulty waiting in long lines</dd><dt>Cost</dt><dd>Free, after a video interview</dd><dt>Wait</dt><dd>Book a return time, then an expedited line, typically about 10 minutes</dd></dl></div>
-</div>
-<div class="acg">
-<div>
-<h3>How the policy changed, and what followed</h3>
-<div class="tln">
-<div><b>2013</b><p>DAS is created after reports of people with disabilities being paid, sometimes hundreds of dollars, to take other guests past the lines.</p></div>
-<div><b>2024</b><p>Disney narrows eligibility, mainly to guests with developmental disabilities. Applicants are interviewed by video by a Disney employee and a contracted medical professional; guests found to have lied can be barred.</p></div>
-<div><b>February 2025</b><p>A proposed class action filed in Orange County, California alleges the new rules exclude guests with physical disabilities, citing the Americans with Disabilities Act and California's Unruh Civil Rights Act.</p></div>
-<div><b>December 2025</b><p>Disabled fans challenge the changes in a federal lawsuit in California, and a shareholder proposal asks for an independent review of Disney's disability policies.</p></div>
-<div><b>March 18, 2026</b><p>About 5% of shareholders vote for the review: not enough to pass, but enough to resubmit it in a future year.</p></div>
-<div><b>Spring 2026</b><p>A separate discrimination complaint in Florida moves to a state investigation. The 2025 class action was still ongoing as of spring 2026.</p></div>
-</div>
-</div>
-<div>
-<h3>The two positions</h3>
-<div class="sides">
-<div><h4>Disney</h4><ul><li>The share of guests using DAS grew from about 5% to 20% over roughly 12 years, with no sign of slowing.</li><li>The program needed limits to stop misuse and keep it working for the guests it was meant for.</li><li>Guests who don't qualify get other accommodations, and Disney argues the ADA does not require identical treatment across different disabilities.</li></ul></div>
-<div><h4>Disability advocates</h4><ul><li>The new rules are too narrow and leave out guests with physical and other disabilities who also struggle with long waits.</li><li>The alternatives offered are not equivalent to DAS.</li><li>Disney should commission an independent review of its disability policies and publish the findings.</li></ul></div>
-</div>
-<p class="src">This page describes a contested issue and takes no side; the lawsuits are unresolved. The review and wait data used elsewhere on this page say nothing about disability access, and they predate the 2024 changes.</p>
-</div>
-</div>
-<div class="how">
-<h3>How eligibility is decided</h3>
-<div class="hs">
-<div><b>1. Request a video chat</b><p>Up to 60 days before a visit, or on the day. The call is in English only, and the guest who needs DAS must be present.</p></div>
-<div><b>2. The interview</b><p>A Disney employee asks how the guest handles lines and similar situations outside the parks. Health professionals from Inspire Health Alliance can help decide. No proof of diagnosis is required.</p></div>
-<div><b>3. The decision</b><p>Case by case: DAS, or a different accommodation such as priority seating or captioning. Approved guests have their photo taken for the pass.</p></div>
-<div><b>4. Using DAS</b><p>Up to two advance selections per day, then return-time bookings in the app during the visit.</p></div>
-</div>
-</div>
 
-<div class="law">
-<h3>Could the policy be discriminatory? The legal test</h3>
-<p style="margin:0 0 12px">Whether a policy is discriminatory is a legal question that the pending cases will decide. These are the standards a court would apply, and the strongest arguments on each side.</p>
-<div class="rules">
-<div><b>Eligibility rules</b><p>A business may not use eligibility criteria that screen out, or tend to screen out, people with disabilities unless the criteria are necessary for what it offers (28 CFR 36.301(a)).</p></div>
-<div><b>Reasonable changes</b><p>A business must make reasonable changes to its policies when they are needed for access, unless the change would fundamentally alter what it offers (28 CFR 36.302(a)).</p></div>
-<div><b>No surcharges</b><p>A business can't charge a person with a disability extra to cover the cost of a required accommodation (28 CFR 36.301(c)).</p></div>
-<div><b>California</b><p>The Unruh Civil Rights Act treats ADA violations as state violations too; the 2025 class action seeks statutory damages of at least $4,000 per violation.</p></div>
-</div>
-<div class="prec"><b>The key precedent: A.L. v. Walt Disney Parks (11th Cir., 2022).</b> A guest with autism challenged the original DAS and asked for near-unlimited ride access. The court applied a "like experience" test: Disney doesn't have to provide a guest's preferred accommodation, only one that gives an experience similar to other guests'. It found the original DAS met that test, and that the requested change was not reasonable because it would lengthen other guests' waits and invite the kind of abuse DAS replaced. That case was about the pre-2024 program, so it doesn't settle the current dispute, but it shows how courts approach the question.</div>
-<div class="args">
-<div><h4>Arguments that it is discriminatory</h4><ul>
-<li>Limiting DAS mainly to developmental disabilities may "tend to screen out" a whole class of guests, such as people with physical disabilities who also can't wait in long lines. This is the core claim of the 2025 class action.</li>
-<li>The ADA focuses on each person's needs; eligibility based on a type of diagnosis, rather than on what a guest can actually do, may not fit that.</li>
-<li>Requirements like an English-only video call could make the process harder for some guests to complete.</li>
-<li>If the alternative accommodations don't give a similar experience, the "like experience" test could favor the guests who were excluded.</li>
-</ul></div>
-<div><h4>Arguments that it is not</h4><ul>
-<li>The ADA requires a reasonable accommodation that gives similar access, not the one a guest prefers. A.L. applied exactly that standard to DAS.</li>
-<li>Disney argues the law doesn't require identical treatment across different disabilities, and it offers other accommodations to guests who don't qualify.</li>
-<li>Decisions are made case by case after a conversation, without requiring proof of diagnosis.</li>
-<li>In A.L., the court accepted longer waits for other guests and the risk of abuse as reasons a requested change was not reasonable; Disney points to DAS growing from about 5% to 20% of guests.</li>
-</ul></div>
-</div>
-<p class="note2"><b>An open question this page can't answer:</b> when a guest who struggles with long waits is denied DAS, paying for Lightning Lane is one way around the line. Whether that functions like a surcharge, or whether the free alternatives are enough, depends on facts the courts have not yet decided.</p>
-<p class="src">A student's summary for research purposes, not legal advice. Sources: <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-36/subpart-C">28 CFR Part 36, Subpart C</a>; <a href="https://caselaw.findlaw.com/us-11th-circuit/2186050.html">A.L. v. Walt Disney Parks &amp; Resorts (11th Cir. 2022)</a>; <a href="https://www.wdwmagic.com/attractions/magic-kingdom/news/20may2024-disney-launches-new-disability-access-service-policy-at-walt-disney-world.htm">WDWMAGIC</a> and <a href="https://www.disneytouristblog.com/disability-access-service-disney-world-faq-das/">Disney Tourist Blog</a> on the registration process; <a href="https://www.yahoo.com/news/lawsuit-alleges-disneyland-excluded-physically-005340527.html">KTLA</a> on the class action.</p>
-</div>
-
-<div class="rq">
-<h3>Questions this raises for the next phases</h3>
-<ol>
-<li><b>Does the reason for skipping change how fair it feels?</b> Attribution theory predicts standby guests judge skipping by its cause: paying might feel unfair where an accommodation feels justified. A third condition in the phase 3 experiment could test this, written with care so that no group is portrayed negatively.</li>
-<li><b>How do accommodations shape the whole day?</b> Phase 2 interviews could include guests who use or have been denied access accommodations, with consent and extra care around privacy.</li>
-<li><b>What does a capacity trade-off look like?</b> Every return-time guest, paid or accommodated, adds to the standby wait. How much each policy shifts standby waits is a question for future data, not something this page has measured.</li>
-</ol>
-<p class="src">Sources: <a href="https://www.pbs.org/newshour/nation/disney-changed-the-disability-policies-for-their-parks-heres-what-to-know">Associated Press via PBS NewsHour</a> (Dec 8, 2025); <a href="https://www.disneytouristblog.com/new-das-class-action-lawsuit-filed-against-disney-parks/comment-page-1/">Disney Tourist Blog</a> on the 2025 class action; <a href="https://wdwnt.com/2026/03/disney-shareholders-vote-against-proposal-to-investigate-das-changes/">WDW News Today</a> on the March 2026 vote; <a href="https://insidethemagic.net/2026/04/missed-disability-deadline-triggers-investigation-into-disney-ad1/">Inside the Magic</a> on the Florida complaint. Status as of spring 2026.</p>
-</div>
-</div></section>
 
 <style>
 .mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
@@ -1354,7 +1260,7 @@ td.n{font-variant-numeric:tabular-nums}
 <li><b>Psychology tests.</b> Phrase dictionaries for "shorter/longer than expected", engaging queues, and strong endings; the peak-end test uses a lines × ending interaction term, checked by park and with a logistic regression of 1–2 star reviews.</li>
 <li><b>Statistical tests.</b> Chi-square test across wait buckets (p &lt; 0.001), two-proportion test for the 30-minute jump (p &lt; 0.001, 95% CI 10.5 to 21 points), and a paired Wilcoxon signed-rank test for actual vs. posted waits (p &lt; 0.001).</li>
 <li><b>Tools.</b> Analysis in R (lm, chisq.test, prop.test, wilcox.test); site data prepared in Python.</li>
-<li><b>Guest segments.</b> Keyword cues flag four hypothesized segments (a review can fit several); each is compared with all other reviews on rating (Welch t-test), topic mentions (chi-square), what drives its rating (regression within the segment) and its line penalty (lines × segment interaction).</li>
+
 <li><b>Calculator.</b> Steps through the chosen rides in order, looking up the median (and 25th and 75th percentile) posted wait for that ride, month and hour.</li>
 </ul></div>
 <div><h3>Limits to keep in mind</h3><ul>
@@ -1382,15 +1288,7 @@ details li em{display:block;font-style:normal;color:#a6b6ca;font-size:14.5px}
 .p2 .btn{background:var(--coral);color:#222222;border:0;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
 @media(max-width:700px){.qg{grid-template-columns:1fr}}
 </style>
-<section class="band p2" id="phase2" data-page="next"><div class="w">
-<h2>Phase 2: interviews to explain the numbers</h2>
-<p>The data shows <i>what</i> happens: ratings fall past 30 minutes, closures hurt more than lines, priority access goes with happier reviews. It cannot say <i>why</i>. Sixteen guest interviews, starting January 2027, will test four explanations.</p>
-<div class="qg" id="qg"></div>
-<p style="margin-bottom:6px"><b style="color:#fff">Sample:</b> 16 adults who visited a Disney or Universal park in the last 3 months, split evenly between guests who bought paid access and guests who used standby only, and between first-time and repeat visitors. Recruited through an 11-question screener survey. Adults only, with informed consent; quotes are anonymized.</p>
-<details><summary>Interview guide<span>45 minutes, six parts</span></summary><ol id="ig"></ol></details>
-<details><summary>Screener survey<span>11 questions, about 5 minutes</span></summary><ol id="sq"></ol></details>
-<div style="margin-top:14px"><button class="btn" id="copy" type="button">Copy interview guide and survey</button></div>
-</div></section>
+
 
 <style>
 .x3 .w{display:grid;gap:26px}
@@ -1407,43 +1305,7 @@ details li em{display:block;font-style:normal;color:#a6b6ca;font-size:14.5px}
 @media(max-width:900px){.xg{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}.cells{grid-template-columns:5.5em repeat(2,minmax(0,1fr));font-size:13.5px}}
 </style>
-<section class="band x3" id="phase3" data-page="next"><div class="w">
-<div><h2>Phase 3: an experiment at Berkeley</h2>
-<p class="lede" style="margin:0">Reviews can't separate cause from coincidence, and the expectation test had too few reviews to settle. A short online experiment can do both: every participant reads the same 30-minute wait, and only the conditions change.</p></div>
-<div class="xg">
-<div>
-<h3>Design: 2 × 2, between subjects</h3>
-<div class="cells">
-<div class="h"></div><div class="h">No one skips ahead</div><div class="h">A paid group skips ahead, twice</div>
-<div class="h">Sign said 45 min</div><div class="c"><b>Better than expected</b>Fair</div><div class="c"><b>Better than expected</b>Visible skipping</div>
-<div class="h">Sign said 15 min</div><div class="c"><b>Worse than expected</b>Fair</div><div class="c"><b>Worse than expected</b>Visible skipping</div>
-</div>
-<p class="src">Every version describes the same actual 30-minute wait. About 40 participants per condition (160 total), enough to detect a medium effect in each factor.</p>
-</div>
-<div>
-<h3>What it tests</h3>
-<ul>
-<li><b>Expectation disconfirmation:</b> does the same 30 minutes feel better when the sign over-promised the wait?</li>
-<li><b>Social comparison and procedural justice:</b> does watching a paid group pass you lower satisfaction and perceived fairness, and does it make the wait feel longer?</li>
-<li><b>The interaction:</b> does a pleasant surprise protect against the sting of seeing others skip?</li>
-</ul>
-<h3 style="margin-top:14px">Measures</h3>
-<ul>
-<li>Satisfaction with the wait (1–7)</li>
-<li>Estimated wait length in minutes (time perception)</li>
-<li>Perceived fairness of the line system (1–7)</li>
-<li>Willingness to pay to skip next time ($)</li>
-</ul>
-</div>
-</div>
-<div class="steps">
-<div><b>1. Sponsor</b><p>Ask a social psychology faculty member to sponsor the study.</p></div>
-<div><b>2. Approval</b><p>Submit to Berkeley's Committee for Protection of Human Subjects (CPHS) for review or exemption before collecting any data.</p></div>
-<div><b>3. Pre-register</b><p>Post hypotheses and the analysis plan on OSF before data collection.</p></div>
-<div><b>4. Run and analyze</b><p>Qualtrics survey; two-way ANOVA in R; results posted here.</p></div>
-</div>
-<p class="src" style="margin:0">Status: planned for spring 2027, pending a faculty sponsor and CPHS review. Adults 18+ only, with informed consent.</p>
-</div></section>
+
 
 <style>
 .ab .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
@@ -1807,7 +1669,7 @@ nav .brand:hover b{animation:wtwPulse 1.1s ease-in-out infinite}
 .rqs-st.go{background:var(--jadeT);color:var(--jadeD)}.rqs-st.plan{background:var(--violetT);color:var(--violetD)}
 .gk{margin:4px 0 30px}.gk b{font-size:28px}
 .gleg{display:flex;gap:18px;font-size:14px;margin:6px 0 12px}.gleg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
-.gleg i.gf,.gbr i.gf{background:#2C3B64}.gleg i.ge,.gbr i.ge{background:#D08F6B}
+.gleg i.gf,.gbr i.gf{background:#2C3B64}.gleg i.ge,.gbr i.ge{background:#4f7f82}
 .gbars{display:grid;gap:16px;max-width:820px}
 .gb p{margin:0 0 5px;font-size:15px;font-weight:500;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .gp{font-size:12.5px;color:var(--soft);font-weight:400}
@@ -2131,6 +1993,39 @@ footer a{color:#F2C36B!important}
 .ph.phx.phx-s{padding-bottom:clamp(44px,6vw,64px)!important;border-bottom:3px solid #F2C36B!important}
 
 .big,.big *,.nums b,.kpis b{font-family:'Signika',system-ui,sans-serif!important}
+
+/* enjoyment mode */
+#tp-tbl td:first-child{white-space:nowrap}
+#tp-tbl tr.blk td{background:#fbf3e0;color:var(--ink);font-size:14.5px}
+#tp-tbl tr.blk td:first-child{font-weight:600}
+.kind{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 6px;margin-left:4px;vertical-align:1px;border:1px solid}
+.kind.kT{color:#a92847;border-color:#e3a3b2}.kind.kS{color:#2C3B64;border-color:#a9b3d1}.kind.kE{color:#3f7376;border-color:#9fc0c2}
+ul.psyl{margin:6px 0 0;padding-left:18px}ul.psyl li{margin:0 0 8px}
+#tp-mode button{flex:1}
+
+/* research v2 */
+:root{--deep:#a92847!important;--citrus:#4f7f82!important}
+.sty p{max-width:none}
+.bigidea{font-size:clamp(24px,3.2vw,36px);font-weight:700;color:var(--ink);border-left:6px solid #F2C36B;padding:6px 0 6px 18px;margin:0 0 34px;max-width:28ch;line-height:1.2}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:980px}
+.mode{border:1px solid #d6d9e6;padding:20px 22px;background:#fff}.mode h3{margin:6px 0 10px}.mode p{margin:0 0 8px;font-size:15px}
+.mode .mk{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mode.ef{border-top:5px solid #4f7f82}.mode.ef .mk{color:#3f7376}.mode.en{border-top:5px solid #d23a5c}.mode.en .mk{color:#a92847}
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.thc{border:1px solid #d6d9e6;border-top:5px solid #2C3B64;padding:18px 20px;display:flex;flex-direction:column;background:#fff}
+.thc h3{margin:4px 0 8px;font-size:19px}.thc p{margin:0 0 8px;font-size:15px}
+.thk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3f7376}
+.ths{color:var(--soft);font-size:13.5px!important;font-style:italic}
+.thf{margin-top:auto;padding-top:10px;border-top:1px solid #eceef4;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.thf a{color:#3f7376;font-weight:600}
+.thv{align-self:flex-start;font-size:12.5px;font-weight:600;padding:2px 8px}
+.thv.ok{background:#e4efef;color:#2f5f62}.thv.mix{background:#fbf0d8;color:#7a5a17}.thv.no{background:#eef0f6;color:#4a5478}
+.stys{display:grid;gap:14px;max-width:980px}
+.sty{display:grid;grid-template-columns:56px 1fr;gap:16px;border:1px solid #d6d9e6;padding:18px 20px;background:#fff}
+.styn{width:48px;height:48px;background:#2C3B64;color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.styh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:6px}.styh h3{margin:0}
+.sty p{margin:0 0 8px;font-size:15px}
+@media (max-width:700px){.modes{grid-template-columns:1fr}.sty{grid-template-columns:1fr}}
 </style>
 <div class="pager" id="pager"></div>
 <footer><div class="w">Independent student project. Not affiliated with, sponsored by or endorsed by The Walt Disney Company, Universal Destinations &amp; Experiences, TouringPlans or TripAdvisor. Data: TouringPlans wait-time data via the <a href="https://github.com/LucyMcGowan/touringplans" style="color:#f08a9c">touringplans</a> package; Disneyland TripAdvisor reviews (Kaggle "Disneyland Reviews" dataset) and Disneyland crowd levels via <a href="https://github.com/ennegineer/DisneyETL" style="color:#f08a9c">DisneyETL</a>.</div></footer>
@@ -2222,80 +2117,6 @@ const drawX=()=>{
 };
 xr.addEventListener('change',drawX);
 bindTips($('hm'),'[data-t]',t=>t.dataset.t);
-
-// ---------- guest experience lab ----------
-{
-const WB=R.wait_buckets,PK=PSY.peak,EX=PSY.expect;
-const base=WB[0].avg;
-const band=a=>a<30?0:a<60?1:a<90?2:a<120?3:4;
-const keep=Math.abs(PK.pen_yes)/Math.abs(PK.pen_no); // share of line penalty left with a strong ending
-const endBonus=PK.cells.ne[0]-PK.cells.nn[0];
-const expEff=(EX.better.avg-EX.worse.avg)/2;
-const QSH=[0,.10,.20],QN=['Standard queue','Immersive themed queue','Interactive entertainment'],QL=['Baseline','Enhanced (themed)','High (interactive)'];
-$('lmn').textContent=fmt(WB[0].n)+' reviews';$('lmk').textContent=Math.round(keep*100)+'%';
-const st={q:0,e:0};
-const model=(a,p,q,e)=>{const pen=WB[band(a)].avg-base;const qv=-pen*QSH[q];const after=pen+qv;
- const ev=e?(-after*(1-keep)+endBonus):0;const gap=p-a;const xv=gap>=5?expEff:gap<=-5?-expEff:0;
- const parts=[['Short-wait starting point',base,'m',true],[`Wait penalty (${WB[band(a)].bucket})`,pen,'m'],[`Queue: ${QN[q]}`,qv,'a'],['Expectation gap',xv,'d'],['End of day: '+(e?'spectacular':'ordinary'),ev,'m']];
- return {score:Math.max(1,Math.min(5,base+pen+qv+xv+ev)),parts};};
-const seg=(id,key)=>$(id).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;st[key]=+b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
-seg('lq','q');seg('le','e');
-const draw=()=>{const a=+$('lact').value,p=+$('lpost').value;$('lactv').textContent=a+' min';$('lpostv').textContent=p+' min';
- const m=model(a,p,st.q,st.e);$('lscore').textContent=m.score.toFixed(2);
- const gap=p-a;
- $('bf1').textContent=gap>=5?`${gap} min shorter than expected`:gap<=-5?`${-gap} min longer than expected`:'About as expected';
- $('bf2').textContent=a<30?'Under 30 minutes':'Above 30 minutes';
- $('bf3').textContent=QL[st.q];$('bf4').textContent=st.e?'Present':'Absent';
- const mx=.9;
- $('lwf').innerHTML=m.parts.map(([l,v,ev,isBase])=>{if(isBase)return `<div class="wfr"><span>${l}</span><div class="tr" style="background:none"><span style="font-size:13.5px;color:var(--soft)">from reviews</span></div><span class="v">${v.toFixed(2)}</span></div>`;
-  const w=Math.min(50,Math.abs(v)/mx*50);const col=v>=0?'var(--teal)':'var(--deep)';const left=v>=0?50:50-w;
-  const sty=ev==='a'?`background:repeating-linear-gradient(45deg,${col} 0 4px,transparent 4px 8px);border:1.5px dashed ${col}`:`background:${col}`;
-  return `<div class="wfr"><span>${l}<span class="ev ${ev}">${ev==='m'?'measured':ev==='d'?'direction only':'assumption'}</span></span><div class="tr"><i style="left:${left}%;width:${w}%;${sty}"></i><span class="zero"></span></div><span class="v">${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(2)}</span></div>`;}).join('');
- // levers
- const L=[];
- if(!st.e)L.push(['Add or protect a strong nighttime ending',model(a,p,st.q,1).score-m.score]);
- if(a>=30)L.push(['Cut the actual wait below 30 minutes (capacity, virtual queue)',model(25,Math.max(5,25+gap),st.q,st.e).score-m.score]);
- if(gap<5)L.push(['Post a wait slightly above the expected actual',model(a,a+10,st.q,st.e).score-m.score]);
- if(st.q<2)L.push(['Upgrade the queue to interactive entertainment (untested)',model(a,p,2,st.e).score-m.score]);
- L.sort((x,y)=>y[1]-x[1]);
- $('llev').innerHTML=L.length?L.map(([t,g])=>`<li><span>${t}</span><b class="g">+${g.toFixed(2)}</b></li>`).join(''):'<li><span>This scenario already uses every lever in the model.</span></li>';
- const top=L[0];
- $('lsum').textContent=(a<30?`Under the 30-minute mark, waits barely dent ratings. `:`At ${a} minutes this wait sits past the 30-minute cliff, which costs ${Math.abs(m.parts[1][1]).toFixed(2)} stars before anything else. `)+(top&&top[1]>0.005?`The biggest lever here: ${top[0].toLowerCase().replace(' (untested)','')}.`:'');};
-$('lf').addEventListener('input',draw);$('lf').addEventListener('submit',e=>e.preventDefault());
-draw();
-}
-
-// ---------- segments ----------
-{
-const SG={"abroad_all":0.694,"any":0.582,"segs":[{"name":"Family vacationers","n":19109,"share":0.448,"avg":4.15,"avg_rest":4.28,"low":0.096,"abroad":0.74,"p":6.1e-35,"emph":{"Waits and queues":1.0,"Crowds":0.96,"Price and value":1.03,"Rides":0.95,"Shows and characters":1.04,"Food":1.05,"Staff":1.0,"Cleanliness":1.03,"Closures":0.96,"Paid or priority access":0.98},"drv":{"Waits and queues":[-0.27,2.6e-51],"Crowds":[-0.03,0.063],"Price and value":[-0.23,4.4e-41],"Rides":[-0.05,0.0035],"Shows and characters":[0.34,3.4e-95],"Food":[0.1,3.7e-08],"Staff":[-0.19,1.6e-21],"Cleanliness":[0.02,0.29],"Closures":[-0.44,2.2e-79],"Paid or priority access":[0.16,8.3e-15]},"pen":-0.44,"pen_diff":-0.05,"pen_p":0.012,"overlap":{"Family vacationers":1.0,"Theme park enthusiasts":0.14,"Budget-conscious visitors":0.14,"Once-in-a-lifetime visitors":0.12}},{"name":"Theme park enthusiasts","n":5586,"share":0.131,"avg":4.15,"avg_rest":4.23,"low":0.106,"abroad":0.603,"p":5.9e-07,"emph":{"Waits and queues":0.9,"Crowds":1.04,"Price and value":0.97,"Rides":0.88,"Shows and characters":0.86,"Food":0.95,"Staff":1.13,"Cleanliness":0.99,"Closures":1.21,"Paid or priority access":1.07},"drv":{"Waits and queues":[-0.24,1.4e-12],"Crowds":[-0.03,0.29],"Price and value":[-0.2,5.6e-10],"Rides":[-0.03,0.42],"Shows and characters":[0.32,6.3e-25],"Food":[0.11,0.00053],"Staff":[-0.34,6.7e-24],"Cleanliness":[-0.07,0.12],"Closures":[-0.49,2.1e-36],"Paid or priority access":[0.19,1.4e-07]},"pen":-0.45,"pen_diff":-0.03,"pen_p":0.26,"overlap":{"Family vacationers":0.49,"Theme park enthusiasts":1.0,"Budget-conscious visitors":0.17,"Once-in-a-lifetime visitors":0.16}},{"name":"Budget-conscious visitors","n":4413,"share":0.103,"avg":4.09,"avg_rest":4.23,"low":0.1,"abroad":0.752,"p":4e-17,"emph":{"Waits and queues":0.91,"Crowds":0.91,"Price and value":1.25,"Rides":0.79,"Shows and characters":0.86,"Food":1.27,"Staff":0.95,"Cleanliness":0.99,"Closures":1.04,"Paid or priority access":1.02},"drv":{"Waits and queues":[-0.18,2.9e-06],"Crowds":[0.0,0.94],"Price and value":[-0.11,0.0016],"Rides":[-0.04,0.38],"Shows and characters":[0.34,4.2e-21],"Food":[0.17,1.2e-06],"Staff":[-0.21,2.5e-08],"Cleanliness":[-0.04,0.4],"Closures":[-0.41,1.2e-22],"Paid or priority access":[0.2,3.1e-07]},"pen":-0.23,"pen_diff":0.2,"pen_p":3.7e-09,"overlap":{"Family vacationers":0.59,"Theme park enthusiasts":0.21,"Budget-conscious visitors":1.0,"Once-in-a-lifetime visitors":0.13}},{"name":"Once-in-a-lifetime visitors","n":4157,"share":0.097,"avg":4.3,"avg_rest":4.21,"low":0.064,"abroad":0.65,"p":3.5e-09,"emph":{"Waits and queues":0.94,"Crowds":0.97,"Price and value":0.96,"Rides":0.93,"Shows and characters":1.0,"Food":0.94,"Staff":1.1,"Cleanliness":0.96,"Closures":1.11,"Paid or priority access":1.08},"drv":{"Waits and queues":[-0.19,4.3e-08],"Crowds":[-0.05,0.17],"Price and value":[-0.17,4.5e-07],"Rides":[-0.03,0.44],"Shows and characters":[0.3,9.7e-21],"Food":[0.11,0.0023],"Staff":[-0.16,1.1e-05],"Cleanliness":[-0.04,0.33],"Closures":[-0.44,9.2e-26],"Paid or priority access":[0.04,0.27]},"pen":-0.37,"pen_diff":0.05,"pen_p":0.12,"overlap":{"Family vacationers":0.54,"Theme park enthusiasts":0.21,"Budget-conscious visitors":0.14,"Once-in-a-lifetime visitors":1.0}}],"pen_all":-0.4};
-const pct=x=>Math.round(x*100)+'%';
-const META={'Family vacationers':{hyp:'Convenience, accessibility and minimizing stress',vd:'Partly supported',
-  txt:s=>`Lean toward food, shows and characters, and cleanliness. Lines cost them a little more than other guests (${Math.abs(s.pen_diff).toFixed(2)} stars more, p = ${s.pen_p}). Accessibility can't be measured from these keywords.`,
-  mv:'Make waiting easier with kids: shade, seating, snacks and character moments near long queues.'},
- 'Theme park enthusiasts':{hyp:'Attractions, immersion and ride quality',vd:'Partly supported, with a twist',
-  txt:s=>`They mention rides less than their average (${s.emph['Rides'].toFixed(2)}×) but closures far more (${s.emph['Closures'].toFixed(2)}×), plus staff and paid access. What matters is whether rides are running, not ride quality in general.`,
-  mv:'Announce refurbishments early and protect ride reliability; repeat visitors notice every closure.'},
- 'Budget-conscious visitors':{hyp:'Affordability and perceived value',vd:'Supported, partly by definition',
-  txt:s=>`Price (${s.emph['Price and value'].toFixed(2)}×) and food (${s.emph['Food'].toFixed(2)}×) lead. Lines hurt them least: their line penalty is ${Math.abs(s.pen_diff).toFixed(2)} stars smaller than other guests' (p < 0.001).`,
-  mv:'Win them on value, like food prices and clear deals; shorter lines alone won\'t move their rating much.'},
- 'Once-in-a-lifetime visitors':{hyp:'Memorable experiences and maximizing limited time',vd:'Partly supported',
-  txt:s=>`The happiest segment (${s.avg.toFixed(2)} stars vs. ${s.avg_rest.toFixed(2)}, fewest 1–2 star reviews). They emphasize closures, staff and paid access, which fits maximizing limited time. But they are not more likely to travel from abroad (${pct(s.abroad)} vs. ${pct(SG.abroad_all)} of all reviewers).`,
-  mv:'Shield first-timers from surprises: flag closures before they buy, and help them plan the must-dos.'}};
-window.SEGS=SG;
-$('sgany').textContent=`${pct(SG.any)} of reviews fit at least one segment, and the segments overlap: families make up about half of each of the other three.`;
-$('sgc').innerHTML=SG.segs.map(s=>{const m=META[s.name];return `<article class="sc"><h3>${s.name}</h3><p class="hyp"><b>Hypothesis:</b> ${m.hyp}</p><span class="vd">${m.vd}</span>
-<div class="sst"><div><b>${pct(s.share)}</b><span>of reviews (${fmt(s.n)})</span></div><div><b>${s.avg.toFixed(2)}</b><span>avg stars vs. ${s.avg_rest.toFixed(2)} for others</span></div></div>
-<p>${m.txt(s)}</p><p class="mv"><strong>Operator move:</strong> ${m.mv}</p></article>`;}).join('');
-const TP=['Waits and queues','Crowds','Price and value','Food','Rides','Shows and characters','Staff','Cleanliness','Closures','Paid or priority access'];
-const TS={'Waits and queues':'Lines','Crowds':'Crowds','Price and value':'Price','Food':'Food','Rides':'Rides','Shows and characters':'Shows','Staff':'Staff','Cleanliness':'Clean','Closures':'Closures','Paid or priority access':'Paid access'};
-const cell=v=>{const d=Math.min(1,Math.abs(v-1)/.3);const c=v>=1?'var(--teal)':'var(--deep)';return `<td style="background:color-mix(in srgb,${c} ${Math.round(d*70)}%,var(--card));color:${d>.55?'#fff':'var(--ink)'}" title="${v.toFixed(2)}×">${v.toFixed(2)}</td>`;};
-$('sghm').innerHTML=`<thead><tr><th scope="col">Segment</th>${TP.map(t=>`<th scope="col">${TS[t]}</th>`).join('')}</tr></thead><tbody>`+SG.segs.map(s=>`<tr><td class="l">${s.name.replace(' visitors','').replace(' vacationers','')}</td>${TP.map(t=>cell(s.emph[t])).join('')}</tr>`).join('')+'</tbody>';
-const rows=[...SG.segs.map(s=>({n:s.name,v:s.pen})),{n:'All reviews',v:SG.pen_all,all:1}];const mx=Math.max(...rows.map(r=>Math.abs(r.v)));
-$('sgpb').innerHTML=rows.map(r=>`<div class="pbr${r.all?' all':''}"><span>${r.n}</span><div class="tr"><i style="width:${Math.abs(r.v)/mx*100}%"></i></div><span style="text-align:right;font-weight:600">−${Math.abs(r.v).toFixed(2)}</span></div>`).join('');
-$('sgpbn').textContent='Families and enthusiasts lose the most; budget-conscious visitors lose about half as much. Raw differences, not adjusted for park or review length.';
-const cl=SG.segs.map(s=>s.drv['Closures'][0]),sh=SG.segs.map(s=>s.drv['Shows and characters'][0]);
-$('sguni').textContent=`Within every segment, the same two things move ratings most. Mentions of ride closures and breakdowns cost ${Math.abs(Math.max(...cl)).toFixed(2)} to ${Math.abs(Math.min(...cl)).toFixed(2)} stars, the biggest negative in each segment, and shows, parades and characters add ${Math.min(...sh).toFixed(2)} to ${Math.max(...sh).toFixed(2)}, the biggest positive. For an operator, ride reliability and entertainment are the levers that pay off with everyone; the segment differences are about emphasis.`;
-}
 
 // ---------- calculator ----------
 const DAYF={"MK":{"wd":[1.094,0.975,1.033,0.941,0.947,1.08,0.931],"md":[1.411,1.394,1.34,1.237,1.221,1.152,1.091,1.022,0.951,0.911,0.887,0.861,0.859,0.862,0.865,0.894,0.934,0.97,0.978,0.942,0.945,0.945,0.949,0.911,0.873,0.865,0.874,0.868,0.842,0.819,0.847,0.853,0.845,0.84,0.826,0.848,0.844,0.837,0.869,0.879,0.884,0.903,0.903,0.928,0.964,0.946,0.962,1.004,1.059,1.104,1.131,0.973,0.986,0.968,0.969,0.971,0.963,0.925,0.927,0.921,0.909,0.903,0.875,0.861,0.871,0.883,0.897,0.918,0.935,0.966,1.002,1.024,1.04,1.044,1.052,1.047,1.058,1.06,1.057,1.06,1.049,1.051,1.089,1.074,1.01,1.037,1.0,1.0,1.0,1.0,1.818,1.768,1.654,1.491,1.409,1.345,1.257,1.146,1.074,1.029,0.99,0.963,0.928,0.921,0.942,0.952,0.948,0.946,0.937,0.948,0.94,0.932,0.921,0.907,0.906,0.899,0.89,0.903,0.9,0.9,0.906,0.906,0.928,0.948,0.958,0.968,0.968,0.975,0.979,0.971,0.954,0.942,0.938,0.947,0.934,0.937,0.928,0.924,0.922,0.918,0.928,0.951,0.974,1.014,1.044,1.095,1.153,1.192,1.231,1.182,1.129,1.108,1.084,1.059,1.03,1.003,1.014,1.03,1.036,1.032,1.033,1.039,1.046,1.03,1.004,0.988,0.969,0.952,0.95,0.945,0.953,0.968,0.979,0.986,1.003,1.005,1.013,1.018,1.009,0.982,0.964,0.949,0.961,0.954,0.931,0.925,0.943,0.966,0.98,0.978,0.985,1.006,1.01,1.008,1.008,0.999,1.004,1.008,1.012,1.024,1.045,1.052,1.064,1.057,1.059,1.057,1.045,1.042,1.035,1.028,1.05,1.07,1.09,1.128,1.149,1.181,1.208,1.196,1.19,1.187,1.172,1.159,1.147,1.122,1.119,1.088,1.062,1.046,1.025,0.985,0.974,0.952,0.937,0.913,0.892,0.874,0.864,0.839,0.804,0.781,0.755,0.731,0.712,0.705,0.709,0.749,0.791,0.842,0.853,0.846,0.876,0.879,0.879,0.879,0.899,0.919,0.944,0.946,0.967,0.985,0.999,1.02,1.03,1.044,1.05,1.054,1.062,1.059,1.062,1.047,1.046,1.012,0.986,0.96,0.934,0.913,0.888,0.895,0.899,0.922,0.956,0.984,1.011,1.091,1.107,1.132,1.131,1.131,1.131,1.108,1.08,1.033,1.009,0.993,0.965,0.943,0.939,0.922,0.903,0.893,0.88,0.845,0.838,0.828,0.853,0.881,0.878,0.904,0.949,0.955,0.959,0.966,0.977,0.98,0.956,0.945,0.946,0.954,0.925,0.897,0.885,0.883,0.847,0.846,0.784,0.796,0.739,0.819,0.582,0.604,0.649,0.691,0.722,0.743,0.759,0.795,0.809,0.814,0.818,0.818,0.81,0.812,0.802,0.803,0.802,0.8,0.806,0.831,0.848,0.859,0.873,0.908,0.93,0.956,0.983,1.036,1.085,1.115,1.173,1.238,1.295,1.34,1.402,1.388,1.433,1.417],"hol":{"mlk-2":1.208,"mlk-1":1.219,"mlk+0":0.875,"pr-3":1.252,"pr-2":1.221,"pr-1":1.514,"pr+0":1.146,"pr+1":1.263,"pr+2":1.099,"pr+3":1.19,"pr+4":1.105,"pr+5":1.033,"pr+6":1.105,"ea-9":1.134,"ea-8":0.886,"ea-7":0.996,"ea-6":0.933,"ea-5":1.108,"ea-4":0.996,"ea-3":1.179,"ea+1":1.108,"ea+2":1.219,"ea+3":1.214,"ea+4":1.346,"ea+5":1.157,"ea+6":0.982,"ea+7":1.197,"ea+8":1.159,"mem-3":1.183,"mem-2":1.038,"mem-1":1.272,"mem+0":0.932,"lab-3":0.733,"lab-2":1.222,"lab-1":1.43,"lab+0":0.864,"col-3":1.018,"col-2":1.332,"col-1":1.585,"col+0":0.994,"tg-6":0.804,"tg-5":1.07,"tg-4":1.123,"tg-3":1.367,"tg-2":1.366,"tg-1":1.346,"tg+0":1.324,"tg+1":1.372,"tg+2":1.073,"tg+3":0.792,"tg+4":0.918,"ea-2":1.124,"ea-1":0.943,"ea+0":1.104},"n":6632},"EPCOT":{"wd":[1.044,1.018,0.919,0.925,0.953,1.105,1.034],"md":[1.661,1.593,1.504,1.298,1.207,1.098,0.994,0.905,0.836,0.794,0.771,0.75,0.749,0.774,0.784,0.788,0.809,0.844,0.873,0.878,0.885,0.889,0.903,0.899,0.905,0.891,0.888,0.879,0.846,0.817,0.82,0.797,0.797,0.789,0.779,0.804,0.829,0.83,0.843,0.851,0.849,0.855,0.857,0.853,0.857,0.863,0.858,0.875,0.888,0.904,0.841,0.872,0.865,0.849,0.872,0.875,0.869,0.839,0.812,0.808,0.81,0.789,0.785,0.8,0.831,0.866,0.897,0.922,0.955,0.975,1.008,1.049,1.074,1.094,1.117,1.128,1.159,1.158,1.135,1.117,1.089,1.065,1.062,1.003,0.928,0.938,1.0,1.0,1.0,1.0,1.779,1.888,1.785,1.633,1.544,1.497,1.393,1.262,1.148,1.096,1.05,1.013,0.964,0.95,0.965,0.967,0.955,0.949,0.94,0.939,0.926,0.905,0.894,0.885,0.883,0.862,0.842,0.823,0.826,0.825,0.822,0.824,0.855,0.886,0.913,0.918,0.928,0.936,0.932,0.92,0.921,0.919,0.927,0.938,0.954,0.971,0.972,0.966,0.966,0.952,0.957,0.963,0.956,0.962,0.971,1.004,1.05,1.079,1.102,1.106,1.116,1.13,1.112,1.115,1.117,1.105,1.109,1.107,1.084,1.086,1.069,1.046,1.036,1.02,0.995,0.98,0.954,0.93,0.909,0.894,0.89,0.905,0.91,0.933,0.952,0.984,1.005,1.005,0.987,0.988,0.974,0.988,1.04,1.037,1.025,1.024,1.024,1.021,1.01,0.94,0.936,0.948,0.954,0.983,0.995,0.992,1.002,1.014,1.026,1.048,1.022,1.028,1.041,1.045,1.05,1.046,1.019,1.027,1.01,0.984,0.981,1.0,1.033,1.09,1.112,1.143,1.181,1.174,1.16,1.143,1.117,1.103,1.085,1.069,1.08,1.071,1.072,1.062,1.063,1.068,1.07,1.053,1.032,1.007,0.981,0.941,0.893,0.85,0.82,0.778,0.73,0.7,0.674,0.648,0.641,0.626,0.639,0.669,0.704,0.714,0.752,0.803,0.817,0.838,0.871,0.901,0.943,0.964,0.969,0.995,1.024,1.048,1.064,1.072,1.084,1.087,1.101,1.1,1.101,1.096,1.105,1.055,1.018,0.969,0.934,0.891,0.853,0.811,0.827,0.836,0.888,0.943,1.022,1.103,1.162,1.178,1.177,1.15,1.132,1.102,1.081,1.063,1.039,1.022,1.028,1.012,1.005,0.987,0.953,0.945,0.915,0.86,0.83,0.793,0.766,0.763,0.762,0.774,0.821,0.857,0.894,0.941,1.007,1.033,1.039,1.015,0.99,0.968,0.942,0.861,0.82,0.787,0.77,0.753,0.753,0.705,0.732,0.579,0.692,0.735,0.734,0.754,0.698,0.707,0.705,0.705,0.713,0.718,0.714,0.732,0.736,0.748,0.755,0.766,0.772,0.775,0.79,0.805,0.816,0.829,0.846,0.865,0.915,0.948,0.991,1.041,1.089,1.124,1.184,1.255,1.342,1.407,1.568,1.616,1.679,1.691],"hol":{"mlk-2":1.339,"mlk-1":1.479,"mlk+0":1.214,"pr-3":1.105,"pr-2":1.464,"pr-1":1.72,"pr+0":1.576,"pr+1":1.354,"pr+2":1.331,"pr+3":1.177,"pr+4":1.154,"pr+5":1.071,"pr+6":0.983,"ea-9":1.048,"ea-8":0.952,"ea-7":0.963,"ea-6":1.033,"ea-5":1.03,"ea-4":1.068,"ea-3":1.055,"ea-2":0.978,"ea-1":0.948,"ea+1":1.206,"ea+2":1.29,"ea+4":1.285,"ea+5":1.194,"ea+6":1.038,"ea+7":1.182,"ea+8":1.29,"mem-3":0.979,"mem-2":1.132,"mem-1":1.549,"mem+0":1.251,"lab-3":0.743,"lab-2":1.177,"lab-1":1.457,"lab+0":1.084,"col-3":1.079,"col-2":1.131,"col-1":1.31,"col+0":1.358,"tg-6":0.707,"tg-5":0.868,"tg-4":1.323,"tg-3":1.589,"tg-2":1.583,"tg-1":1.609,"tg+0":1.49,"tg+1":1.557,"tg+2":1.092,"tg+3":0.796,"tg+4":0.709,"ea+0":1.056,"ea+3":1.316},"n":4482},"HS":{"wd":[1.053,0.995,0.935,0.978,0.992,1.012,1.033],"md":[1.407,1.37,1.333,1.311,1.277,1.191,1.116,1.043,0.977,0.914,0.876,0.846,0.829,0.823,0.81,0.815,0.848,0.867,0.872,0.893,0.889,0.896,0.903,0.881,0.883,0.882,0.88,0.884,0.863,0.842,0.85,0.841,0.839,0.829,0.821,0.855,0.872,0.885,0.895,0.907,0.918,0.932,0.925,0.93,0.916,0.907,0.909,0.909,0.905,0.94,0.954,0.998,1.012,0.992,0.998,0.994,0.994,0.969,0.94,0.915,0.906,0.892,0.879,0.881,0.9,0.919,0.951,0.97,0.99,1.013,1.042,1.056,1.068,1.061,1.066,1.056,1.061,1.038,1.027,1.018,1.008,0.996,1.02,0.96,0.905,0.917,1.0,1.0,1.0,1.0,1.992,1.95,1.741,1.471,1.391,1.328,1.214,1.106,1.038,0.994,0.963,0.932,0.921,0.944,0.97,0.982,0.983,0.998,1.005,0.999,0.983,0.962,0.95,0.946,0.937,0.924,0.915,0.903,0.901,0.898,0.898,0.903,0.921,0.945,0.952,0.95,0.949,0.939,0.94,0.939,0.928,0.935,0.946,0.96,0.965,0.959,0.953,0.947,0.944,0.948,0.951,0.969,0.978,0.991,1.0,1.024,1.059,1.108,1.144,1.114,1.095,1.083,1.074,1.064,1.049,1.032,1.038,1.032,1.021,1.007,0.991,0.978,0.97,0.965,0.961,0.966,0.962,0.956,0.953,0.941,0.946,0.962,0.975,0.98,0.994,1.011,1.028,1.037,1.046,1.042,1.059,1.054,1.026,1.014,0.999,0.974,0.965,0.949,0.953,0.973,0.976,0.969,0.97,0.983,0.992,0.987,0.998,0.998,1.002,1.012,1.007,1.01,1.016,1.009,1.021,1.039,1.039,1.038,1.032,1.037,1.063,1.079,1.104,1.132,1.156,1.175,1.185,1.165,1.164,1.16,1.149,1.14,1.125,1.105,1.086,1.072,1.052,1.031,1.006,0.993,0.977,0.979,0.959,0.937,0.919,0.903,0.888,0.885,0.858,0.831,0.792,0.762,0.738,0.709,0.682,0.663,0.668,0.733,0.759,0.794,0.816,0.843,0.861,0.883,0.898,0.925,0.95,0.965,0.971,0.984,1.006,1.029,1.051,1.067,1.088,1.09,1.093,1.086,1.074,1.067,1.063,0.998,0.953,0.924,0.905,0.886,0.861,0.84,0.883,0.938,1.01,1.064,1.125,1.173,1.187,1.181,1.155,1.121,1.101,1.078,1.061,1.039,1.021,1.0,0.981,0.967,0.952,0.938,0.909,0.893,0.89,0.888,0.858,0.839,0.831,0.834,0.824,0.835,0.843,0.872,0.897,0.927,0.968,0.996,0.995,0.99,0.981,0.974,0.946,0.918,0.905,0.898,0.906,0.913,0.91,0.921,0.893,0.831,0.889,0.831,0.824,0.88,0.866,0.873,0.87,0.867,0.866,0.87,0.863,0.872,0.867,0.868,0.861,0.856,0.849,0.844,0.842,0.855,0.863,0.897,0.929,0.946,0.976,1.008,1.032,1.05,1.039,1.058,1.114,1.164,1.217,1.267,1.296,1.339,1.392,1.405],"hol":{"mlk-2":1.163,"mlk-1":1.238,"mlk+0":1.116,"pr-3":1.081,"pr-2":1.26,"pr-1":1.354,"pr+0":1.261,"pr+1":1.236,"pr+2":1.191,"pr+3":1.145,"pr+4":1.123,"pr+5":1.057,"pr+6":0.956,"ea-9":1.022,"ea-8":0.919,"ea-7":0.983,"ea-6":0.991,"ea-5":1.117,"ea-4":1.02,"ea-3":1.085,"ea+1":1.138,"ea+2":1.181,"ea+4":1.194,"ea+5":1.153,"ea+6":0.998,"ea+7":1.04,"ea+8":1.142,"mem-3":0.987,"mem-2":1.191,"mem-1":1.305,"mem+0":1.178,"lab-3":0.778,"lab-2":1.092,"lab-1":1.414,"lab+0":1.113,"col-3":1.125,"col-2":1.19,"col-1":1.271,"col+0":1.361,"tg-6":0.926,"tg-5":0.967,"tg-4":1.22,"tg-3":1.302,"tg-2":1.36,"tg-1":1.466,"tg+0":1.192,"tg+1":1.25,"tg+2":1.134,"tg+3":0.915,"tg+4":0.916,"ea-2":1.023,"ea-1":0.921,"ea+0":0.979,"ea+3":1.18},"n":6692},"AK":{"wd":[1.026,0.971,0.894,0.968,0.99,1.094,1.056],"md":[1.398,1.374,1.339,1.351,1.311,1.211,1.17,1.058,0.959,0.871,0.827,0.791,0.77,0.751,0.751,0.743,0.759,0.776,0.782,0.798,0.823,0.842,0.854,0.846,0.844,0.866,0.882,0.872,0.844,0.839,0.855,0.852,0.845,0.82,0.828,0.859,0.875,0.876,0.897,0.91,0.913,0.914,0.91,0.902,0.925,0.906,0.899,0.976,0.919,0.744,0.818,0.836,0.915,0.913,0.924,0.941,0.948,0.921,0.913,0.874,0.858,0.829,0.799,0.819,0.852,0.87,0.901,0.939,0.978,1.013,1.05,1.087,1.116,1.138,1.158,1.17,1.2,1.187,1.146,1.123,1.124,1.076,1.111,1.042,0.808,0.856,1.0,1.0,1.0,1.0,1.626,1.671,1.567,1.439,1.377,1.324,1.242,1.139,1.078,1.034,1.0,0.97,0.95,0.954,0.978,0.981,0.989,1.001,1.0,0.997,0.971,0.946,0.938,0.925,0.91,0.904,0.895,0.907,0.914,0.906,0.923,0.933,0.945,0.969,0.992,0.999,1.01,0.999,0.996,0.987,0.981,0.958,0.971,0.969,0.973,0.979,0.978,0.968,0.977,0.971,0.971,0.966,0.967,0.984,0.997,1.01,1.048,1.08,1.125,1.086,1.064,1.062,1.039,1.023,1.015,0.991,1.008,1.021,1.017,1.017,1.016,1.017,1.024,1.009,1.002,0.989,0.979,0.965,0.959,0.952,0.962,0.965,0.979,0.989,1.011,1.031,1.046,1.048,1.043,1.033,1.037,1.028,0.969,0.969,0.962,0.942,0.941,0.933,0.925,0.958,0.955,0.969,0.982,0.981,0.982,0.986,1.011,1.03,1.03,1.039,1.05,1.072,1.092,1.082,1.08,1.084,1.075,1.069,1.05,1.028,1.05,1.052,1.064,1.116,1.164,1.212,1.248,1.244,1.248,1.242,1.217,1.196,1.157,1.138,1.118,1.093,1.07,1.046,1.026,1.012,0.981,0.959,0.946,0.93,0.915,0.881,0.857,0.83,0.796,0.75,0.707,0.664,0.636,0.6,0.576,0.587,0.613,0.679,0.708,0.725,0.767,0.804,0.837,0.848,0.882,0.908,0.939,0.947,0.958,0.976,1.008,1.027,1.055,1.073,1.095,1.104,1.105,1.11,1.102,1.103,1.111,1.041,0.981,0.945,0.906,0.858,0.82,0.772,0.829,0.879,0.929,0.978,1.081,1.134,1.172,1.153,1.155,1.138,1.136,1.098,1.078,1.058,1.036,1.009,0.985,0.957,0.951,0.937,0.91,0.906,0.908,0.891,0.862,0.834,0.813,0.811,0.789,0.789,0.815,0.846,0.869,0.901,0.952,0.981,0.992,0.993,0.982,0.97,0.948,0.894,0.867,0.839,0.798,0.774,0.766,0.742,0.737,0.729,0.859,0.92,0.883,0.909,0.831,0.813,0.813,0.808,0.817,0.827,0.819,0.838,0.84,0.845,0.848,0.855,0.854,0.844,0.842,0.86,0.878,0.89,0.92,0.938,0.995,1.049,1.085,1.088,1.091,1.101,1.157,1.198,1.252,1.303,1.306,1.347,1.41,1.382],"hol":{"mlk-2":1.239,"mlk-1":1.37,"mlk+0":1.255,"pr-3":1.078,"pr-2":1.249,"pr-1":1.469,"pr+0":1.293,"pr+1":1.314,"pr+2":1.152,"pr+3":1.116,"pr+4":1.094,"pr+5":1.073,"pr+6":1.033,"ea-9":1.136,"ea-8":0.913,"ea-7":0.93,"ea-6":0.954,"ea-5":1.103,"ea-4":1.088,"ea-3":1.038,"ea+1":1.15,"ea+2":1.264,"ea+4":1.168,"ea+5":1.076,"ea+6":0.952,"ea+7":1.006,"ea+8":1.106,"mem-3":0.888,"mem-2":1.032,"mem-1":1.088,"mem+0":1.042,"lab-3":0.704,"lab-2":1.103,"lab-1":1.458,"lab+0":1.077,"col-3":1.231,"col-2":1.182,"col-1":1.347,"col+0":1.371,"tg-6":0.815,"tg-5":0.935,"tg-4":1.207,"tg-3":1.569,"tg-2":1.598,"tg-1":1.698,"tg+0":1.258,"tg+1":1.35,"tg+2":1.068,"tg+3":0.837,"tg+4":0.818,"ea-2":0.942,"ea-1":0.878,"ea+0":0.937,"ea+3":1.214},"n":9715}};
@@ -2451,38 +2272,6 @@ if(onSite)fetch(URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return 
 else{fail(-1);document.dispatchEvent(new Event('livefail'));}
 }
 
-// ---------- connecting the dots ----------
-{
-const SG=window.SEGS,byN=n=>SG.segs.find(s=>s.name===n),dv=t=>R.drivers.find(d=>d.theme===t);
-const q19=Object.values(Q).filter(v=>v[0]>30).length,q25=Object.values(Q).filter(v=>v[1]>30).length,nQ=Object.keys(Q).length;
-const all25=q25+EST.filter(e=>e[4]>30).length,nAll=nQ+EST.length;
-const fam=byN('Family vacationers'),ent=byN('Theme park enthusiasts'),bud=byN('Budget-conscious visitors'),once=byN('Once-in-a-lifetime visitors');
-const cl=SG.segs.map(s=>s.drv['Closures'][0]),sh=SG.segs.map(s=>s.drv['Shows and characters'][0]);
-const f2=x=>Math.abs(x).toFixed(2);
-const pages={findings:'Findings so far',segments:'Guest segments',drivers:'What drives ratings',lab:'Experience Lab',methods:'2025 check',next:'Experiment',fun:'Calculator'};
-const ev=ks=>`<div class="evd">Evidence:${ks.map(k=>`<a href="#${k==='methods'?'now':k==='next'?'phase3':k==='fun'?'calculator':k}">${pages[k]}</a>`).join('')}</div>`;
-const C=[
- [`${q19} → ${q25}`,'The cliff moved, but didn\'t disappear',
-  `Ratings drop once a wait passes 30 minutes. In 2019, ${q19} of the ${nQ} tracked rides averaged a posted wait above that line; by 2025, ${q25} did. Across all ${nAll} major rides in 2025, ${all25} still average above 30 minutes, almost all of them headliners.`,
-  'The line penalty is now concentrated on a short list of rides. That is where queue design, virtual queues and paid access matter most.',['findings','methods','fun']],
- [`−${f2(fam.pen)} vs −${f2(bud.pen)}`,'Sell line-skipping to the guests lines hurt most',
-  `Families and enthusiasts lose about ${f2((fam.pen+ent.pen)/2)} stars when a review mentions lines; budget-conscious visitors lose ${f2(bud.pen)}, and they focus on price ${bud.emph['Price and value'].toFixed(2)}× more than their average.`,
-  'Paid access solves the biggest problem for families and enthusiasts. Pitching it to budget visitors offers relief they feel least, at the price they care about most.',['segments','drivers']],
- [`−${f2(PSY.peak.pen_no)} → −${f2(PSY.peak.pen_yes)}`,'The ending is the cheapest fix',
-  `A strong ending shrinks the line penalty from ${f2(PSY.peak.pen_no)} to ${f2(PSY.peak.pen_yes)} stars, and shows, parades and characters are the top positive driver in every segment (+${Math.min(...sh).toFixed(2)} to +${Math.max(...sh).toFixed(2)}).`,
-  'One reliable nighttime show reaches every guest at once, while shorter waits have to be won ride by ride.',['drivers','segments','lab']],
- [`−${f2(dv('Waits and queues').effect)} vs −${f2(dv('Crowds').effect)}`,'It\'s the line, not the crowd',
-  `Mentioning lines costs ${f2(dv('Waits and queues').effect)} stars with other topics held equal; mentioning crowds costs only ${f2(dv('Crowds').effect)}. Month to month, Disneyland's crowd level barely tracks how often reviews complain about lines (r = ${R.crowd.r_wait.toFixed(2)}).`,
-  'Guests judge the queue they stand in, not the attendance count. Managing how waiting feels beats managing how many people come.',['drivers','findings']],
- [document.getElementById('k3').textContent+' shorter','High posted waits may buy goodwill',
-  `${document.getElementById('k3').textContent} of guest-timed waits came in under the posted time, and reviews saying a wait was shorter than expected rated higher (${PSY.expect.better.avg} vs ${PSY.expect.worse.avg}, not yet significant).`,
-  'Posting high may protect satisfaction, but it could also push guests away from rides or toward paid access. The phase 3 experiment tests the first half.',['findings','drivers','next']],
- [`−${f2(Math.max(...cl))} to −${f2(Math.min(...cl))}`,'Reliability is everyone\'s pain point',
-  `Ride closures are the most negative driver in every segment. Enthusiasts mention them ${ent.emph['Closures'].toFixed(2)}× their average and first-timers ${once.emph['Closures'].toFixed(2)}×: repeat visitors notice every outage, and first-timers may never get another chance.`,
-  'Uptime is a guest-experience metric, not just a maintenance one. Flag closures before guests buy, especially for once-in-a-lifetime trips.',['segments','drivers']]];
-$('dg').innerHTML=C.map(([b,h,t,i,e])=>`<article class="dc"><div class="big">${b}</div><h3>${h}</h3><p>${t}</p><p class="imp"><b>For operators:</b> ${i}</p>${ev(e)}</article>`).join('');
-}
-
 // ---------- drivers ----------
 const D=[...R.drivers].sort((a,b)=>a.effect-b.effect);
 const lim=.6;
@@ -2525,29 +2314,17 @@ $('mdata').innerHTML=[
 $('mr2').textContent=Math.round(R.r2*100)+'%';
 
 // ---------- phase 2 ----------
-const QS=[['Why does 30 minutes feel like a breaking point?','Is it the wait itself, the plan it breaks, or what the guest expected when they joined the line?'],['How does paying change the wait?','Do guests who pay enjoy waiting more, or just wait less?'],['How do standby guests see paid lanes?','When does seeing others skip ahead feel fair, and when does it cost goodwill?'],['Why do closures hurt more than lines?','Is it the lost ride, the lack of warning, or the feeling of not getting what was paid for?']];
-$('qg').innerHTML=QS.map(([h,p])=>`<div class="q"><h3 style="font-size:18px">${h}</h3><p>${p}</p></div>`).join('');
-const IG=[['Warm-up (5 min)','Tell me about your most recent park visit. Who went, and what was the occasion?',''],['Planning (8 min)','Walk me through how you planned the day.','Probe: when did you first hear about paying to skip lines?'],['The decision (10 min)','Tell me about deciding whether to pay for line access.','Probe: who decided? What would have changed your mind?'],['In the park (12 min)','Describe a moment in a line that stuck with you.','Probe: at what point did the wait start to feel long? Did you notice the other lane?'],['Looking back (7 min)','Thinking about the whole day, was the choice you made worth it?','Probe: what would you tell a friend going next month?'],['Close (3 min)','If you could change one thing about how parks handle lines, what would it be?','']];
-$('ig').innerHTML=IG.map(([t,q,p])=>`<li><b>${t}</b> ${q}${p?`<em>${p}</em>`:''}</li>`).join('');
-const SQ=['Are you 18 or older?','Which parks have you visited in the past 12 months?','When was your most recent visit?','Who did you go with?','How often do you visit theme parks?','Did anyone in your group pay for a skip-the-line product?','Paying to skip lines is fair to other guests. (1–5)','Our choice about buying line access was the right one. (1–5)','Waiting in standby lines took away from my enjoyment of the day. (1–5)','If you could change one thing about how parks handle lines, what would it be?','Would you be willing to do a 45-minute video interview? (If yes, leave an email.)'];
-$('sq').innerHTML=SQ.map(q=>`<li>${q}</li>`).join('');
-const cp=$('copy');
-cp.addEventListener('click',async()=>{
- const txt='INTERVIEW GUIDE\n'+IG.map(([t,q,p],i)=>`${i+1}. ${t}: ${q}${p?'\n   '+p:''}`).join('\n')+'\n\nSCREENER SURVEY\n'+SQ.map((q,i)=>`${i+1}. ${q}`).join('\n');
- try{await navigator.clipboard.writeText(txt);cp.textContent='Copied'}catch(e){cp.textContent='Copy not allowed here'}
- setTimeout(()=>cp.textContent='Copy interview guide and survey',2000);
-});
 $('skills').innerHTML=['Consumer insights','Key driver analysis','Regression','Hypothesis testing','Text coding','Survey design','Interview design','Data visualization','Python (pandas)','R','Journey and time modeling','Data pipelines (GitHub Actions)'].map(s=>`<span>${s}</span>`).join('');
 
 // ---------- psychology ----------
 const TH=[
  ['y','Supported','Peak-end rule','People judge an experience by its best moment and its ending.',`Lines cost ${Math.abs(PSY.peak.pen_no).toFixed(2)} stars without a strong ending and ${Math.abs(PSY.peak.pen_yes).toFixed(2)} with one (interaction t = ${PSY.peak.t}, p < 0.001).`,'Kahneman, Fredrickson, Schreiber & Redelmeier, 1993'],
- ['m','Right direction, too little data','Expectation disconfirmation','Satisfaction depends on the gap between what was expected and what happened.',`"Better than expected" waits averaged ${PSY.expect.better.avg} stars vs. ${PSY.expect.worse.avg} for "worse than expected", but only ${PSY.expect.better.n+PSY.expect.worse.n} reviews use that phrasing (p = ${PSY.expect.p.toFixed(2)}). Phase 3 tests it directly.`,'Oliver, 1980'],
+ ['m','Right direction, too little data','Expectation disconfirmation','Satisfaction depends on the gap between what was expected and what happened.',`"Better than expected" waits averaged ${PSY.expect.better.avg} stars vs. ${PSY.expect.worse.avg} for "worse than expected", but only ${PSY.expect.better.n+PSY.expect.worse.n} reviews use that phrasing (p = ${PSY.expect.p.toFixed(2)}). The planned studies test it directly.`,'Oliver, 1980'],
  ['n','Not supported here','Occupied time feels shorter','Time spent with something to do feels shorter than empty waiting.',`Only ${PSY.occupied.share}% of line reviews describe the queue itself, with no rating difference (p = ${PSY.occupied.p.toFixed(2)}). Keyword matching may be too blunt to detect this.`,'Maister, 1985']
 ];
 $('th').innerHTML=TH.map(([c,v,h,d,r,ref])=>`<div class="tc"><span class="chip ${c}">${v}</span><h3 style="font-size:19px;margin:0">${h}</h3><p><i>${d}</i></p><p>${r}</p><span class="ref">${ref}</span></div>`).join('');
 const C=PSY.peak.cells,pm=16;
-const grp=(t,a,b)=>`<div><h4>${t}</h4><div class="gr">${[[a,'#0f7f8f','No lines'],[b,'#222222','Lines']].map(([v,col,l])=>`<div data-t="${t}, ${l.toLowerCase()}: ${v[1]}% rated 1–2 stars<br>Average ${v[0]} stars · ${fmt(v[2])} reviews"><em>${v[1]}%</em><i style="height:${v[1]/pm*100}%;background:${col}"></i></div>`).join('')}</div><div class="lb"><span>No lines</span><span>Lines</span></div></div>`;
+const grp=(t,a,b)=>`<div><h4>${t}</h4><div class="gr">${[[a,'#4f7f82','No lines'],[b,'#2C3B64','Lines']].map(([v,col,l])=>`<div data-t="${t}, ${l.toLowerCase()}: ${v[1]}% rated 1–2 stars<br>Average ${v[0]} stars · ${fmt(v[2])} reviews"><em>${v[1]}%</em><i style="height:${v[1]/pm*100}%;background:${col}"></i></div>`).join('')}</div><div class="lb"><span>No lines</span><span>Lines</span></div></div>`;
 $('pg').innerHTML=grp('No strong ending',C.nn,C.ln)+grp('Strong ending',C.ne,C.le);
 bindTips($('pg'),'[data-t]',t=>t.dataset.t);
 $('peul').innerHTML=[
@@ -2863,31 +2640,63 @@ const drawRides=()=>{const p=$('tp-park').value;const rs=[...W.rides.filter(r=>r
  const avg=k=>{const c=Object.values(G[k]);return c.reduce((a,x)=>a+x[1],0)/c.length;};rs.sort((a,b)=>avg(b.key)-avg(a.key));
  $('tp-rides').innerHTML=rs.map((r,i)=>`<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" value="${r.key}"${i<5?' checked':''} style="width:18px;height:18px;accent-color:var(--ink)">${escH(r.short)}${r.est?'<span class="est">est.</span>':''}</label>`).join('');};
 const fmtT=t=>{const h=Math.floor(t),m=Math.round((t-h)*60);const hh=m===60?h+1:h,mm=m===60?0:m;return `${hh%12||12}:${String(mm).padStart(2,'0')} ${hh<12?'am':'pm'}`;};
-const run=(order,m,start,i)=>{let t=start,tot=0;const out=order.map(k=>{const r=CR[k];const post=Math.round(lookup(k,m,t,i)*r.f25/5)*5;const w=Math.round(lookup(k,m,t,i)*r.adj*r.f25);const s=t;t+=(w+r.duration+10)/60;tot+=w;return {k,w,s,post};});return {out,tot,end:t};};
+const KIND={tron:'T',big_thunder:'T',space_mtn:'T',seven_dwarfs_train:'T',expedition_everest:'T',rock_n_rollercoaster:'T',slinky_dog:'T',cosmic:'T',test_track:'T',mission_space:'T',tower:'T',kali:'T',flight_of_passage:'T',barnstormer:'T',smugglers:'T',star_tours:'T',tiana:'T',
+ peter_pan:'S',haunted:'S',pooh:'S',buzz:'S',small_world:'S',mermaid:'S',pirates_of_caribbean:'S',spaceship_earth:'S',toy_story_mania:'S',remy:'S',frozen:'S',figment:'S',seas:'S',gran_fiesta:'S',rise:'S',runaway:'S',navi_river:'S',soarin:'S'};
+const kind=k=>KIND[k]||'E';const KN={T:'big thrill',S:'story ride',E:'easygoing'};
+const run=(order,m,start,i,opt)=>{let t=start,tot=0,brk=false,open=false,same=0,favOk=true,prev=null;const out=[];const o=opt||{};
+ order.forEach(k=>{if(o.br&&!brk&&t>=12.25){out.push({blk:'break',s:t});t+=1.25;brk=true;}
+  if(o.op&&!open&&t>=15.5){out.push({blk:'open',s:t});t+=.75;open=true;}
+  
+  const r=CR[k];const post=Math.round(lookup(k,m,t,i)*r.f25/5)*5;const w=Math.round(lookup(k,m,t,i)*r.adj*r.f25);const s=t;t+=(w+r.duration+10)/60;tot+=w;
+  if(prev&&kind(prev)===kind(k))same++;prev=k;out.push({k,w,s,post});});
+ if(o.br&&!brk&&t<o.leave-1.5&&t>=11){out.push({blk:'break',s:t});t+=1.25;brk=true;}
+ const fi=order.indexOf(o.fav);if(o.fav&&fi>-1&&fi<Math.floor(order.length/2))favOk=false;
+ if(!open&&o.op&&t<o.leave-.5){out.push({blk:'rest',s:t});open=true;}
+ return {out,tot,end:t,same,favOk,brk,open};};
 const perms=a=>a.length<=1?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
-const fillLast=()=>{const keys=[...$('tp-rides').querySelectorAll('input:checked')].map(i=>i.value);const cur=$('tp-last').value;$('tp-last').innerHTML='<option value="">No preference (least time in line)</option><option value="show">The nighttime show or fireworks</option>'+keys.map(k=>`<option value="${k}">${escH(CR[k].short)}</option>`).join('');if([...$('tp-last').options].some(o=>o.value===cur))$('tp-last').value=cur;};
+const fillLast=()=>{const keys=[...$('tp-rides').querySelectorAll('input:checked')].map(i=>i.value);const opts=keys.map(k=>`<option value="${k}">${escH(CR[k].short)}</option>`).join('');
+ const cur=$('tp-last').value;$('tp-last').innerHTML='<option value="">No preference (least time in line)</option><option value="show">The nighttime show or fireworks</option>'+opts;if([...$('tp-last').options].some(o=>o.value===cur))$('tp-last').value=cur;
+ const cf=$('tp-fav').value;$('tp-fav').innerHTML='<option value="">No preference</option>'+opts;if([...$('tp-fav').options].some(o=>o.value===cf))$('tp-fav').value=cf;};
 const plan=()=>{fillLast();const keys=[...$('tp-rides').querySelectorAll('input:checked')].map(i=>i.value);const m=+pm.value,start=+pa.value,leave=+pl.value,i=+segv('tp-busy');const last=$('tp-last').value;
- if(!keys.length){$('tp-big').textContent='–';$('tp-sub').textContent='Pick at least one ride.';$('tp-tbl').innerHTML='';$('tp-tip').textContent='';['tp-k1','tp-k2','tp-k3'].forEach(x=>$(x).textContent='–');return;}
- let bestR=null;
- const fixed=last&&last!=='show'&&keys.includes(last)?last:null;let freeBest=null;
- if(keys.length<=8){for(const p of perms(keys)){const r=run(p,m,start,i);if(!freeBest||r.tot<freeBest.tot)freeBest=r;if(fixed&&p[p.length-1]!==fixed)continue;if(!bestR||r.tot<bestR.tot)bestR=r;}}
- else{let rest=[...keys].filter(k=>k!==fixed),ord=[],t=start;while(rest.length){let b=null;for(const k of rest){const w=lookup(k,m,t,i)*CR[k].adj*CR[k].f25;if(!b||w<b[1])b=[k,w];}ord.push(b[0]);rest=rest.filter(x=>x!==b[0]);t+=(b[1]+CR[b[0]].duration+10)/60;}if(fixed)ord.push(fixed);bestR=run(ord,m,start,i);freeBest=bestR;}
+ const joy=segv('tp-mode')==='1';$('tp-favfs').hidden=!joy;
+ $('tp-mhelp').textContent=joy?'Built for enjoyment: a mix of ride types, a midday break, some open time, and a favorite to look forward to. Expect a bit more time in line.':'The fastest order: the least time in line, nothing else.';
+ $('tp-biglab').textContent=joy?'Your day: time in line, with breaks built in':'Best order: time in line';
+ if(!keys.length){$('tp-big').textContent='–';$('tp-sub').textContent='Pick at least one ride.';$('tp-tbl').innerHTML='';$('tp-tip').textContent='';$('tp-psy').hidden=true;['tp-k1','tp-k2','tp-k3'].forEach(x=>$(x).textContent='–');return;}
+ const fixed=last&&last!=='show'&&keys.includes(last)?last:null;
+ const fav=joy&&$('tp-fav').value&&keys.includes($('tp-fav').value)&&$('tp-fav').value!==fixed?$('tp-fav').value:null;
+ const long=leave-start>=6;const opt=joy?{br:long,op:leave-start>=8,fav,leave}:null;
+ const score=r=>r.tot+(joy?12*r.same+(r.favOk?0:40)+(fav&&r.out.find(o=>o.k===fav)&&r.out.find(o=>o.k===fav).s+(r.out.find(o=>o.k===fav).w)/60>leave?9999:0):0);
+ let bestR=null,freeBest=null;
+ if(keys.length<=8){for(const p of perms(keys)){const f=run(p,m,start,i);if(!freeBest||f.tot<freeBest.tot)freeBest=f;if(fixed&&p[p.length-1]!==fixed)continue;const r=joy?run(p,m,start,i,opt):f;if(!bestR||score(r)<score(bestR))bestR=r;}}
+ else{let rest=[...keys].filter(k=>k!==fixed),ord=[],t=start;while(rest.length){let b=null;for(const k of rest){const w=lookup(k,m,t,i)*CR[k].adj*CR[k].f25;if(!b||w<b[1])b=[k,w];}ord.push(b[0]);rest=rest.filter(x=>x!==b[0]);t+=(b[1]+CR[b[0]].duration+10)/60;}if(fixed)ord.push(fixed);freeBest=run(ord,m,start,i);bestR=joy?run(ord,m,start,i,opt):freeBest;}
  const yours=run(keys,m,start,i);
- const fit=bestR.out.filter(o=>{const r=CR[o.k];return o.s+(o.w+r.duration)/60<=leave;}).length;
+ const rides=bestR.out.filter(o=>!o.blk);
+ const fit=rides.filter(o=>{const r=CR[o.k];return o.s+(o.w+r.duration)/60<=leave;}).length;
  const tix=+$('tp-tix').value||0,party=Math.max(1,+$('tp-party').value||1);
  const h=Math.floor(bestR.tot/60),mm=bestR.tot%60;
  $('tp-big').textContent=h?`${h} hr ${mm} min`:`${mm} min`;
- $('tp-sub').textContent=yours.tot-bestR.tot>4?`That's ${yours.tot-bestR.tot} minutes less than riding in the order you checked them.`:'The order you picked is already close to the best one.';
+ const ex=bestR.tot-freeBest.tot;
+ $('tp-sub').textContent=joy?(ex>4?`About ${ex} minutes more in line than the fastest order, in exchange for a calmer, more varied day.`:'Almost no extra time in line compared with the fastest order.'):(yours.tot-bestR.tot>4?`That's ${yours.tot-bestR.tot} minutes less than riding in the order you checked them.`:'The order you picked is already close to the best one.');
  $('tp-k1').textContent=`${fit} of ${keys.length}`;$('tp-k2').textContent=fit?usd(tix/fit):'–';$('tp-k3').textContent=Math.round(bestR.tot/((leave-start)*60)*100)+'%';
  const showT=Math.max(bestR.end,Math.min(leave-.5,21));
- $('tp-tbl').innerHTML='<thead><tr><th>Get in line</th><th>Ride</th><th class="r">Posted wait</th><th class="r">Likely real wait</th></tr></thead><tbody>'+bestR.out.map((o,n)=>{const r=CR[o.k];const late=o.s+(o.w+r.duration)/60>leave;const star=fixed&&n===bestR.out.length-1;return `<tr${late?' style="opacity:.5"':''}${star?' class="hi"':''}><td>${fmtT(o.s)}</td><td>${star?'★ ':''}${escH(r.short)}${r.est?'<span class="est">est.</span>':''}${star?' <span class="note">(your finale)</span>':''}${late?' <span class="note">(after you leave)</span>':''}</td><td class="r note">${Math.max(5,o.post)} min</td><td class="r">${o.w} min</td></tr>`;}).join('')+(last==='show'?`<tr class="hi"><td>${fmtT(showT)}</td><td>★ Nighttime show or fireworks <span class="note">(your finale)</span></td><td class="r">–</td><td class="r">–</td></tr>`:'')+`<tr class="tot"><td colspan="3">Total time in line</td><td class="r">${bestR.tot} min</td></tr></tbody>`;
- const extra=bestR.tot-freeBest.tot;
- $('tp-psy').hidden=!last;
- if(last){$('tp-psy').innerHTML=`<p class="psyk">The psychology behind it</p><b>Why end on a high?</b> People judge an experience mostly by its most intense moment and how it ends, not by adding up every minute. Psychologists call this the peak-end rule (Kahneman and colleagues, 1993). In 42,656 Disneyland reviews, guests who complained about lines were less than half as likely to give 1 or 2 stars when they also mentioned fireworks or a night show (6.3% vs. 14.0%).`+(fixed?` <br><br>${extra>2?`Saving ${escH(CR[fixed].short)} for last adds about ${extra} minutes in line compared with the fastest order. Many families find that worth it for a better last memory.`:`Saving ${escH(CR[fixed].short)} for last costs almost no extra time in line.`}`:(leave<21?` <br><br>Most nighttime shows happen near park closing. If you can, stay until close or plan to come back for the show.`:''));}
+ const rowB=o=>o.blk==='rest'?`<tr class="blk"><td>${fmtT(o.s)}</td><td colspan="3"><b>The rest of the day is open.</b> Your must-dos are done. Re-ride favorites, explore, or slow down. Unplanned time is part of the fun.</td></tr>`:o.blk==='break'?`<tr class="blk"><td>${fmtT(o.s)}</td><td colspan="3"><b>Midday break, 75 min.</b> Sit down somewhere quiet and shaded, eat, or head back to the hotel. Lines are at their longest now anyway.</td></tr>`:`<tr class="blk"><td>${fmtT(o.s)}</td><td colspan="3"><b>Open time, 45 min.</b> Nothing planned. Snack, shop, re-ride a favorite, or try whatever caught your eye.</td></tr>`;
+ const lastRide=rides.length?rides[rides.length-1].k:null;
+ $('tp-tbl').innerHTML='<thead><tr><th>Get in line</th><th>Ride</th><th class="r">Posted wait</th><th class="r">Likely real wait</th></tr></thead><tbody>'+bestR.out.map(o=>{if(o.blk)return rowB(o);const r=CR[o.k];const late=o.s+(o.w+r.duration)/60>leave;const star=fixed&&o.k===lastRide;const hv=fav&&o.k===fav;return `<tr${late?' style="opacity:.5"':''}${star||hv?' class="hi"':''}><td>${fmtT(o.s)}</td><td>${star?'★ ':''}${hv?'♥ ':''}${escH(r.short)}${r.est?'<span class="est">est.</span>':''}${joy?` <span class="kind k${kind(o.k)}">${KN[kind(o.k)]}</span>`:''}${star?' <span class="note">(your finale)</span>':''}${hv?' <span class="note">(worth the wait)</span>':''}${late?' <span class="note">(after you leave)</span>':''}</td><td class="r note">${Math.max(5,o.post)} min</td><td class="r">${o.w} min</td></tr>`;}).join('')+(last==='show'?`<tr class="hi"><td>${fmtT(showT)}</td><td>★ Nighttime show or fireworks <span class="note">(your finale)</span></td><td class="r">–</td><td class="r">–</td></tr>`:'')+`<tr class="tot"><td colspan="3">Total time in line</td><td class="r">${bestR.tot} min</td></tr></tbody>`;
+ const extra=fixed?(()=>{let fb=null;if(keys.length<=8)for(const p of perms(keys)){const r=run(p,m,start,i);if(!fb||r.tot<fb.tot)fb=r;}return fb?bestR.tot-fb.tot:0;})():0;
+ $('tp-psy').hidden=!(last||joy);
+ const peak=`<b>End on a high.</b> People judge an experience mostly by its most intense moment and how it ends, not by adding up every minute. Psychologists call this the peak-end rule (Kahneman and colleagues, 1993). In 42,656 Disneyland reviews, guests who complained about lines were less than half as likely to give 1 or 2 stars when they also mentioned fireworks or a night show (6.3% vs. 14.0%).`;
+ if(joy){$('tp-psy').innerHTML=`<p class="psyk">The psychology behind it</p><ul class="psyl">`+
+  (bestR.brk?`<li><b>A real break.</b> A pause can make a fun experience feel fresh again afterward, because it interrupts the way we get used to good things (Nelson and Meyvis, 2008). Quiet time also helps people recover from overstimulation and mental fatigue (Kaplan, 1995).</li>`:'')+
+  `<li><b>Variety.</b> Doing the same kind of thing again and again feels less exciting each time, which psychologists call hedonic adaptation. This plan avoids putting two rides of the same kind back to back where it can.</li>`+
+  (bestR.open?`<li><b>Open time.</b> A schedule with no room to choose can feel like a list of orders, and people tend to resist when they feel their freedom is limited, an effect called reactance (Brehm, 1966). A little unplanned time keeps the day feeling like yours.</li>`:'')+
+  (fav?`<li><b>Something to look forward to.</b> In a study of 1,530 Dutch adults, people with a trip coming up were happier than people without one, likely because of anticipation (Nawijn and colleagues, 2010). Placing your favorite later gives the morning something to look forward to.</li>`:'')+
+  (last?`<li>${peak}${fixed&&extra>2?` Saving ${escH(CR[fixed].short)} for last adds about ${extra} minutes in line.`:''}</li>`:`<li><b>Want a finale?</b> Pick something under "End on a high." How a day ends shapes how it's remembered (the peak-end rule).</li>`)+
+  `</ul><p class="note" style="margin:6px 0 0">These studies weren't done in theme parks. We're applying them here, and testing whether they hold for park days is part of our research plan.</p>`;}
+ else if(last){$('tp-psy').innerHTML=`<p class="psyk">The psychology behind it</p>${peak.replace('<b>End on a high.</b>','<b>Why end on a high?</b>')}`+(fixed?` <br><br>${extra>2?`Saving ${escH(CR[fixed].short)} for last adds about ${extra} minutes in line compared with the fastest order. Many families find that worth it for a better last memory.`:`Saving ${escH(CR[fixed].short)} for last costs almost no extra time in line.`}`:(leave<21?` <br><br>Most nighttime shows happen near park closing. If you can, stay until close or plan to come back for the show.`:''));}
  const grow=keys.map(k=>[k,lookup(k,m,13,i)-lookup(k,m,start,i)]).sort((a,b)=>b[1]-a[1])[0];
- $('tp-tip').innerHTML=`<b>Why this order:</b> lines grow at different speeds. ${CR[grow[0]].short}'s wait typically rises by about ${Math.round(grow[1]*CR[grow[0]].adj*CR[grow[0]].f25)} minutes between ${h12(Math.floor(start))} and 1 pm, so riding it early saves the most. ${fit<keys.length?`Not every ride fits before ${h12(leave)}; consider arriving earlier or a line-skip pass for one headliner.`:''} For your group of ${party}, the ticket cost per ride is ${fit?usd(tix*party/fit):'–'} in total.`;};
+ $('tp-tip').innerHTML=`<b>Why this order:</b> lines grow at different speeds. ${CR[grow[0]].short}'s wait typically rises by about ${Math.round(grow[1]*CR[grow[0]].adj*CR[grow[0]].f25)} minutes between ${h12(Math.floor(start))} and 1 pm, so riding it early saves the most. ${fit<keys.length?`Not every ride fits before ${h12(leave)}. ${joy?'Try dropping one ride: a calmer day with fewer rides often feels better than a rushed one.':'Consider arriving earlier or a line-skip pass for one headliner.'}`:''} For your group of ${party}, the ticket cost per ride is ${fit?usd(tix*party/fit):'–'} in total.`;};
 $('tp-park').addEventListener('change',()=>{drawRides();plan();});
-seg('tp-busy',plan);$('tp').addEventListener('change',plan);$('tp').addEventListener('input',plan);
+seg('tp-busy',plan);seg('tp-mode',plan);$('tp').addEventListener('change',plan);$('tp').addEventListener('input',plan);
 drawRides();plan();
 }
 
@@ -2988,11 +2797,11 @@ new MutationObserver(redraw).observe(document.documentElement,{attributes:true,a
 
 // ---------- pages ----------
 {
-const TOP=['home','live','tools','guide','research','start','t-park','t-trip','t-best','t-prices','t-skip','t-day','t-regret','t-plan','t-now','t-posted','gap','findings','segments','drivers','lab','access','methods','next','about'];
-const RES=[['research','Overview'],['gap','The planning gap'],['findings','Waiting study'],['segments','Guest segments'],['drivers','What drives ratings'],['lab','Experience Lab'],['access','Access policy'],['methods','Data and methods'],['next','Research plan'],['about','About me']];
+const TOP=['home','live','tools','guide','research','start','t-park','t-trip','t-best','t-prices','t-skip','t-day','t-regret','t-plan','t-now','t-posted','psych','findings','methods','next','about'];const ALIAS={segments:'research',lab:'research',access:'research'};
+const RES=[['research','Overview'],['psych','The psychology behind each tool'],['findings','What the reviews show'],['next','Research plan'],['methods','Data and methods'],['about','About me']];
 const NAVOF=k=>k==='home'?'':k==='start'?'tools':k==='live'?'live':k.startsWith('t-')?'tools':k==='tools'?'tools':k==='guide'?'guide':'research';
 const TITLE={home:'Home',live:'Explore attractions',tools:'Planning tools',guide:'Line-skipping guide',start:'My planning checklist','t-park':'Find my park','t-trip':'Build my budget','t-best':'Best time to go','t-prices':'Ticket prices by date','t-skip':'Is paid access worth it?','t-plan':'Plan my perfect day','t-day':'What will the day be like?','t-regret':'What would you regret?','t-now':'Ride now or later?','t-posted':'Posted vs. real wait'};
-const go=()=>{let h=decodeURIComponent(location.hash.slice(1))||'home';let target=null;
+const go=()=>{let h=decodeURIComponent(location.hash.slice(1))||'home';if(ALIAS[h])h=ALIAS[h];let target=null;
  if(!TOP.includes(h)){const el=document.getElementById(h);const pg=el&&el.closest('[data-page]');if(pg){target=el;h=pg.dataset.page.split(' ').includes('research')?pg.dataset.page.split(' ')[0]:pg.dataset.page.split(' ')[0];if(el.closest('[data-page]').dataset.page.split(' ').length===1)h=el.closest('[data-page]').dataset.page;}else h='home';}
  document.querySelectorAll('[data-page]').forEach(e=>e.classList.toggle('on',e.dataset.page.split(' ').includes(h)));
  const nv=NAVOF(h);document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
